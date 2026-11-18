@@ -18,6 +18,18 @@ const renderTable = (passphrases = ['secret-1', 'secret-2']): ReturnType<typeof 
     },
   });
 
+const getHelpTrigger = (): HTMLElement => {
+  const trigger = screen
+    .getAllByRole('button')
+    .find((button) => button.textContent === '' && !button.hasAttribute('aria-label'));
+
+  if (!trigger) {
+    throw new Error('Passphrase help trigger not found');
+  }
+
+  return trigger;
+};
+
 describe('DiskPassPhraseFieldTable', () => {
   describe('reveal values', () => {
     it('masks all passphrases by default', () => {
@@ -60,5 +72,23 @@ describe('DiskPassPhraseFieldTable', () => {
 
       expect(screen.getByDisplayValue('')).toHaveAttribute('type', 'text');
     });
+  });
+
+  it('mentions BitLocker in the passphrase help', async () => {
+    const user = userEvent.setup();
+    renderTable();
+
+    await user.click(getHelpTrigger());
+
+    expect(
+      await screen.findByText(
+        'Specify a list of passphrases for the LUKS- or BitLocker-encrypted devices for the VMs that you want to migrate.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'For each LUKS- or BitLocker-encrypted device, migration toolkit for virtualization (MTV) tries each passphrase until one unlocks the device.',
+      ),
+    ).toBeInTheDocument();
   });
 });
