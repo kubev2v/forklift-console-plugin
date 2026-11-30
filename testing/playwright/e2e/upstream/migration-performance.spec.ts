@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 
 import {
   MIGRATION_CANCELED_UID,
@@ -14,6 +14,7 @@ import {
 } from '../../fixtures/migration-performance-data';
 import {
   disablePrometheusIntercept,
+  setupEmptyMigrationsIntercepts,
   setupMigrationPerformanceIntercepts,
 } from '../../intercepts/migrations';
 import { setupForkliftIntercepts } from '../../intercepts/setupForkliftIntercepts';
@@ -129,8 +130,44 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historySection.cell(MIGRATION_SUCCEEDED_UID, 7)).toHaveText('19 MiB/s');
 
     await historySection.expand(MIGRATION_SUCCEEDED_UID);
-    await expect(historySection.vmBreakdown).toContainText('perf-vm-a');
-    await expect(historySection.vmBreakdown).toContainText('perf-vm-b');
+    const { vmBreakdown } = historySection;
+    const vmRow = (name: string): Locator => vmBreakdown.getByRole('row').filter({ hasText: name });
+
+    await expect(vmRow('perf-vm-a')).toContainText('60.0 GiB');
+    await expect(vmRow('perf-vm-a')).toContainText('1h 30m');
+    await expect(vmRow('perf-vm-a')).toContainText('11 MiB/s');
+    await expect(vmRow('perf-vm-a')).toContainText('Succeeded');
+    await expect(vmRow('perf-vm-b')).toContainText('40.0 GiB');
+    await expect(vmRow('perf-vm-b')).toContainText('1h 20m');
+    await expect(vmRow('perf-vm-b')).toContainText('8.5 MiB/s');
+    await expect(vmRow('perf-vm-b')).toContainText('Succeeded');
+  });
+
+  test('An empty history renders the summary as 0 runs with no migration rows', async ({
+    page,
+  }) => {
+    // Overrides beforeEach populated intercepts; Playwright last-route wins.
+    await setupEmptyMigrationsIntercepts(page);
+
+    const historyTab = new HistoryTab(page);
+    await historyTab.navigate();
+
+    await expect(historyTab.runsCard).toHaveText(/^0\b/u);
+    await expect(historyTab.dataCard).toContainText('—');
+    await expect(historyTab.averageRateCard).toContainText('—');
+    await expect(historyTab.medianCard).toContainText('—');
+    await expect(historyTab.table.getByRole('row')).toHaveCount(1);
+  });
+
+  test('A never-run plan shows the empty migration history message in Details', async ({
+    page,
+  }) => {
+    const planDetailsPage = new PlanDetailsPage(page);
+    await planDetailsPage.navigate(NEVER_RUN_PLAN_NAME, MTV_NAMESPACE);
+
+    await page.getByRole('button', { name: 'Migration history' }).click();
+
+    await expect(page.getByText('The plan has not been executed for migration.')).toBeVisible();
   });
 
   test('A run without VM status renders the empty breakdown state', async ({ page }) => {
