@@ -18,7 +18,9 @@ export class MigrationHistorySection {
 
   async expandSection(): Promise<void> {
     await this.page.getByRole('button', { name: 'Migration history' }).click();
-    await expect(this.table).toBeVisible();
+    await expect(
+      this.table.or(this.page.getByText('The plan has not been executed for migration.')),
+    ).toBeVisible();
   }
 
   row(migrationUid: string): Locator {
