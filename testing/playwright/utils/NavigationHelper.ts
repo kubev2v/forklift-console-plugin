@@ -11,7 +11,7 @@ export class NavigationHelper {
     this.page = page;
   }
 
-  private buildK8sUrl(options: {
+  buildK8sUrl(options: {
     action?: 'new' | 'edit';
     allNamespaces?: boolean;
     name?: string;

@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import {
   MIGRATION_CANCELED_UID,
@@ -130,17 +130,15 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historySection.cell(MIGRATION_SUCCEEDED_UID, 7)).toHaveText('19 MiB/s');
 
     await historySection.expand(MIGRATION_SUCCEEDED_UID);
-    const { vmBreakdown } = historySection;
-    const vmRow = (name: string): Locator => vmBreakdown.getByRole('row').filter({ hasText: name });
 
-    await expect(vmRow('perf-vm-a')).toContainText('60.0 GiB');
-    await expect(vmRow('perf-vm-a')).toContainText('1h 30m');
-    await expect(vmRow('perf-vm-a')).toContainText('11 MiB/s');
-    await expect(vmRow('perf-vm-a')).toContainText('Succeeded');
-    await expect(vmRow('perf-vm-b')).toContainText('40.0 GiB');
-    await expect(vmRow('perf-vm-b')).toContainText('1h 20m');
-    await expect(vmRow('perf-vm-b')).toContainText('8.5 MiB/s');
-    await expect(vmRow('perf-vm-b')).toContainText('Succeeded');
+    await expect(historySection.vmRow('perf-vm-a')).toContainText('60.0 GiB');
+    await expect(historySection.vmRow('perf-vm-a')).toContainText('1h 30m');
+    await expect(historySection.vmRow('perf-vm-a')).toContainText('11 MiB/s');
+    await expect(historySection.vmRow('perf-vm-a')).toContainText('Succeeded');
+    await expect(historySection.vmRow('perf-vm-b')).toContainText('40.0 GiB');
+    await expect(historySection.vmRow('perf-vm-b')).toContainText('1h 20m');
+    await expect(historySection.vmRow('perf-vm-b')).toContainText('8.5 MiB/s');
+    await expect(historySection.vmRow('perf-vm-b')).toContainText('Succeeded');
   });
 
   test('An empty history renders the summary as 0 runs with no migration rows', async ({
@@ -156,7 +154,7 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historyTab.dataCard).toContainText('—');
     await expect(historyTab.averageRateCard).toContainText('—');
     await expect(historyTab.medianCard).toContainText('—');
-    await expect(historyTab.table.getByRole('row')).toHaveCount(1);
+    await expect(historyTab.table.locator('tbody').getByRole('row')).toHaveCount(1);
   });
 
   test('A never-run plan shows the empty migration history message in Details', async ({
