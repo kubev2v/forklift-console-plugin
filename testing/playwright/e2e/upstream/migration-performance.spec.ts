@@ -157,7 +157,7 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historyTab.dataCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
     await expect(historyTab.averageRateCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
     await expect(historyTab.medianCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
-    await expect(historyTab.table.getByRole('row')).toHaveCount(1);
+    await expect(historyTab.table.locator('tbody').getByRole('row')).toHaveCount(1);
   });
   test('A never-run plan shows the empty migration history message in Details', async ({
     page,
