@@ -22,8 +22,6 @@
   "{{count}} affinity rule_one": "{{count}} regla de afinidad",
   "{{count}} affinity rule_many": "{{count}} affinity rule",
   "{{count}} affinity rule_other": "{{count}} reglas de afinidad",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} canceled_one": "{{count}} canceled",
   "{{count}} canceled_many": "{{count}} canceled",
   "{{count}} canceled_other": "{{count}} canceled",
@@ -39,13 +37,6 @@
   "{{count}} failed_one": "{{count}} failed",
   "{{count}} failed_many": "{{count}} failed",
   "{{count}} failed_other": "{{count}} failed",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} excluded disk_one": "{{count}} excluded disk",
-  "{{count}} excluded disk_many": "{{count}} excluded disk",
-  "{{count}} excluded disk_other": "{{count}} excluded disk",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} issues impacting this provider_one": "{{count}} issues impacting this provider",
   "{{count}} issues impacting this provider_many": "{{count}} issues impacting this provider",
   "{{count}} issues impacting this provider_other": "{{count}} issues impacting this provider",
@@ -55,21 +46,12 @@
   "{{count}} passphrase configured_one": "{{count}} frase de paso configurada",
   "{{count}} passphrase configured_many": "{{count}} frases de paso configuradas",
   "{{count}} passphrase configured_other": "{{count}} frases de paso configuradas",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} paused_one": "{{count}} paused",
   "{{count}} paused_many": "{{count}} paused",
   "{{count}} paused_other": "{{count}} paused",
   "{{count}} pixels wide_one": "{{count}} pixels wide",
   "{{count}} pixels wide_many": "{{count}} pixels wide",
   "{{count}} pixels wide_other": "{{count}} pixels wide",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} pixels wide_one": "{{count}} pixels wide",
-  "{{count}} pixels wide_many": "{{count}} pixels wide",
-  "{{count}} pixels wide_other": "{{count}} pixels wide",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} plan_one": "{{count}} plan_one",
   "{{count}} plan_many": "{{count}} plan",
   "{{count}} plan_other": "{{count}} planes_other",
@@ -98,17 +80,10 @@
   "{{status}} · VM overrides: {{count}}_one": "{{status}} · VM overrides: {{count}}",
   "{{status}} · VM overrides: {{count}}_many": "{{status}} · VM overrides: {{count}}",
   "{{status}} · VM overrides: {{count}}_other": "{{status}} · VM overrides: {{count}}",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_one": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_many": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_other": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{title}}": "{{title}}",
   "{{title}} migration": "Migración {{title}}",
   "{{total}} VM_one": "{{total}} máquina virtual_one",
@@ -374,8 +349,8 @@
   "Choose your Red Hat Virtualization provider": "Elija su proveedor de Red Hat Virtualization",
   "Choose your VMware provider.": "Elija su proveedor de VMware.",
   "Choosing the right migration type": "Cómo elegir el tipo de migración adecuado",
-  "Clear": "Clear",
   "Clear all filters": "Borrar todos los filtros",
+  "Clear IP mode selection": "Clear IP mode selection",
   "Clear offload options": "Borrar opciones de descarga",
   "Clear selection": "Borrar selección",
   "Click Create. You can save the mapping for future use.": "Haga clic en \"Crear\". Puede guardar la asociación para usarla más adelante.",

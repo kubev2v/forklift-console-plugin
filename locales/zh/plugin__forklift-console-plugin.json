@@ -21,31 +21,17 @@
   "{{completed}} of {{total}} {{name}}": "{{completed}}（{{total}} {{name}}）",
   "{{count}} affinity rule_one": "{{count}} 亲和性 rule_one",
   "{{count}} affinity rule_other": "{{count}} 亲和性 rule_other",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} canceled_other": "{{count}} canceled",
   "{{count}} cannot start_other": "{{count}} cannot start",
   "{{count}} completed_other": "{{count}} completed",
   "{{count}} excluded disk_other": "{{count}} excluded disk",
   "{{count}} failed_other": "{{count}} failed",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} excluded disk_other": "{{count}} excluded disk",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} issues impacting this provider_other": "{{count}} issues impacting this provider",
   "{{count}} migrating_other": "{{count}} migrating",
   "{{count}} passphrase configured_one": "{{count}} 密码短语 configured_one",
   "{{count}} passphrase configured_other": "{{count}} 密码短语 configured_other",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} paused_other": "{{count}} paused",
   "{{count}} pixels wide_other": "{{count}} pixels wide",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} pixels wide_other": "{{count}} pixels wide",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} plan_one": "{{count}} 计划",
   "{{count}} plan_other": "{{count}} 计划",
   "{{count}} virtual machine selected_one": "选择了 {{count}} 个虚拟机",
@@ -67,15 +53,8 @@
   "{{running}} running": "{{running}} running",
   "{{selectedLength}} hosts selected.": "选择了 {{selectedLength}} 个主机。",
   "{{status}} · VM overrides: {{count}}_other": "{{status}} · VM overrides: {{count}}",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_other": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{title}}": "{{title}}",
   "{{title}} migration": "{{title}} 迁移",
   "{{total}} VM_one": "{{total}} 虚拟机",
@@ -340,8 +319,8 @@
   "Choose your Red Hat Virtualization provider": "选择您的 Red Hat Virtualization 供应商",
   "Choose your VMware provider.": "选择您的 VMware 供应商。",
   "Choosing the right migration type": "选择正确的迁移类型",
-  "Clear": "Clear",
   "Clear all filters": "清除所有过滤",
+  "Clear IP mode selection": "Clear IP mode selection",
   "Clear offload options": "清除卸载选项",
   "Clear selection": "清除选择",
   "Click Create. You can save the mapping for future use.": "点创建。您可以保存映射以供以后使用。",

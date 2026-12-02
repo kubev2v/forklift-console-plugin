@@ -1,13 +1,21 @@
 .network-ip-mode {
   &__header {
-    align-items: center;
+    align-items: flex-start;
   }
 
   &__form {
-    margin-top: var(--pf-t--global--spacer--sm);
+    padding: 0 24px 24px 24px;
   }
 
   &__clear-button-container {
-    margin-left: var(--pf-t--global--spacer--sm);
+    padding-top: var(--pf-t--global--spacer--sm);
+    white-space: nowrap;
+  }
+
+  &__clear-button {
+    text-decoration: none;
+    &:hover {
+      text-decoration: none;
+    }
   }
 }

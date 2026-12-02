@@ -21,31 +21,17 @@
   "{{completed}} of {{total}} {{name}}": "{{total}} 件中 {{completed}} 件の {{name}}",
   "{{count}} affinity rule_one": "{{count}} 件のアフィニティールール",
   "{{count}} affinity rule_other": "{{count}} 件のアフィニティールール",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} canceled_other": "{{count}} canceled",
   "{{count}} cannot start_other": "{{count}} cannot start",
   "{{count}} completed_other": "{{count}} completed",
   "{{count}} excluded disk_other": "{{count}} excluded disk",
   "{{count}} failed_other": "{{count}} failed",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} excluded disk_other": "{{count}} excluded disk",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} issues impacting this provider_other": "{{count}} issues impacting this provider",
   "{{count}} migrating_other": "{{count}} migrating",
   "{{count}} passphrase configured_one": "{{count}} 件のパスフレーズが設定済み",
   "{{count}} passphrase configured_other": "{{count}} 件のパスフレーズが設定済み",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} paused_other": "{{count}} paused",
   "{{count}} pixels wide_other": "{{count}} pixels wide",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} pixels wide_other": "{{count}} pixels wide",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} plan_one": "{{count}} 件の計画",
   "{{count}} plan_other": "{{count}} 件の計画",
   "{{count}} virtual machine selected_one": "{{count}} 台の仮想マシンが選択済み",
@@ -67,15 +53,8 @@
   "{{running}} running": "{{running}} running",
   "{{selectedLength}} hosts selected.": "{{selectedLength}} 台のホストを選択済み。",
   "{{status}} · VM overrides: {{count}}_other": "{{status}} · VM overrides: {{count}}",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_other": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{title}}": "{{title}}",
   "{{title}} migration": "{{title}} 移行",
   "{{total}} VM_one": "{{total}} 台の仮想マシン",
@@ -340,8 +319,8 @@
   "Choose your Red Hat Virtualization provider": "Red Hat Virtualization プロバイダーを選択します",
   "Choose your VMware provider.": "VMware プロバイダーを選択します。",
   "Choosing the right migration type": "適切な移行タイプの選択",
-  "Clear": "Clear",
   "Clear all filters": "すべてのフィルターをクリア",
+  "Clear IP mode selection": "Clear IP mode selection",
   "Clear offload options": "オフロードオプションのクリア",
   "Clear selection": "選択のクリア",
   "Click Create. You can save the mapping for future use.": "作成をクリックします。後で使用するためにマッピングを保存できます。",

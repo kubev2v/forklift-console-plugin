@@ -72,11 +72,10 @@ const NetworkIPModeRow: FC<NetworkIPModeRowProps> = ({
                 shouldDirty: true,
                 shouldValidate: true,
               });
-              setIsExpanded(false);
             }}
             variant={ButtonVariant.link}
           >
-            {t('Clear')}
+            {t('Clear IP mode selection')}
           </Button>
         </SplitItem>
       </Split>

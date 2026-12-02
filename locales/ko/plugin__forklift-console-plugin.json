@@ -21,31 +21,17 @@
   "{{completed}} of {{total}} {{name}}": "{{completed}} / {{total}} {{name}}",
   "{{count}} affinity rule_one": "{{count}} 유사성 규칙",
   "{{count}} affinity rule_other": "{{count}} 유사성 규칙",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} canceled_other": "{{count}} canceled",
   "{{count}} cannot start_other": "{{count}} cannot start",
   "{{count}} completed_other": "{{count}} completed",
   "{{count}} excluded disk_other": "{{count}} excluded disk",
   "{{count}} failed_other": "{{count}} failed",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} excluded disk_other": "{{count}} excluded disk",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} issues impacting this provider_other": "{{count}} issues impacting this provider",
   "{{count}} migrating_other": "{{count}} migrating",
   "{{count}} passphrase configured_one": "{{count}} 암호 설정됨",
   "{{count}} passphrase configured_other": "{{count}} 암호 설정됨",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{count}} paused_other": "{{count}} paused",
   "{{count}} pixels wide_other": "{{count}} pixels wide",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{count}} pixels wide_other": "{{count}} pixels wide",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{count}} plan_one": "{{count}} 계획",
   "{{count}} plan_other": "{{count}} 계획",
   "{{count}} virtual machine selected_one": "{{count}}개의 가상 머신 선택됨",
@@ -67,15 +53,8 @@
   "{{running}} running": "{{running}} running",
   "{{selectedLength}} hosts selected.": "{{selectedLength}} 호스트가 선택되었습니다.",
   "{{status}} · VM overrides: {{count}}_other": "{{status}} · VM overrides: {{count}}",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
   "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)_other": "{{succeededCount}} of {{count}} VMs processed ({{percentage}}%)",
-=======
->>>>>>> 5317a6ebc0 (Add NetworkMap IP mode controls)
-=======
-  "{{succeeded}} of {{total}}": "{{succeeded}} of {{total}}",
->>>>>>> 6ab7b3fafa (fix(network-map): address CodeRabbit feedback for IP mode)
   "{{title}}": "{{title}}",
   "{{title}} migration": "{{title}} 마이그레이션",
   "{{total}} VM_one": "{{total}} VM",
@@ -340,8 +319,8 @@
   "Choose your Red Hat Virtualization provider": "Red Hat Virtualization 공급자를 선택하세요",
   "Choose your VMware provider.": "VMware 공급자를 선택하세요.",
   "Choosing the right migration type": "적절한 마이그레이션 유형 선택",
-  "Clear": "Clear",
   "Clear all filters": "모든 필터 지우기",
+  "Clear IP mode selection": "Clear IP mode selection",
   "Clear offload options": "오프로드 옵션 지우기",
   "Clear selection": "선택 해제",
   "Click Create. You can save the mapping for future use.": "만들기를 클릭하세요. 매핑을 저장하여 나중에 사용할 수 있습니다.",
