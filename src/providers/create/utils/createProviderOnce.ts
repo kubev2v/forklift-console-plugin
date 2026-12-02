@@ -9,6 +9,7 @@ import { createProvider } from './createProvider';
 import { createProviderSecret } from './createProviderSecret';
 import { findCreatedProvider } from './findCreatedProvider';
 import { patchProviderSecretOwner } from './patchProviderSecretOwner';
+import { prepareProviderSubmission } from './prepareProviderSubmission';
 import type { ProviderCreationProgress } from './providerCreation.types';
 import { providerCredentialsChanged, validateProviderRetry } from './validateProviderRetry';
 
@@ -31,7 +32,12 @@ const createProviderResources = async (
   formData: CreateProviderFormData,
   progress: ProviderCreationProgress,
 ): Promise<V1beta1Provider> => {
-  const resources = buildProviderResources(formData);
+  const generation = progress.generation ?? 0;
+  const submission = await prepareProviderSubmission(formData);
+  if ((progress.generation ?? 0) !== generation) {
+    throw new Error(t('Provider creation cancelled'));
+  }
+  const resources = buildProviderResources(submission.formData, submission.ec2Target);
   const previousResources = progress.resources;
   validateProviderRetry(resources, progress);
   progress.resources = resources;

@@ -83,7 +83,6 @@ const CreateProviderWizardFooter: FC<CreateProviderWizardFooterProps> = ({
           <ActionListItem>
             <Button
               data-testid="provider-cancel-button"
-              isDisabled={isSubmitting}
               onClick={async () => {
                 await onCancel();
                 navigate(-1)?.catch(() => undefined);

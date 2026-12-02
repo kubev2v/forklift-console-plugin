@@ -63,6 +63,12 @@ export const useCreateProviderWorkflow = ({
           }
           navigate(getProviderDetailsPageUrl(provider))?.catch(() => undefined);
         } catch (error) {
+          // Cancellation is signalled by a generation bump in onCancel; the in-flight
+          // promise rejects with 'Provider creation cancelled' but creationProgress.current
+          // has already been reset, so there is no cancelled flag to check.
+          if (error instanceof Error && error.message === t('Provider creation cancelled')) {
+            return;
+          }
           trackEvent(TELEMETRY_EVENTS.PROVIDER_CREATE_FAILED, {
             error: error instanceof Error ? error.message : 'Unknown error',
             namespace,
@@ -117,8 +123,14 @@ export const useCreateProviderWorkflow = ({
     if (secret && !provider) {
       await k8sDelete({ model: SecretModel, resource: secret }).catch(() => undefined);
     }
+    // Bump generation so an in-flight prepareProviderSubmission (EC2 auto-detect) that
+    // resolves after Cancel is ignored. The check lives in createProviderOnce.
+    const previousProgress = creationProgress.current;
+    const nextGeneration = (previousProgress.generation ?? 0) + 1;
+    // eslint-disable-next-line require-atomic-updates -- Mark in-flight creation as cancelled.
+    previousProgress.generation = nextGeneration;
     // eslint-disable-next-line require-atomic-updates -- Cancelling ends this wizard session.
-    creationProgress.current = {};
+    creationProgress.current = { generation: nextGeneration };
     deploymentInFlight.current = false;
     templateCreated.current = false;
   }, []);
