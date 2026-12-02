@@ -6,6 +6,7 @@ import { Table, TableVariant, Tbody, Td, Th, Thead, Tr } from '@patternfly/react
 import { useForkliftTranslation } from '@utils/i18n';
 import { NetworkMapFieldId, type NetworkMapping } from '@utils/mappings/networkMap';
 
+import { REVIEW_TABLE_HEADER_WIDTH } from './utils/constants';
 type NetworkMapReviewTableProps = {
   networkMap: NetworkMapping[];
 };
@@ -37,9 +38,9 @@ const NetworkMapReviewTable: FC<NetworkMapReviewTableProps> = ({ networkMap }) =
       >
         <Thead>
           <Tr>
-            <Th width={40}>{t('Source network')}</Th>
-            <Th width={40}>{t('Target network')}</Th>
-            <Th width={20}>{t('Network IP mode')}</Th>
+            <Th width={REVIEW_TABLE_HEADER_WIDTH}>{t('Source network')}</Th>
+            <Th width={REVIEW_TABLE_HEADER_WIDTH}>{t('Target network')}</Th>
+            <Th width={REVIEW_TABLE_HEADER_WIDTH}>{t('Network IP mode')}</Th>
           </Tr>
         </Thead>
 

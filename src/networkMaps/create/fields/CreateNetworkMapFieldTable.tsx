@@ -80,12 +80,12 @@ const CreateNetworkMapFieldTable: FC = () => {
         {
           isRequired: true,
           label: networkMapFieldLabels[NetworkMapFieldId.SourceNetwork],
-          width: 40,
+          width: 45,
         },
         {
           isRequired: true,
           label: networkMapFieldLabels[NetworkMapFieldId.TargetNetwork],
-          width: 40,
+          width: 45,
         },
       ]}
       removeButton={{

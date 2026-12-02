@@ -114,8 +114,8 @@ const NetworkMapFieldTable: FC<NetworkMapFieldTableProps> = ({
           ],
         }))}
         headers={[
-          { label: netMapFieldLabels[NetworkMapFieldId.SourceNetwork], width: 40 },
-          { label: netMapFieldLabels[NetworkMapFieldId.TargetNetwork], width: 40 },
+          { label: netMapFieldLabels[NetworkMapFieldId.SourceNetwork], width: 45 },
+          { label: netMapFieldLabels[NetworkMapFieldId.TargetNetwork], width: 45 },
         ]}
         removeButton={{
           isDisabled: () => netMappingFields.length <= 1,
