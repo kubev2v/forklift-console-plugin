@@ -1,4 +1,4 @@
-import { expect, type Locator, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import {
   MIGRATION_CANCELED_UID,
@@ -130,18 +130,14 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historySection.cell(MIGRATION_SUCCEEDED_UID, 7)).toHaveText('19 MiB/s');
 
     await historySection.expand(MIGRATION_SUCCEEDED_UID);
-    const { vmBreakdown } = historySection;
-    const vmRow = (name: string): Locator =>
-      vmBreakdown.locator('tbody').getByRole('row').filter({ hasText: name });
-
-    await expect(vmRow('perf-vm-a').getByRole('cell').nth(2)).toHaveText('60.0 GiB');
-    await expect(vmRow('perf-vm-a').getByRole('cell').nth(3)).toHaveText('1h 30m');
-    await expect(vmRow('perf-vm-a').getByRole('cell').nth(4)).toHaveText('11 MiB/s');
-    await expect(vmRow('perf-vm-a').getByRole('cell').nth(1)).toHaveText('Succeeded');
-    await expect(vmRow('perf-vm-b').getByRole('cell').nth(2)).toHaveText('40.0 GiB');
-    await expect(vmRow('perf-vm-b').getByRole('cell').nth(3)).toHaveText('1h 20m');
-    await expect(vmRow('perf-vm-b').getByRole('cell').nth(4)).toHaveText('8.5 MiB/s');
-    await expect(vmRow('perf-vm-b').getByRole('cell').nth(1)).toHaveText('Succeeded');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(2)).toHaveText('60.0 GiB');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(3)).toHaveText('1h 30m');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(4)).toHaveText('11 MiB/s');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(1)).toHaveText('Succeeded');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(2)).toHaveText('40.0 GiB');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(3)).toHaveText('1h 20m');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(4)).toHaveText('8.5 MiB/s');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(1)).toHaveText('Succeeded');
   });
 
   test('An empty history renders the summary as 0 runs with no migration rows', async ({

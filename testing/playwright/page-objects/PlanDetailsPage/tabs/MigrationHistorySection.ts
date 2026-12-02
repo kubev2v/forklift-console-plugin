@@ -34,4 +34,8 @@ export class MigrationHistorySection {
   get vmBreakdown(): Locator {
     return this.page.getByTestId('migration-history-vm-breakdown');
   }
+
+  vmRow(vmId: string): Locator {
+    return this.page.getByTestId(`migration-history-vm-${vmId}`);
+  }
 }
