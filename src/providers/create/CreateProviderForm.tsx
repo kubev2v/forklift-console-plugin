@@ -14,6 +14,7 @@ import { useCreateProviderPlacement } from './hooks/useCreateProviderPlacement';
 import { useCreateProviderWorkflow } from './hooks/useCreateProviderWorkflow';
 import { getDefaultFormValues } from './utils/getDefaultFormValues';
 import { PROVIDER_DETAILS_STEP_ID, PROVIDER_PLACEMENT_STEP_ID } from './utils/wizardConstants';
+import CreateProviderErrorAlert from './CreateProviderErrorAlert';
 import CreateProviderFormContextProvider from './CreateProviderFormContextProvider';
 import CreateProviderPlacementStep from './CreateProviderPlacementStep';
 import CreateProviderWizardFooter from './CreateProviderWizardFooter';
@@ -97,11 +98,7 @@ const CreateProviderForm: FC = () => {
               >
                 <ProviderTypeFields />
               </fieldset>
-              {apiError && !createdProvider && (
-                <Alert isInline title={t('Error creating provider')} variant={AlertVariant.danger}>
-                  {apiError.message}
-                </Alert>
-              )}
+              {apiError && !createdProvider && <CreateProviderErrorAlert apiError={apiError} />}
             </Form>
           </WizardStep>
           <WizardStep
