@@ -1,0 +1,5 @@
+---
+description: Rules for taking UI screenshots and screen recordings with MCP tools
+alwaysApply: false
+---
+@.agents/rules/taking-screenshots.md

@@ -1,0 +1,5 @@
+---
+description: Plan scheduler - VM scheduling logic, concurrency limits, per-provider batching
+alwaysApply: false
+---
+@.agents/rules/backend/plans/scheduler.md

@@ -1,0 +1,5 @@
+---
+description: Forklift Console Plugin project context and domain knowledge
+alwaysApply: true
+---
+@.agents/rules/project-context.md

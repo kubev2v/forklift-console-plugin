@@ -1,0 +1,5 @@
+---
+description: Network maps and storage maps architecture -- list, create, details pages, plan integration, offload plugins
+alwaysApply: false
+---
+@.agents/rules/frontend/mappings.md

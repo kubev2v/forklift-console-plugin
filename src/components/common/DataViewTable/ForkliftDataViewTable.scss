@@ -1,0 +1,136 @@
+.forklift-data-view-table-layout {
+  min-width: 0;
+  width: 100%;
+}
+
+.forklift-data-view-table {
+  --pf-v6-c-table--m-truncate--cell--MinWidth: 0;
+  --pf-v6-c-table__text--m-truncate--MinWidth: 0;
+
+  background-color: var(--pf-v6-c-table--BackgroundColor);
+
+  th[data-resizable-column='true'] {
+    --pf-v6-c-table__sort--MinWidth: 0;
+    --pf-v6-c-table__th--m-help--MinWidth: 0;
+  }
+
+  // PatternFly can cache distributed space as an inline control-header minimum.
+  th[data-action-column='true'],
+  th[data-table-control-column] {
+    min-width: 0 !important;
+  }
+
+  colgroup[data-default-column-widths='true'] col {
+    width: var(--forklift-default-column-width, auto);
+  }
+
+  &[data-column-resize-active='true'] colgroup[data-default-column-widths='true'] col {
+    width: auto;
+  }
+
+  // A zero preferred width leaves PatternFly's live minimum as the resized column's exact size.
+  &[data-column-widths-customized='true'] [data-column-width-fixed='true'] {
+    width: 0;
+  }
+
+  &[data-column-widths-customized='true'] [data-column-width-spacer='true'] {
+    min-width: 0 !important;
+    padding: 0;
+    width: 100%;
+  }
+
+  &[data-column-widths-customized='true'] th[data-action-column='true'],
+  &[data-column-widths-customized='true'] th[data-table-control-column] {
+    width: 0;
+  }
+
+  &[data-column-widths-customized='false'] [data-column-width-spacer='true'] {
+    display: none;
+  }
+
+  & &__resizable-header {
+    position: relative;
+    padding-inline-end: 2.5rem;
+
+    button:not([data-resize-handle='true']) {
+      max-inline-size: 100%;
+      min-inline-size: 0;
+
+      > div,
+      > div > span {
+        min-inline-size: 0;
+      }
+    }
+  }
+
+  & &__header-title {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+
+  & &__resize-handle {
+    align-items: center;
+    block-size: 2rem;
+    cursor: grab;
+    display: flex;
+    font-size: inherit;
+    inline-size: 2rem;
+    // Anchored to the measured title centre (see ResizableHeaderTitle) so the handle
+    // lines up with the column title instead of the header's padding box.
+    inset-block-end: auto;
+    inset-block-start: var(--forklift-resize-handle-center, 50%);
+    inset-inline-end: 0;
+    justify-content: center;
+    line-height: inherit;
+    margin-block: 0;
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+    padding: 0;
+    position: absolute;
+    touch-action: none;
+    transform: translateY(-50%);
+    z-index: 1;
+
+    svg {
+      font-size: var(--pf-v6-c-button--FontSize);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline-offset: var(--pf-t--global--focus-ring--position--inset);
+    }
+  }
+
+  & &__resize-status,
+  & &__title-probe {
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  & &__title-probe {
+    inline-size: 4ch;
+  }
+
+  [data-table-control-column='expand']:first-child {
+    padding-inline-start: var(--pf-v6-c-table__toggle--PaddingInlineStart);
+    padding-inline-end: var(--pf-v6-c-table__toggle--PaddingInlineEnd);
+  }
+
+  // Glass surfaces and late-loaded PF styles can make even the sticky token translucent.
+  & &__sticky-cell,
+  th[data-action-column='true'],
+  [data-table-control-column] {
+    background-color: rgb(from var(--pf-v6-c-table__sticky-cell--BackgroundColor) r g b / 1);
+  }
+}

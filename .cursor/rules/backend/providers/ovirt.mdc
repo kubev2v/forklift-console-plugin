@@ -1,0 +1,5 @@
+---
+description: oVirt provider - Engine API inventory, data model, REST API, storage domains, networks
+alwaysApply: false
+---
+@.agents/rules/backend/providers/ovirt.md

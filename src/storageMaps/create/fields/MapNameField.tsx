@@ -1,0 +1,43 @@
+import type { FC } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { storageMapFieldLabels } from 'src/storageMaps/utils/constants';
+
+import FormGroupWithErrorText from '@components/common/FormGroupWithErrorText';
+import { TextInput } from '@patternfly/react-core';
+import { getInputValidated } from '@utils/form';
+import { useForkliftTranslation } from '@utils/i18n';
+import { StorageMapFieldId } from '@utils/storage/types';
+import { validateMapName } from '@utils/validation/mapNameValidation';
+
+import type { CreateStorageMapFormData } from '../types';
+
+const MapNameField: FC = () => {
+  const { t } = useForkliftTranslation();
+  const {
+    control,
+    formState: { isSubmitting },
+    getFieldState,
+  } = useFormContext<CreateStorageMapFormData>();
+  const { error } = getFieldState(StorageMapFieldId.MapName);
+
+  return (
+    <FormGroupWithErrorText
+      fieldId={StorageMapFieldId.MapName}
+      isRequired
+      label={storageMapFieldLabels[StorageMapFieldId.MapName]}
+    >
+      <Controller
+        control={control}
+        name={StorageMapFieldId.MapName}
+        render={({ field }) => (
+          <TextInput {...field} isDisabled={isSubmitting} validated={getInputValidated(error)} />
+        )}
+        rules={{
+          validate: (value) => validateMapName(value, t('Storage map')),
+        }}
+      />
+    </FormGroupWithErrorText>
+  );
+};
+
+export default MapNameField;

@@ -1,0 +1,6 @@
+---
+description: TypeScript conventions and type safety rules
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+@.agents/rules/typescript.md

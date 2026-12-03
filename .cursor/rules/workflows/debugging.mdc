@@ -1,0 +1,5 @@
+---
+description: Systematic debugging workflow
+alwaysApply: false
+---
+@.agents/rules/workflows/debugging.md

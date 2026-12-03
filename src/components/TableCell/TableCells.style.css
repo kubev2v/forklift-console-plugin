@@ -1,0 +1,11 @@
+.forklift-table__flex-cell-label {
+  margin-left: var(--pf-t--global--spacer--xs);
+}
+
+.forklift-table__cell {
+  white-space: nowrap;
+}
+
+.forklift-table-link-cell--truncate {
+  max-width: 30ch;
+}

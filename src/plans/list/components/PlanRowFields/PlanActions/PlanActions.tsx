@@ -1,0 +1,16 @@
+import type { FC } from 'react';
+import PlanActionsDropdown from 'src/plans/actions/PlanActionsDropdown';
+
+import { Flex, FlexItem } from '@patternfly/react-core';
+
+import type { PlanFieldProps } from '../utils/types';
+
+const PlanActions: FC<PlanFieldProps> = ({ plan }) => (
+  <Flex flex={{ default: 'flex_3' }} flexWrap={{ default: 'nowrap' }}>
+    <FlexItem align={{ default: 'alignRight' }}>
+      <PlanActionsDropdown plan={plan} />
+    </FlexItem>
+  </Flex>
+);
+
+export default PlanActions;

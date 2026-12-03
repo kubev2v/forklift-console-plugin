@@ -1,0 +1,5 @@
+---
+description: EC2 provider - AWS SDK inventory, adapter, migrator, platform-gated availability
+alwaysApply: false
+---
+@.agents/rules/backend/providers/ec2.md

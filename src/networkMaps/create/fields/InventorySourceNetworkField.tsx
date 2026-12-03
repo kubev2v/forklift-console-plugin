@@ -1,0 +1,98 @@
+import type { FC } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { getMapResourceLabel } from 'src/plans/create/steps/utils';
+import type { InventoryNetwork } from 'src/utils/hooks/useNetworks';
+
+import FormGroupWithErrorText from '@components/common/FormGroupWithErrorText';
+import Select from '@components/common/Select';
+import { SelectList, SelectOption } from '@patternfly/react-core';
+import { getDuplicateValues, isEmpty } from '@utils/helpers';
+import { useForkliftTranslation } from '@utils/i18n';
+import type { MappingValue } from '@utils/types';
+
+import type { CreateNetworkMapFormData } from '../types';
+
+/**
+ * Displays a flat list of source networks from provider inventory.
+ *
+ * NOTE: This component does NOT perform Hyper-V VLAN disambiguation because it
+ * operates at the provider inventory level without VM context. Per-VM VLAN
+ * conflicts (multiple NICs on the same switch with different VLANs) are only
+ * detected in the plan wizard flow where selected VMs are known.
+ * See getHypervVlanQualifiedNetworks() in plans/create/steps/network-map/utils.ts.
+ *
+ * Duplicate source network selection is allowed to support NAD pool mapping
+ * (MTV-5511): multiple mapping rows with the same source network, each
+ * pointing to a different destination NAD.
+ */
+type InventorySourceNetworkFieldProps = {
+  fieldId: string;
+  sourceNetworks: InventoryNetwork[];
+};
+
+const InventorySourceNetworkField: FC<InventorySourceNetworkFieldProps> = ({
+  fieldId,
+  sourceNetworks,
+}) => {
+  const {
+    control,
+    formState: { isSubmitting },
+    trigger,
+  } = useFormContext<CreateNetworkMapFormData>();
+  const { t } = useForkliftTranslation();
+
+  const duplicateLabels = getDuplicateValues(sourceNetworks, (network) =>
+    getMapResourceLabel(network),
+  );
+
+  return (
+    <FormGroupWithErrorText fieldId={fieldId} isRequired>
+      <Controller
+        control={control}
+        name={fieldId}
+        render={({ field }) => (
+          <Select
+            id={fieldId}
+            isDisabled={isSubmitting}
+            onSelect={async (_event, value) => {
+              field.onChange(value);
+              await trigger();
+            }}
+            placeholder={t('Select source network')}
+            ref={field.ref}
+            testId={`source-network-${fieldId}`}
+            value={(field.value as MappingValue).name}
+          >
+            <SelectList>
+              {isEmpty(sourceNetworks) ? (
+                <SelectOption isDisabled key="empty">
+                  {t('Select a source provider to list available source networks')}
+                </SelectOption>
+              ) : (
+                sourceNetworks.map((network) => {
+                  const networkLabel = getMapResourceLabel(network);
+                  const networkValue: MappingValue = {
+                    id: network.id,
+                    name: networkLabel,
+                  };
+
+                  return (
+                    <SelectOption
+                      description={duplicateLabels.has(networkLabel) ? network.id : undefined}
+                      key={network.id}
+                      value={networkValue}
+                    >
+                      {networkLabel}
+                    </SelectOption>
+                  );
+                })
+              )}
+            </SelectList>
+          </Select>
+        )}
+      />
+    </FormGroupWithErrorText>
+  );
+};
+
+export default InventorySourceNetworkField;

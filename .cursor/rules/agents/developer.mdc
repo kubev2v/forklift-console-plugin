@@ -1,0 +1,5 @@
+---
+description: Senior Developer agent - code quality and architecture
+alwaysApply: false
+---
+@.agents/rules/agents/developer.md

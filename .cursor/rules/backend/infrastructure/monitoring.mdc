@@ -1,0 +1,5 @@
+---
+description: Forklift monitoring - Prometheus metrics, collection loops, HTTPS endpoint
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/monitoring.md

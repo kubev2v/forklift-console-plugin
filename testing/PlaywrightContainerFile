@@ -1,0 +1,51 @@
+FROM mcr.microsoft.com/playwright:v1.62.1-noble
+
+ARG GIT_COMMIT=unknown
+ARG BUILD_DATE=unknown
+ARG VERSION=dev
+
+LABEL org.opencontainers.image.created="${BUILD_DATE}" \
+    org.opencontainers.image.source="https://github.com/kubev2v/forklift-console-plugin" \
+    org.opencontainers.image.version="${VERSION}" \
+    org.opencontainers.image.revision="${GIT_COMMIT}" \
+    org.opencontainers.image.title="MTV UI Tests" 
+
+ENV LC_ALL=en_US \
+    IMAGE_VERSION="${VERSION}" \
+    IMAGE_GIT_COMMIT="${GIT_COMMIT}" \
+    IMAGE_BUILD_DATE="${BUILD_DATE}" \
+    NFS_MOUNT_PATH=""
+
+WORKDIR /test-runner
+
+USER root
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl ca-certificates python3 python3-pip \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install OpenShift CLI tools
+RUN curl -sL https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable/openshift-client-linux.tar.gz \
+    | tar -xz -C /usr/local/bin oc kubectl \
+    && chmod +x /usr/local/bin/oc /usr/local/bin/kubectl
+
+# Install Python dependencies for Report Portal (rp-uploader cloned at runtime)
+RUN pip3 install --no-cache-dir --break-system-packages \
+    PyYAML requests lxml 'reportportal-client~=5.0.0' \
+    xmltodict jinja2 packaging setuptools suds-py3
+
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+
+# Build context is ./testing (GitHub Actions workflow pre-copies locales/ into testing/locales/).
+# Run: cp -r locales/ testing/locales/ && podman build -f testing/PlaywrightContainerFile ./testing
+COPY . .
+
+RUN chmod +x run-tests.sh && \
+    chown -R 1001:0 /test-runner && \
+    chmod -R g+w /test-runner
+
+USER 1001
+
+CMD ["./run-tests.sh"]

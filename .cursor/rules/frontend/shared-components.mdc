@@ -1,0 +1,5 @@
+---
+description: Shared components catalog with "used by" index across all feature directories
+alwaysApply: false
+---
+@.agents/rules/frontend/shared-components.md

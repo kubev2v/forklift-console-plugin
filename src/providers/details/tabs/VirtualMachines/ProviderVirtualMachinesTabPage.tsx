@@ -1,0 +1,40 @@
+import type { FC } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { useInventoryVms } from 'src/utils/hooks/useInventoryVms';
+import { useForkliftTranslation } from 'src/utils/i18n';
+
+import { ErrorState } from '@components/common/Page/PageStates';
+import LoadingSuspend from '@components/LoadingSuspend';
+
+import { useProvider } from '../../hooks/useProvider';
+import type { ProviderDetailsPageProps } from '../../utils/types';
+
+import VirtualMachinesListSection from './components/VirtualMachinesListSection';
+import { PROVIDER_DETAILS_VMS_TAB_FIELDS } from './utils/constants';
+
+const ProviderVirtualMachinesTabPage: FC<ProviderDetailsPageProps> = ({ name, namespace }) => {
+  const { t } = useForkliftTranslation();
+  const { provider } = useProvider(name, namespace);
+  const [vmData, vmDataLoading, vmDataError] = useInventoryVms({ provider });
+  const { control } = useForm();
+
+  if (vmDataError) {
+    return <ErrorState title={t('Unable to retrieve virtual machines data.')} />;
+  }
+
+  if (vmDataLoading) {
+    return <LoadingSuspend />;
+  }
+
+  return (
+    <Controller
+      control={control}
+      name={PROVIDER_DETAILS_VMS_TAB_FIELDS.Vms}
+      render={() => (
+        <VirtualMachinesListSection providerData={{ provider, vmData, vmDataLoading }} />
+      )}
+    />
+  );
+};
+
+export default ProviderVirtualMachinesTabPage;

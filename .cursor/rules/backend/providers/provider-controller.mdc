@@ -1,0 +1,5 @@
+---
+description: Provider controller - common reconciliation loop, inventory lifecycle, credentials, status phases
+alwaysApply: false
+---
+@.agents/rules/backend/providers/provider-controller.md

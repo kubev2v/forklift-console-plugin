@@ -1,0 +1,28 @@
+import type { FC, ReactElement } from 'react';
+import { TableIconCell } from 'src/components/TableCell/TableIconCell';
+import type { ProviderVmData } from 'src/utils/types';
+
+import { Tooltip } from '@patternfly/react-core';
+import { OffIcon, PowerOffIcon, UnknownIcon } from '@patternfly/react-icons';
+import { useForkliftTranslation } from '@utils/i18n';
+import { getVmPowerState, type PowerState } from '@utils/virtual-machines/getVmPowerState';
+
+const VirtualMachinePowerStateCell: FC<{ vmData: ProviderVmData }> = ({ vmData }) => {
+  const { t } = useForkliftTranslation();
+
+  const powerState = getVmPowerState(vmData?.vm);
+  const states: Record<PowerState, [ReactElement, string, string]> = {
+    off: [<OffIcon color="grey" key="off" />, t('Powered off'), t('Off')],
+    on: [<PowerOffIcon color="green" key="on" />, t('Powered on'), t('On')],
+    unknown: [<UnknownIcon key="unknown" />, t('Unknown power state'), t('Unknown')],
+  };
+  const [icon, tooltipText, shortText] = states[powerState] || states.unknown;
+
+  return (
+    <TableIconCell icon={<Tooltip content={tooltipText}>{icon}</Tooltip>}>
+      {shortText}
+    </TableIconCell>
+  );
+};
+
+export default VirtualMachinePowerStateCell;

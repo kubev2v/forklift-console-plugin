@@ -1,0 +1,5 @@
+---
+description: Workflow for creating new React components
+alwaysApply: false
+---
+@.agents/rules/workflows/new-component.md

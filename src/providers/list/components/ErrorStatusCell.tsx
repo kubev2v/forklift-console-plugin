@@ -1,0 +1,61 @@
+import type { FC, ReactNode } from 'react';
+import { Link } from 'react-router';
+import { useForkliftTranslation } from 'src/utils/i18n';
+
+import SmartLinkify from '@components/common/SmartLinkify';
+import { ProviderModelRef } from '@forklift-ui/types';
+import { Button, ButtonVariant, Content, ContentVariants, Popover } from '@patternfly/react-core';
+import { getResourceUrl } from '@utils/getResourceUrl';
+
+import type { CellProps } from './CellProps';
+
+export const ErrorStatusCell: FC<CellProps & { children: ReactNode; phaseLabel: string }> = ({
+  children,
+  data,
+  phaseLabel,
+}) => {
+  const { t } = useForkliftTranslation();
+  const { provider } = data;
+  const providerURL = getResourceUrl({
+    name: provider?.metadata?.name,
+    namespace: provider?.metadata?.namespace,
+    reference: ProviderModelRef,
+  });
+
+  // Find the error message from the status conditions
+  const bodyContent = provider?.status?.conditions?.find(
+    (condition) => condition?.category === 'Critical',
+  )?.message;
+
+  // Set the footer content
+  const footerContent = (
+    <Content>
+      <Content component={ContentVariants.p}>{t(`The provider is not ready.`)}</Content>
+      <Content component={ContentVariants.p}>
+        {t(
+          `To troubleshoot, view the provider status available in the provider details page
+          and check the Forklift controller pod logs.`,
+        )}
+      </Content>
+      <Content component={ContentVariants.p}>
+        <Link to={providerURL}>{t('View provider details')}</Link>
+      </Content>
+    </Content>
+  );
+
+  return (
+    <Popover
+      bodyContent={bodyContent && <SmartLinkify>{bodyContent}</SmartLinkify>}
+      footerContent={footerContent}
+      headerContent={phaseLabel}
+    >
+      <Button
+        data-testid="popover-status-button-providers-list"
+        isInline
+        variant={ButtonVariant.link}
+      >
+        {children}
+      </Button>
+    </Popover>
+  );
+};

@@ -1,0 +1,5 @@
+---
+description: Security Reviewer agent - vulnerabilities and security best practices
+alwaysApply: false
+---
+@.agents/rules/agents/security-reviewer.md

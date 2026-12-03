@@ -1,0 +1,5 @@
+---
+description: StorageMap controller - validation, inventory-based checks, offload plugins, mapping structure
+alwaysApply: false
+---
+@.agents/rules/backend/mappings/storage-map.md

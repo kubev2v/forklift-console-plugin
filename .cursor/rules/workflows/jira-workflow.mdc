@@ -1,0 +1,5 @@
+---
+description: Workflow for working with Jira tickets using MCP
+alwaysApply: false
+---
+@.agents/rules/workflows/jira-workflow.md

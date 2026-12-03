@@ -1,0 +1,5 @@
+---
+description: Hyper-V provider - WinRM inventory, PowerShell scripts, SMB storage, driver library, REST API, HyperVProviderServer CRD
+alwaysApply: false
+---
+@.agents/rules/backend/providers/hyperv.md

@@ -1,0 +1,5 @@
+---
+description: Migration pipeline - itineraries (cold/warm/conversion), VM phases, disk transfer, copy-offload, KubeVirt resources
+alwaysApply: false
+---
+@.agents/rules/backend/plans/migration-pipeline.md

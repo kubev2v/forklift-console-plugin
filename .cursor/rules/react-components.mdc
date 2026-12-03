@@ -1,0 +1,6 @@
+---
+description: React component patterns and PatternFly usage
+globs: "**/*.tsx"
+alwaysApply: false
+---
+@.agents/rules/react-components.md

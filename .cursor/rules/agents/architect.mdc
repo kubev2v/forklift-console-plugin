@@ -1,0 +1,5 @@
+---
+description: Frontend Architect agent - page composition, blast radius analysis, component maps
+alwaysApply: false
+---
+@.agents/rules/agents/architect.md

@@ -1,0 +1,82 @@
+import { ADD, REPLACE } from '@components/ModalForm/utils/constants';
+import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
+import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
+import { getPlanVirtualMachines } from '@utils/crds/plans/selectors';
+import { t } from '@utils/i18n';
+
+export const isNotFirstKeyOrRootFilesystem = (diskKey: string | undefined): boolean =>
+  Boolean(diskKey) && !diskKey?.startsWith('/dev/sd');
+/**
+ * Gets the label for a root disk by its key.
+ * @param {string | number} diskKey - The key representing the disk option.
+ * @returns {string} The label for the root disk.
+ */
+export const getRootDiskLabelByKey = (diskKey: string | number | undefined): string => {
+  const diskLetters = 'abcdefghijklmnopqrstuvwxyz';
+  const partitionNumbers = '0123456789';
+
+  // Default is first root disk
+  if (!diskKey) {
+    return t('First root device');
+  }
+
+  const key = diskKey.toString();
+
+  if (key.startsWith('/dev/sd') && key.length >= 8) {
+    const diskLetter = key.charAt(7);
+    const partitionNumber = key.length > 8 ? key.slice(8) : '';
+
+    const diskIndex = diskLetters.indexOf(diskLetter);
+    if (diskIndex === -1 || (partitionNumber && !partitionNumbers.includes(partitionNumber[0]))) {
+      // If format is unrecognized, just return the key as label
+      return key;
+    }
+
+    const diskPosition = [
+      'First',
+      'Second',
+      'Third',
+      'Fourth',
+      'Fifth',
+      'Sixth',
+      'Seventh',
+      'Eighth',
+      'Ninth',
+      'Tenth',
+    ][diskIndex];
+    if (!diskPosition) {
+      return key;
+    }
+    const partitionPosition = partitionNumber ? `${partitionNumber} partition` : '';
+
+    const partitionSuffix = partitionPosition ? ` ${partitionPosition}` : '';
+    return `${diskPosition} HD${partitionSuffix} (${key})`;
+  }
+  // If format is unrecognized, just return the key as label
+  return key;
+};
+
+export const onConfirmRootDisk = async (
+  resource: V1beta1Plan,
+  newValue: string,
+): Promise<V1beta1Plan> => {
+  const vms = getPlanVirtualMachines(resource);
+  const op = vms ? REPLACE : ADD;
+
+  const updatedVMs = vms.map((vm) => ({
+    ...vm,
+    rootDisk: newValue || undefined,
+  }));
+
+  return k8sPatch({
+    data: [
+      {
+        op,
+        path: '/spec/vms',
+        value: updatedVMs,
+      },
+    ],
+    model: PlanModel,
+    resource,
+  });
+};

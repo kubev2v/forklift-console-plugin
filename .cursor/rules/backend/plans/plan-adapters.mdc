@@ -1,0 +1,5 @@
+---
+description: Plan adapters - provider-specific migration logic, Builder/Client/Validator interfaces
+alwaysApply: false
+---
+@.agents/rules/backend/plans/plan-adapters.md

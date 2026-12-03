@@ -1,0 +1,5 @@
+---
+description: Forklift backend architecture - entry points, deployment roles, controller-runtime framework
+alwaysApply: false
+---
+@.agents/rules/backend/architecture.md

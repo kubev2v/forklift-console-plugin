@@ -1,0 +1,5 @@
+---
+description: Forklift & Migration Expert agent - domain knowledge and migration patterns
+alwaysApply: false
+---
+@.agents/rules/agents/forklift-expert.md

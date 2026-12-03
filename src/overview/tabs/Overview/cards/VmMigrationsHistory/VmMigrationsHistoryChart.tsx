@@ -1,0 +1,136 @@
+import { type ReactElement, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import type { Interval } from 'luxon';
+import { TimeRangeOptions } from 'src/overview/tabs/Overview/utils/timeRangeOptions';
+
+import { PlanModelRef } from '@forklift-ui/types';
+import {
+  Chart,
+  ChartArea,
+  ChartAxis,
+  ChartStack,
+  ChartVoronoiContainer,
+} from '@patternfly/react-charts/victory';
+import { Button, ButtonVariant } from '@patternfly/react-core';
+import { TELEMETRY_EVENTS } from '@utils/analytics/constants';
+import { useForkliftAnalytics } from '@utils/analytics/hooks/useForkliftAnalytics';
+import { getResourceUrl } from '@utils/getResourceUrl';
+import { useForkliftTranslation } from '@utils/i18n';
+
+import useMigrationCounts from '../../hooks/useMigrationCounts';
+import { ChartColors } from '../../utils/colors';
+import type { ChartDatumWithName, MigrationDataPoint } from '../../utils/types';
+
+import { useResizeObserver } from './useResizeObserver';
+import { getAreaProps, getTickValues, MAX_DOMAIN_Y } from './vmMigrationsChartUtils';
+
+type VmMigrationsHistoryChartProps = {
+  selectedRange: TimeRangeOptions;
+  vmMigrationsDataPoints: {
+    failed: MigrationDataPoint[];
+    running: MigrationDataPoint[];
+    succeeded: MigrationDataPoint[];
+  };
+};
+
+const VmMigrationsHistoryChart = ({
+  selectedRange,
+  vmMigrationsDataPoints,
+}: VmMigrationsHistoryChartProps): ReactElement => {
+  const { t } = useForkliftTranslation();
+  const { trackEvent } = useForkliftAnalytics();
+  const { count } = useMigrationCounts();
+  const chartContainerRef = useRef<HTMLDivElement>(null);
+  const chartDimensions = useResizeObserver(chartContainerRef);
+  const { failed, running, succeeded } = vmMigrationsDataPoints;
+  const navigate = useNavigate();
+  const [activeArea, setActiveArea] = useState<string | null>(null);
+  const [activeInterval, setActiveInterval] = useState<Interval | null>(null);
+
+  const plansListURL = useMemo(
+    () => getResourceUrl({ namespaced: false, reference: PlanModelRef }),
+    [],
+  );
+
+  const maxVmMigrationValue = Math.max(
+    ...running.map((migration) => migration.value),
+    ...failed.map((migration) => migration.value),
+    ...succeeded.map((migration) => migration.value),
+  );
+
+  const areaPropsArgs = { activeArea, activeInterval, navigate };
+  const chartAreas = [
+    { areaName: t('Failed'), color: ChartColors.Failure, dataPoints: failed },
+    { areaName: t('Running'), color: ChartColors.Executing, dataPoints: running },
+    { areaName: t('Succeeded'), color: ChartColors.Success, dataPoints: succeeded },
+  ];
+
+  return (
+    <div className="pf-v6-u-h-100 pf-v6-u-w-100" ref={chartContainerRef}>
+      {count.Total === 0 && (
+        <div className="forklift-overview__create-plan-btn">
+          <Button
+            onClick={() => {
+              trackEvent(TELEMETRY_EVENTS.PLAN_CREATE_FROM_OVERVIEW_CLICKED);
+              navigate(`${plansListURL}/~new`)?.catch(() => undefined);
+            }}
+            variant={ButtonVariant.primary}
+          >
+            {t('Create migration plan')}
+          </Button>
+        </div>
+      )}
+      <Chart
+        ariaDesc={t('Area chart with VM migration history')}
+        containerComponent={
+          <ChartVoronoiContainer
+            constrainToVisibleArea
+            labels={({ datum }: { datum: ChartDatumWithName }) =>
+              datum.y === 0 || !datum.name
+                ? (undefined as unknown as string)
+                : `${t('{{count}} VM migration', { count: datum.y })} ${datum.name.toLowerCase()}`
+            }
+            onActivated={(points: ChartDatumWithName[]) => {
+              const activePoint = points.find((pt) => pt.y > 0);
+              if (!activePoint) {
+                setActiveArea(null);
+                setActiveInterval(null);
+                return;
+              }
+              setActiveArea(activePoint.name);
+              setActiveInterval(activePoint.interval);
+            }}
+          />
+        }
+        height={chartDimensions.height}
+        legendData={[
+          { name: t('Running'), symbol: { fill: ChartColors.Executing } },
+          { name: t('Failed'), symbol: { fill: ChartColors.Failure } },
+          { name: t('Succeeded'), symbol: { fill: ChartColors.Success } },
+        ]}
+        legendPosition="bottom"
+        maxDomain={{ y: maxVmMigrationValue ? undefined : MAX_DOMAIN_Y }}
+        padding={{ bottom: 55, left: 50, right: 50, top: 20 }}
+        width={chartDimensions.width}
+      >
+        <ChartAxis
+          tickCount={6}
+          tickFormat={(tick: string) =>
+            selectedRange === TimeRangeOptions.Last24H ? (tick.split(' ').at(-1) ?? tick) : tick
+          }
+        />
+        <ChartAxis dependentAxis tickValues={getTickValues(maxVmMigrationValue)} />
+        <ChartStack>
+          {chartAreas.map(({ areaName, color, dataPoints }) => (
+            <ChartArea
+              key={areaName}
+              {...getAreaProps({ ...areaPropsArgs, areaName, color, dataPoints })}
+            />
+          ))}
+        </ChartStack>
+      </Chart>
+    </div>
+  );
+};
+
+export default VmMigrationsHistoryChart;

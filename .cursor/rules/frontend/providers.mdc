@@ -1,0 +1,5 @@
+---
+description: Provider pages - list, create, details (per-type dispatch), tabs, actions, modals
+alwaysApply: false
+---
+@.agents/rules/frontend/providers.md

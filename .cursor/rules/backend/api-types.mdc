@@ -1,0 +1,5 @@
+---
+description: Forklift CRD type definitions - Plan, Provider, Migration, NetworkMap, StorageMap, Hook, Host, Conversion, conditions, phases
+alwaysApply: false
+---
+@.agents/rules/backend/api-types.md

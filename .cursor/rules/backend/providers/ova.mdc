@@ -1,0 +1,5 @@
+---
+description: OVA provider - inventory collection, OVF parsing, NFS storage, REST API, OVAProviderServer CRD
+alwaysApply: false
+---
+@.agents/rules/backend/providers/ova.md

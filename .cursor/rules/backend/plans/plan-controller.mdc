@@ -1,0 +1,5 @@
+---
+description: Plan controller - reconciliation, validation conditions, lifecycle, Migration CR relationship
+alwaysApply: false
+---
+@.agents/rules/backend/plans/plan-controller.md

@@ -1,0 +1,5 @@
+---
+description: UX Reviewer agent - PF6, OpenShift Console, accessibility, and MTV patterns
+alwaysApply: false
+---
+@.agents/rules/agents/ux-reviewer.md

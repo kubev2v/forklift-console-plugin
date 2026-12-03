@@ -1,0 +1,5 @@
+---
+description: Checklist and workflow for preparing a PR
+alwaysApply: false
+---
+@.agents/rules/workflows/pr-preparation.md

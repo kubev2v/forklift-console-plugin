@@ -1,0 +1,40 @@
+.field-builder-table {
+  background-color: transparent;
+  table-layout: fixed;
+
+  // Remove extra padding from headers and form groups
+  .pf-v6-c-table__thead {
+    tr:not(.pf-v6-c-table__expandable-row) {
+      border-block-end: 0;
+    }
+
+    .pf-v6-c-table__th,
+    .pf-v6-c-form__group-label {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .pf-v6-c-table__th:first-of-type {
+      padding-left: 0;
+    }
+
+    .pf-v6-c-table__th .pf-v6-c-form__group {
+      padding-bottom: 0;
+    }
+  }
+
+  // Remove row borders
+  .pf-v6-c-table__tbody .pf-v6-c-table__tr {
+    border-block-end: 0;
+  }
+
+  // Align first column cells
+  .pf-v6-c-table__tbody .pf-v6-c-table__td:first-of-type {
+    padding-left: 0;
+  }
+
+  // Vertically center the remove button with field inputs
+  .pf-v6-c-table__tbody .pf-v6-c-table__action {
+    vertical-align: middle;
+  }
+}

@@ -1,0 +1,5 @@
+---
+description: virt-v2v integration - guest conversion, inspection, customization, provider-specific args
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/virt-v2v.md

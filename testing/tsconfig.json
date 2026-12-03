@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["node", "jest"],
+    "skipLibCheck": true
+  },
+  "include": ["playwright/**/*.ts", "playwright/**/*.tsx", "*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

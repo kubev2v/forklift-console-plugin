@@ -1,0 +1,5 @@
+---
+description: vSphere provider - inventory collection, data model, REST API, credentials, VDDK, privileges, tags, custom fields
+alwaysApply: false
+---
+@.agents/rules/backend/providers/vsphere.md

@@ -1,0 +1,5 @@
+---
+description: QE Agent - testing and edge cases
+alwaysApply: false
+---
+@.agents/rules/agents/qe-agent.md

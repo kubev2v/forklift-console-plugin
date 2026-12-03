@@ -1,0 +1,5 @@
+---
+description: OpenStack provider - Keystone/Nova/Glance/Neutron inventory, data model, REST API
+alwaysApply: false
+---
+@.agents/rules/backend/providers/openstack.md

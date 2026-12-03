@@ -1,0 +1,5 @@
+---
+description: NetworkMap controller - validation, inventory-based checks, mapping structure, Hyper-V VLAN and NAD pool
+alwaysApply: false
+---
+@.agents/rules/backend/mappings/network-map.md

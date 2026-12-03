@@ -1,0 +1,5 @@
+---
+description: Forklift inventory REST API - endpoints, per-provider routes, authentication, pagination, and web server setup
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/rest-api.md

@@ -1,0 +1,5 @@
+---
+description: End-to-end feature development workflow from Jira to PR
+alwaysApply: false
+---
+@.agents/rules/workflows/feature-development.md

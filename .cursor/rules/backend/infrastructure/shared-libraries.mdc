@@ -1,0 +1,5 @@
+---
+description: Shared libraries - condition framework, inventory containers, file-backed DB, itinerary, references
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/shared-libraries.md

@@ -1,0 +1,54 @@
+import { produce } from 'immer';
+import { EMPTY_VDDK_INIT_IMAGE_ANNOTATION, YES_VALUE } from 'src/providers/utils/constants';
+
+import { type IoK8sApiCoreV1Secret, ProviderModel, type V1beta1Provider } from '@forklift-ui/types';
+import { k8sCreate } from '@openshift-console/dynamic-plugin-sdk';
+import {
+  getAnnotations,
+  getName,
+  getNamespace,
+  getUseVddkAioOptimization,
+  getVddkInitImage,
+} from '@utils/crds/common/selectors';
+
+export const createProvider = async (
+  provider: V1beta1Provider,
+  secret: IoK8sApiCoreV1Secret | undefined,
+): Promise<V1beta1Provider | undefined> => {
+  if (!provider) {
+    return undefined;
+  }
+
+  const newProvider: V1beta1Provider = produce(provider, (draft) => {
+    if (secret && draft?.spec) {
+      draft.spec.secret = {
+        name: getName(secret),
+        namespace: getNamespace(secret),
+      };
+    }
+
+    // Remove empty settings (replace empty str with undefined)
+    for (const key in draft?.spec?.settings) {
+      if (draft.spec.settings[key] === '') {
+        delete draft.spec.settings[key];
+      }
+    }
+
+    const readEmptyVddkInitImage = getAnnotations(draft)?.[EMPTY_VDDK_INIT_IMAGE_ANNOTATION];
+
+    if (readEmptyVddkInitImage === YES_VALUE && getVddkInitImage(draft)) {
+      delete draft?.spec?.settings?.vddkInitImage;
+    }
+
+    if (readEmptyVddkInitImage === YES_VALUE && getUseVddkAioOptimization(draft)) {
+      delete draft?.spec?.settings?.useVddkAioOptimization;
+    }
+  });
+
+  const obj = await k8sCreate({
+    data: newProvider,
+    model: ProviderModel,
+  });
+
+  return obj;
+};

@@ -1,0 +1,5 @@
+---
+description: Plan pages - list, create wizard, details tabs, migration actions
+alwaysApply: false
+---
+@.agents/rules/frontend/plans.md

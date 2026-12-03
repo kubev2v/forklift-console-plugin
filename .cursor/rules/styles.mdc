@@ -1,0 +1,6 @@
+---
+description: SCSS styling conventions and PatternFly variable reference
+globs: "**/*.scss"
+alwaysApply: false
+---
+@.agents/rules/styles.md

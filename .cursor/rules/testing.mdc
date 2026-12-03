@@ -1,0 +1,6 @@
+---
+description: Testing conventions, Playwright patterns, and Jest coverage policy
+globs: "**/*.test.{ts,tsx},jest.config.ts,testing/**"
+alwaysApply: false
+---
+@.agents/rules/testing.md

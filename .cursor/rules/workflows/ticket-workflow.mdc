@@ -1,0 +1,5 @@
+---
+description: Complete ticket workflow with multi-agent tracking
+alwaysApply: false
+---
+@.agents/rules/workflows/ticket-workflow.md

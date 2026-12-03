@@ -1,0 +1,52 @@
+# Builder container
+# registry.access.redhat.com/ubi9/nodejs-22:9.9-1793849239
+FROM registry.access.redhat.com/ubi9/nodejs-22@sha256:88f3404fb31987036052725243f2bce5f37c475f13596b74eec6447e701e3203 AS build
+
+# VERSION default value should match the forklift-console-plugin package version
+# The VERSION value can be customize during build by using --build-arg:
+#    podman build \
+#      -t quay.io/kubev2v/forklift-console-plugin \
+#      -f ./build/Containerfile \
+#      --build-arg VERSION=1.2.3 .
+ARG VERSION=2.7.0
+ENV VERSION=${VERSION}
+
+# Copy app source
+COPY . /opt/app-root/src/app
+WORKDIR /opt/app-root/src/app
+
+# Run install as supper tux
+USER 0
+RUN npm ci && npm run build
+
+# Web server container
+# registry.access.redhat.com/ubi9/nginx-126:9.9-1793849146
+FROM registry.access.redhat.com/ubi9/nginx-126@sha256:f3d687eb2c9cf74ba1bb5b20f2a5f79138cfc97f78a4447fdf317e42bd8aace6
+
+# Use none-root user
+USER 1001
+
+# Set nginx configuration
+# COPY nginx.conf /etc/nginx/nginx.conf
+
+# When using ubi9/nginx-126 defaults:
+#  listen       8080 default_server;
+#  root         /opt/app-root/src;
+
+COPY --from=build /opt/app-root/src/app/dist /opt/app-root/src
+
+# Run the server
+CMD nginx -g "daemon off;"
+
+
+LABEL \
+        com.redhat.component="forklift-console-plugin-container" \
+        name="forklift/forklift-console-plugin" \
+        license="Apache License 2.0" \
+        io.k8s.display-name="Forklift" \
+        io.k8s.description="Forklift - User Console Plugin Interface" \
+        io.openshift.tags="migration,mtv,forklift" \
+        name="Forklift" \
+        summary="Forklift - User Console Plugin Interface" \
+        description="Forklift - User Console Plugin Interface" \
+        maintainer="Migration Toolkit for Virtualization Team <migtoolkit-virt@redhat.com>"

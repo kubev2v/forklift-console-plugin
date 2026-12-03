@@ -1,0 +1,5 @@
+---
+description: Hook controller - validation, Job creation, AAP integration, playbook execution
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/hook-controller.md

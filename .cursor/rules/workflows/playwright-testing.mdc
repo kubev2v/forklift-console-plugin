@@ -1,0 +1,5 @@
+---
+description: Playwright E2E testing -- upstream and downstream
+alwaysApply: false
+---
+@.agents/rules/workflows/playwright-testing.md

@@ -1,0 +1,5 @@
+---
+description: Overview/dashboard feature architecture -- tabbed layout, dashboard cards, health, history, settings
+alwaysApply: false
+---
+@.agents/rules/frontend/overview.md

@@ -1,0 +1,89 @@
+import type { FC } from 'react';
+import { ExternalLink } from 'src/components/common/ExternalLink/ExternalLink';
+import { useHasSufficientProviders } from 'src/utils/fetch';
+import useGetDeleteAndEditAccessReview from 'src/utils/hooks/useGetDeleteAndEditAccessReview';
+import { ForkliftTrans, useForkliftTranslation } from 'src/utils/i18n';
+
+import { PlanModel, ProviderModelRef } from '@forklift-ui/types';
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateBody,
+  EmptyStateFooter,
+} from '@patternfly/react-core';
+import { PlusCircleIcon } from '@patternfly/react-icons';
+import { ALL_PROJECTS_KEY } from '@utils/constants';
+import { getResourceUrl } from '@utils/getResourceUrl';
+import { FORKLIFT_DOCS_URL } from '@utils/links';
+
+import PlansAddButton from './PlansAddButton';
+
+import './plans-empty-state.scss';
+
+type PlansEmptyStateProps = {
+  namespace?: string;
+};
+
+const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
+  const { t } = useForkliftTranslation();
+
+  const hasSufficientProviders = useHasSufficientProviders(namespace);
+
+  const { canCreate } = useGetDeleteAndEditAccessReview({
+    model: PlanModel,
+    namespace,
+  });
+
+  const providersListURL = getResourceUrl({
+    namespace,
+    namespaced: namespace !== undefined || namespace !== ALL_PROJECTS_KEY,
+    reference: ProviderModelRef,
+  });
+
+  return (
+    <EmptyState
+      headingLevel="h4"
+      icon={PlusCircleIcon}
+      titleText={
+        namespace ? (
+          <ForkliftTrans>
+            No plans found in project <strong>{namespace}</strong>.
+          </ForkliftTrans>
+        ) : (
+          t('No plans found')
+        )
+      }
+    >
+      <EmptyStateBody className="plans-empty-state__body">
+        {hasSufficientProviders
+          ? t(
+              'Migration plans are used to document the moving of virtualization workloads from source providers to target providers.',
+            )
+          : t(
+              'Migration plans are used to document the moving of virtualization workloads from source providers to target providers. At least one source and one target provider must be available in order to create a migration plan.',
+            )}
+      </EmptyStateBody>
+
+      <EmptyStateFooter>
+        <EmptyStateActions>
+          {hasSufficientProviders ? (
+            <PlansAddButton canCreate={canCreate} namespace={namespace} />
+          ) : (
+            <ExternalLink href={providersListURL} isInline>
+              {t('Go to the providers list page')}
+            </ExternalLink>
+          )}
+        </EmptyStateActions>
+        {!hasSufficientProviders && FORKLIFT_DOCS_URL && (
+          <EmptyStateActions>
+            <ExternalLink href={FORKLIFT_DOCS_URL} isInline>
+              {t('Learn more about migration plans')}
+            </ExternalLink>
+          </EmptyStateActions>
+        )}
+      </EmptyStateFooter>
+    </EmptyState>
+  );
+};
+
+export default PlansEmptyState;

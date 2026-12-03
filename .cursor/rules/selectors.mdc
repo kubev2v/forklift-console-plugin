@@ -1,0 +1,6 @@
+---
+description: Use selectors for K8s resource property access
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+@.agents/rules/selectors.md

@@ -1,0 +1,5 @@
+---
+description: Host controller - ESXi host management, connection testing, inventory watches
+alwaysApply: false
+---
+@.agents/rules/backend/infrastructure/host-controller.md

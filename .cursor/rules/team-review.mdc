@@ -1,0 +1,5 @@
+---
+description: Multi-perspective team review agent (developer, UX, QE, security, Forklift expert)
+alwaysApply: false
+---
+@.agents/rules/team-review.md
