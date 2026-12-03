@@ -65,6 +65,8 @@ export const getDefaultFormValues = (
     [OtherSettingsFormFieldId.InstanceTypes]: {},
     [OtherSettingsFormFieldId.MigrateSharedDisks]: true,
     [OtherSettingsFormFieldId.PreserveStaticIps]: true,
+    [OtherSettingsFormFieldId.SkipNicMacAddress]: false,
+    [OtherSettingsFormFieldId.SkipNicPciAddress]: false,
     [OtherSettingsFormFieldId.TargetPowerState]: defaultTargetPowerStateOption,
     [StorageMapFieldId.StorageMap]: [defaultStorageMapping],
     [VmFormFieldId.Vms]: defaultVms,

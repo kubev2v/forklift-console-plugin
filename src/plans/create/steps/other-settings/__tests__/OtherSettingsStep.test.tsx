@@ -105,6 +105,12 @@ describe('OtherSettingsStep', () => {
     expect(screen.queryByTestId('nbde-field')).not.toBeInTheDocument();
   });
 
+  it('shows the NIC skip fields unchecked for vSphere', () => {
+    render(<TestWrapper sourceProvider={{ spec: { type: PROVIDER_TYPES.vsphere } }} />);
+    expect(screen.getByRole('checkbox', { name: /Skip NIC MAC address/u })).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /Skip NIC PCI address/u })).not.toBeChecked();
+  });
+
   it('shows the offload priority class field for vSphere when copy offload is enabled', () => {
     mockIsFeatureEnabled.mockReturnValue(true);
     const vsphereProvider = { spec: { type: PROVIDER_TYPES.vsphere } };

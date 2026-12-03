@@ -114,4 +114,16 @@ describe('submitMigrationPlan - orchestration', () => {
       expect.objectContaining({ hasHooks: true, hookSource: 'aap' }),
     );
   });
+
+  it('passes the skip NIC address settings to createPlan', async () => {
+    await submitMigrationPlan({
+      ...baseFormData,
+      skipNicMacAddress: false,
+      skipNicPciAddress: true,
+    });
+
+    expect(mockCreatePlan).toHaveBeenCalledWith(
+      expect.objectContaining({ skipNicMacAddress: false, skipNicPciAddress: true }),
+    );
+  });
 });

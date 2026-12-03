@@ -9,6 +9,8 @@ export enum OtherSettingsFormFieldId {
   OffloadPopulatorPriorityClassName = 'offloadPopulatorPriorityClassName',
   TransferNetwork = 'transferNetwork',
   PreserveStaticIps = 'preserveStaticIps',
+  SkipNicMacAddress = 'skipNicMacAddress',
+  SkipNicPciAddress = 'skipNicPciAddress',
   RootDevice = 'rootDevice',
   MigrateSharedDisks = 'migrateSharedDisks',
   TargetPowerState = 'targetPowerState',
@@ -36,6 +38,8 @@ export const otherFormFieldLabels: Record<OtherSettingsFormFieldId, ReturnType<t
   ),
   [OtherSettingsFormFieldId.PreserveStaticIps]: t('Preserve static IPs'),
   [OtherSettingsFormFieldId.RootDevice]: t('Root device'),
+  [OtherSettingsFormFieldId.SkipNicMacAddress]: t('Skip NIC MAC address'),
+  [OtherSettingsFormFieldId.SkipNicPciAddress]: t('Skip NIC PCI address'),
   [OtherSettingsFormFieldId.TargetPowerState]: t('VM target power state'),
   [OtherSettingsFormFieldId.TransferNetwork]: t('Transfer network'),
 };

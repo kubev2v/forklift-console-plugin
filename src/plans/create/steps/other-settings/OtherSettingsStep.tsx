@@ -27,6 +27,8 @@ import OffloadPopulatorPriorityClassField from './OffloadPopulatorPriorityClassF
 import PreserveStaticIpsField from './PreserveStaticIpsField';
 import RootDeviceField from './RootDeviceField';
 import SharedDisksField from './SharedDisksField';
+import SkipNicMacAddressField from './SkipNicMacAddressField';
+import SkipNicPciAddressField from './SkipNicPciAddressField';
 import TargetPowerStateField from './TargetPowerStateField';
 import TransferNetworkField from './TransferNetworkField';
 
@@ -121,6 +123,8 @@ const OtherSettingsStep: FC<{ isLiveMigrationFeatureEnabled: boolean }> = ({
         {isVsphere && (
           <>
             <PreserveStaticIpsField />
+            <SkipNicMacAddressField />
+            <SkipNicPciAddressField />
             <RootDeviceField />
             <SharedDisksField />
             {isCopyOffloadEnabled && <OffloadPopulatorPriorityClassField />}

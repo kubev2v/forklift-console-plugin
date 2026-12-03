@@ -30,6 +30,8 @@ export const baseFormData = {
   preMigrationHook: disabledHook,
   preserveStaticIps: true,
   rootDevice: '',
+  skipNicMacAddress: false,
+  skipNicPciAddress: false,
   sourceProvider: {
     apiVersion: 'forklift.konveyor.io/v1beta1',
     kind: 'Provider',

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 
 import { CreatePlanWizardContext } from '../constants';
-import type { CreatePlanWizardContextProps } from '../types';
+import type { CreatePlanWizardContextProps } from '../wizardContextTypes';
 
 /**
  * Hook to access the CreatePlanWizard context

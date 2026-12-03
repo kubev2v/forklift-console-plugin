@@ -11,7 +11,7 @@ import { MigrationTypeFieldId } from './steps/migration-type/constants';
 import { OtherSettingsFormFieldId } from './steps/other-settings/constants';
 import { CreatePlanStorageMapFieldId } from './steps/storage-map/constants';
 import { VmFormFieldId } from './steps/virtual-machines/constants';
-import type { CreatePlanWizardContextProps } from './types';
+import type { CreatePlanWizardContextProps } from './wizardContextTypes';
 
 export enum PlanWizardStepId {
   BasicSetup = 'basic-setup',
