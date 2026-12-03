@@ -13,7 +13,7 @@ import { ProviderDetailsPage } from '../../../page-objects/ProviderDetailsPage/P
 import { ProviderType } from '../../../types/enums';
 import { hasProviderConfig } from '../../../utils/providers';
 import { ResourceManager } from '../../../utils/resource-manager/ResourceManager';
-import { V2_10_5, V2_11_0, V2_12_0 } from '../../../utils/version/constants';
+import { V2_10_5, V2_11_0, V2_12_0, V5_0_0 } from '../../../utils/version/constants';
 import { requireVersion } from '../../../utils/version/version';
 
 import { createProviderData, providerTestScenarios } from './creation-scenarios';
@@ -463,6 +463,30 @@ test.describe('Provider Creation Tests', () => {
       await test.step('Fill SMB password — button becomes enabled', async () => {
         await page.getByTestId('smb-password-input').fill('smb-pass');
         await expect(createProvider.createButton).toBeEnabled();
+      });
+    },
+  );
+
+  test(
+    'should not show Technology Preview label for Hyper-V provider type',
+    {
+      tag: '@downstream',
+    },
+    async ({ page }) => {
+      requireVersion(test, V5_0_0);
+
+      await test.step('Navigate to provider creation wizard', async () => {
+        await page.goto('/k8s/cluster/forklift.konveyor.io~v1beta1~Provider/~new');
+        await page.waitForLoadState('domcontentloaded');
+        await expect(page.getByRole('heading', { name: 'Create provider' })).toBeVisible();
+      });
+
+      await test.step('Open provider type dropdown and verify Hyper-V is GA', async () => {
+        await page.getByTestId('provider-type-toggle').click();
+        await expect(page.getByTestId('provider-type-option-hyperv')).toBeVisible();
+        await expect(page.getByTestId('provider-type-option-hyperv')).not.toContainText(
+          'Technology Preview',
+        );
       });
     },
   );
