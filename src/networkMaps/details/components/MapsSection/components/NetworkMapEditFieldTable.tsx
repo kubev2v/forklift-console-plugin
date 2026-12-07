@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { getNetworkIPModeRow } from 'src/components/networkIPMode/networkMapTableHelpers';
 import InventorySourceNetworkField from 'src/networkMaps/create/fields/InventorySourceNetworkField';
 import { validateNetworkMaps } from 'src/networkMaps/create/fields/utils';
 import { defaultNetworkMapping, networkMapFieldLabels } from 'src/networkMaps/utils/constants';
@@ -85,7 +84,6 @@ const NetworkMapEditFieldTable = ({
         }}
         fieldRows={networkMappingFields.map((field, index) => ({
           ...field,
-          additionalOptions: getNetworkIPModeRow(index, isSubmitting),
           inputs: [
             <InventorySourceNetworkField
               fieldId={getNetworkMapFieldId(NetworkMapFieldId.SourceNetwork, index)}
