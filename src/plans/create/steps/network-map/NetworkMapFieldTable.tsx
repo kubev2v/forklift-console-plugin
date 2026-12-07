@@ -1,6 +1,5 @@
 import { type FC, useMemo } from 'react';
 import { useFieldArray } from 'react-hook-form';
-import { getNetworkIPModeRow } from 'src/components/networkIPMode/networkMapTableHelpers';
 
 import FieldBuilderTable from '@components/FieldBuilderTable/FieldBuilderTable';
 import MultiNicInfoAlert from '@components/mappings/network-mappings/MultiNicInfoAlert';
@@ -94,7 +93,6 @@ const NetworkMapFieldTable: FC<NetworkMapFieldTableProps> = ({
         }}
         fieldRows={netMappingFields.map((field, index) => ({
           ...field,
-          additionalOptions: getNetworkIPModeRow(index),
           inputs: [
             <SourceNetworkField
               fieldId={getNetworkMapFieldId(NetworkMapFieldId.SourceNetwork, index)}
