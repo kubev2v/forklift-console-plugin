@@ -108,14 +108,10 @@ export const createNetworkMap = async ({
       },
       spec: {
         map: (mappings ?? []).reduce(
-          (acc: V1beta1NetworkMapSpecMap[], { networkIPMode, sourceNetwork, targetNetwork }) => {
+          (acc: V1beta1NetworkMapSpecMap[], { sourceNetwork, targetNetwork }) => {
             if (sourceNetwork.name) {
-              const destination = getDestination(targetNetwork, targetNamespace);
-              const isNadDestination = destination.type === MULTUS;
-              const sanitizedNetworkIPMode = isNadDestination ? networkIPMode : undefined;
               acc.push({
-                destination,
-                ...(sanitizedNetworkIPMode ? { networkIPMode: sanitizedNetworkIPMode } : {}),
+                destination: getDestination(targetNetwork, targetNamespace),
                 source: getSource(sourceNetwork, sourceProvider),
               });
             }
