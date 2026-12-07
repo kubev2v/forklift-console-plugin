@@ -1,7 +1,5 @@
 import type { FieldValues } from 'react-hook-form';
 import type { TargetPowerState } from 'src/plans/constants';
-import type { useSourceNetworks } from 'src/utils/hooks/useNetworks';
-import type { useSourceStorages } from 'src/utils/hooks/useStorages';
 import type { Ec2Network } from 'src/utils/types/ec2Inventory';
 
 import type {
@@ -15,7 +13,6 @@ import type {
   OvaNetwork,
   OvaVM,
   OVirtNetwork,
-  OVirtNicProfile,
   OVirtVM,
   V1beta1Hook,
   V1beta1NetworkMap,
@@ -29,7 +26,7 @@ import type {
 } from '@forklift-ui/types';
 import type { NetworkMapFieldId, NetworkMapping } from '@utils/mappings/networkMap';
 import type { TargetPowerStateValue } from '@utils/plans/constants';
-import type { StorageMapping, TargetStorage } from '@utils/storage/types';
+import type { StorageMapping } from '@utils/storage/types';
 import type { MappingValue } from '@utils/types';
 
 import type {
@@ -103,6 +100,8 @@ export type CreatePlanFormData = FieldValues & {
   [OtherSettingsFormFieldId.OffloadPopulatorPriorityClassName]?: string;
   [OtherSettingsFormFieldId.PreserveStaticIps]: boolean;
   [OtherSettingsFormFieldId.RootDevice]: string;
+  [OtherSettingsFormFieldId.SkipNicMacAddress]: boolean;
+  [OtherSettingsFormFieldId.SkipNicPciAddress]: boolean;
   [OtherSettingsFormFieldId.TargetPowerState]: TargetPowerState;
   [OtherSettingsFormFieldId.TransferNetwork]: V1beta1PlanSpecTransferNetwork;
   [VmFormFieldId.Vms]: Record<string, ProviderVirtualMachine>;
@@ -135,6 +134,8 @@ export type CreatePlanParams = {
   preHook?: V1beta1Hook;
   preserveStaticIps?: boolean;
   rootDevice?: string;
+  skipNicMacAddress?: boolean;
+  skipNicPciAddress?: boolean;
   sourceProvider: V1beta1Provider | undefined;
   storageMap: V1beta1StorageMap;
   targetPowerState: TargetPowerStateValue;
@@ -142,19 +143,4 @@ export type CreatePlanParams = {
   targetProvider: V1beta1Provider | undefined;
   transferNetwork?: V1beta1PlanSpecTransferNetwork;
   vms: ProviderVirtualMachine[];
-};
-
-type ResourceQueryResult<T> = [T, boolean, Error | null];
-
-export type CreatePlanWizardContextProps = {
-  network: {
-    oVirtNicProfiles: ResourceQueryResult<OVirtNicProfile[]>;
-    sources: ReturnType<typeof useSourceNetworks>;
-    targets: ResourceQueryResult<OpenShiftNetworkAttachmentDefinition[]>;
-  };
-  storage: {
-    sources: ReturnType<typeof useSourceStorages>;
-    targets: ResourceQueryResult<TargetStorage[]>;
-  };
-  vmsWithDisks: ResourceQueryResult<ProviderVirtualMachine[]>;
 };

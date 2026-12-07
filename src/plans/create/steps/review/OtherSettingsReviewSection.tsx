@@ -42,6 +42,8 @@ const OtherSettingsReviewSection: FC<{ isLiveMigrationFeatureEnabled: boolean }>
     offloadPopulatorPriorityClassName,
     transferNetwork,
     preserveStaticIps,
+    skipNicMacAddress,
+    skipNicPciAddress,
     rootDevice,
     sharedDisks,
     targetPowerState,
@@ -59,6 +61,8 @@ const OtherSettingsReviewSection: FC<{ isLiveMigrationFeatureEnabled: boolean }>
       OtherSettingsFormFieldId.OffloadPopulatorPriorityClassName,
       OtherSettingsFormFieldId.TransferNetwork,
       OtherSettingsFormFieldId.PreserveStaticIps,
+      OtherSettingsFormFieldId.SkipNicMacAddress,
+      OtherSettingsFormFieldId.SkipNicPciAddress,
       OtherSettingsFormFieldId.RootDevice,
       OtherSettingsFormFieldId.MigrateSharedDisks,
       OtherSettingsFormFieldId.TargetPowerState,
@@ -97,6 +101,8 @@ const OtherSettingsReviewSection: FC<{ isLiveMigrationFeatureEnabled: boolean }>
               rootDevice={rootDevice}
               sharedDisks={sharedDisks}
               showOffloadPriorityClass={isCopyOffloadEnabled}
+              skipNicMacAddress={skipNicMacAddress}
+              skipNicPciAddress={skipNicPciAddress}
             />
             <DiskDecryptionReviewItem
               diskDecryptionType={diskDecryptionType}

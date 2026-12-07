@@ -25,6 +25,24 @@ jest.mock(
   () => ({ __esModule: true, default: (): null => null }),
 );
 
+jest.mock(
+  '../../../../Details/components/SettingsSection/components/SkipNicMacAddress/SkipNicMacAddressDetailsItem',
+  () => ({
+    __esModule: true,
+    default: ({ shouldRender }: { shouldRender?: boolean }): ReactElement | null =>
+      shouldRender ? <div data-testid="skip-nic-mac-address-detail-item" /> : null,
+  }),
+);
+
+jest.mock(
+  '../../../../Details/components/SettingsSection/components/SkipNicPciAddress/SkipNicPciAddressDetailsItem',
+  () => ({
+    __esModule: true,
+    default: ({ shouldRender }: { shouldRender?: boolean }): ReactElement | null =>
+      shouldRender ? <div data-testid="skip-nic-pci-address-detail-item" /> : null,
+  }),
+);
+
 const buildVisibility = (overrides: Partial<PlanSettingsVisibility>): PlanSettingsVisibility => ({
   canPatch: true,
   isCopyOffloadEnabled: true,
@@ -77,5 +95,12 @@ describe('PlanSettingsTransferSection', () => {
     expect(
       screen.queryByTestId('offload-populator-priority-class-detail-item'),
     ).not.toBeInTheDocument();
+  });
+
+  it('shows the skip NIC address rows for vSphere plans', () => {
+    render(<PlanSettingsTransferSection visibility={buildVisibility({})} />);
+
+    expect(screen.getByTestId('skip-nic-mac-address-detail-item')).toBeInTheDocument();
+    expect(screen.getByTestId('skip-nic-pci-address-detail-item')).toBeInTheDocument();
   });
 });

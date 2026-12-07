@@ -1,6 +1,7 @@
 import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
 import { k8sCreate } from '@openshift-console/dynamic-plugin-sdk';
 import { getObjectRef, type ObjectRef } from '@utils/helpers/getObjectRef';
+import { PROVIDER_TYPES } from '@utils/providers/constants';
 
 import { MigrationTypeValue } from '../steps/migration-type/constants';
 import type { CreatePlanParams } from '../types';
@@ -27,6 +28,8 @@ export const createPlan = async ({
   preHook,
   preserveStaticIps,
   rootDevice,
+  skipNicMacAddress,
+  skipNicPciAddress,
   sourceProvider,
   storageMap,
   targetPowerState,
@@ -35,6 +38,9 @@ export const createPlan = async ({
   transferNetwork,
   vms,
 }: CreatePlanParams): Promise<ObjectRef> => {
+  // The NIC skip fields are vSphere-only in the backend, so never write them for other providers
+  const isVsphere = sourceProvider?.spec?.type === PROVIDER_TYPES.vsphere;
+
   const plan: V1beta1Plan = {
     apiVersion: 'forklift.konveyor.io/v1beta1',
     kind: 'Plan',
@@ -61,6 +67,8 @@ export const createPlan = async ({
         destination: getObjectRef(targetProvider),
         source: getObjectRef(sourceProvider),
       },
+      ...(isVsphere && skipNicMacAddress && { skipNicMacAddress }),
+      ...(isVsphere && skipNicPciAddress && { skipNicPciAddress }),
       targetNamespace: targetProject,
       ...(transferNetwork && { transferNetwork }),
       targetPowerState,

@@ -46,6 +46,12 @@ export const getPlanVirtualMachines = (plan: V1beta1Plan): V1beta1PlanSpecVms[] 
 export const getPlanPreserveIP = (plan: V1beta1Plan): boolean | undefined =>
   plan?.spec?.preserveStaticIPs;
 
+export const getPlanSkipNicMacAddress = (plan: V1beta1Plan): boolean | undefined =>
+  plan?.spec?.skipNicMacAddress;
+
+export const getPlanSkipNicPciAddress = (plan: V1beta1Plan): boolean | undefined =>
+  plan?.spec?.skipNicPciAddress;
+
 const getPlanMap = (plan: V1beta1Plan): V1beta1PlanSpecMap | undefined => plan?.spec?.map;
 
 const getPlanNetworkMap = (plan: V1beta1Plan): V1beta1PlanSpecMapNetwork | undefined =>
