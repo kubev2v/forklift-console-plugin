@@ -115,7 +115,7 @@ const MigrationHistoryRow: FC<MigrationHistoryRowProps> = ({
                 </Thead>
                 <Tbody>
                   {performance.vms.map((vm) => (
-                    <Tr key={vm.id}>
+                    <Tr data-testid={`migration-history-vm-${vm.id}`} key={vm.id}>
                       <Td>{vm.name}</Td>
                       <Td>{getVmStatusLabel(vm.status)}</Td>
                       <Td>{formatBytes(vm.copiedBytes)}</Td>
