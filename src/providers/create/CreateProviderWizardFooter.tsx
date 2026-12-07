@@ -79,11 +79,13 @@ const CreateProviderWizardFooter: FC<CreateProviderWizardFooterProps> = ({
               {primaryLabel}
             </Button>
           </ActionListItem>
-          {isDatacenterStep && isApplianceSelected && createdProviderUrl && (
+          {isDatacenterStep && createdProviderUrl && (
             <ActionListItem>
               <Button
                 data-testid="provider-skip-placement-button"
-                isDisabled={isSubmitting || isDatacenterPending}
+                isDisabled={
+                  isSubmitting || isDatacenterPending || (isApplianceSelected && !canDeploy)
+                }
                 onClick={() => {
                   navigate(createdProviderUrl)?.catch(() => undefined);
                 }}

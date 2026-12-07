@@ -26,6 +26,9 @@ export const isCopyApplianceFolderWithinDatacenter = (
     return true;
   }
 
+  // TODO(vsphere-datacenter): name-only match; duplicate datacenter names across
+  // vCenters or sibling datacenters could alias. Prefer moref/id when the
+  // backend exposes a stable inventory id.
   // A datacenter path must be a contiguous prefix of the folder path; a single
   // datacenter name may appear anywhere because folders can nest datacenters.
   if (datacenterSegments.length > 1) {

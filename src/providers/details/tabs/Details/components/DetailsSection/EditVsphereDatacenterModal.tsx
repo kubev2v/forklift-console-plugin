@@ -115,6 +115,7 @@ const EditVsphereDatacenterModal: OverlayComponent<EditVsphereDatacenterModalPro
           <DatacenterSelect
             includeAllDatacenters={!requiresDatacenter}
             isRequired={requiresDatacenter}
+            maxMenuHeight="200px"
             names={names}
             onBlurCommit={setValue}
             onChange={setValue}

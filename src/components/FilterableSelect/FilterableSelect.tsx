@@ -38,6 +38,8 @@ type FilterableSelectProps = {
   isPlain?: boolean;
   /** Indicates if the menu should be scrollable */
   isScrollable?: boolean;
+  /** Max height for the dropdown menu (prevents covering modal footer) */
+  maxMenuHeight?: string;
   /** Label to display when no results are found */
   noResultFoundLabel?: ReactNode;
   /** Commit typed text on blur (manual-entry / recovery path) */
@@ -65,6 +67,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
   isDisabled = false,
   isPlain = false,
   isScrollable = false,
+  maxMenuHeight,
   noResultFoundLabel = 'No results found',
   onBlurCommit,
   onSelect,
@@ -182,6 +185,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
       isOpen={isOpen}
       isPlain={isPlain}
       isScrollable={isScrollable}
+      maxMenuHeight={maxMenuHeight}
       onOpenChange={() => {
         setIsOpen(false);
         setFilterValue('');
@@ -198,9 +202,6 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
             className={option.className}
             isFocused={focusedItemIndex === index}
             key={String(option.itemId ?? index)}
-            onClick={() => {
-              setSelected(String(option.itemId ?? ''));
-            }}
             {...option}
             ref={null}
           />
@@ -208,14 +209,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
         {canCreate && !selectOptions.some((option) => option.itemId === filterValue) && (
           <>
             <Divider />
-            <SelectOption
-              itemId={filterValue}
-              key={filterValue}
-              onClick={() => {
-                setSelected(filterValue);
-              }}
-              ref={null}
-            >
+            <SelectOption itemId={filterValue} key={filterValue} ref={null}>
               <>
                 <Content component="p">{createNewOptionLabel}</Content>
                 <Content component="p">{`"${filterValue}"`}</Content>

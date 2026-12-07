@@ -11,6 +11,7 @@ type DatacenterSelectProps = {
   includeAllDatacenters: boolean;
   isDisabled?: boolean;
   isRequired?: boolean;
+  maxMenuHeight?: string;
   names: string[];
   onBlurCommit?: (value: string) => void;
   onChange: (value: string) => void;
@@ -23,6 +24,7 @@ const DatacenterSelect: FC<DatacenterSelectProps> = ({
   includeAllDatacenters,
   isDisabled,
   isRequired,
+  maxMenuHeight,
   names,
   onBlurCommit,
   onChange,
@@ -48,6 +50,7 @@ const DatacenterSelect: FC<DatacenterSelectProps> = ({
         canCreate={allowCustomValue}
         createNewOptionLabel={t('Use datacenter')}
         isDisabled={isDisabled}
+        maxMenuHeight={maxMenuHeight}
         onBlurCommit={onBlurCommit}
         onSelect={(selected) => {
           onChange(selected.toString());
