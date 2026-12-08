@@ -1,7 +1,6 @@
 import type { FC } from 'react';
 
 import { type K8sGroupVersionKind, ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
-import { Tooltip } from '@patternfly/react-core';
 
 import { TableLabelCell, type TableLabelCellProps } from './TableLabelCell';
 
@@ -30,7 +29,7 @@ export const TableLinkCell: FC<TableLinkCellProps> = ({
       label={label}
       labelColor={labelColor}
     >
-      {truncate && name ? <Tooltip content={name}>{link}</Tooltip> : link}
+      {link}
     </TableLabelCell>
   );
 };
