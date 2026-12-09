@@ -26,6 +26,7 @@ type FilterableSelectMenuToggleProps = {
   focusedItemIndex: number | null;
   inputValue: string;
   isOpen: boolean;
+  onBlurCommit?: () => void;
   placeholder?: string;
   selectOptions: SelectOptionProps[];
   setFilterValue: (value: string) => void;
@@ -41,6 +42,7 @@ const FilterableSelectMenuToggle: FunctionComponent<FilterableSelectMenuTogglePr
   focusedItemIndex,
   inputValue,
   isOpen,
+  onBlurCommit,
   placeholder,
   selectOptions,
   setFilterValue,
@@ -143,6 +145,9 @@ const FilterableSelectMenuToggle: FunctionComponent<FilterableSelectMenuTogglePr
           autoComplete="off"
           id="typeahead-select-input"
           innerRef={textInputRef}
+          onBlur={() => {
+            if (onBlurCommit) onBlurCommit();
+          }}
           onChange={onTextInputChange}
           onClick={onToggleClick}
           onKeyDown={onInputKeyDown}
