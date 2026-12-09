@@ -4,7 +4,6 @@ import type { IoK8sApiCoreV1Secret } from '@forklift-ui/types';
 import { getLabels, getName } from '@utils/crds/common/selectors';
 import { getLUKSSecretName, getPlanVirtualMachines } from '@utils/crds/plans/selectors';
 import { isEmpty } from '@utils/helpers';
-import type { EnhancedPlanSpecVms } from '@utils/plans/types';
 
 import type { EditLUKSState } from './types';
 
@@ -32,7 +31,7 @@ export const isNotFoundWatchError = (error: Error | null): boolean => {
 };
 
 export const getNbdeClevisFromResource = (resource: EditLUKSState['resource']): boolean => {
-  const vms = getPlanVirtualMachines(resource) as EnhancedPlanSpecVms[];
+  const vms = getPlanVirtualMachines(resource);
   if (isEmpty(vms)) {
     return false;
   }

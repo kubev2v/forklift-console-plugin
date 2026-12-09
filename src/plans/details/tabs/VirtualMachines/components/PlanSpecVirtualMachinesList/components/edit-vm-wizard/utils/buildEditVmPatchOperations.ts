@@ -1,10 +1,9 @@
 import { areExcludeDiskSelectionsEqual } from 'src/plans/utils/excludeDisks/excludeDiskSelection';
 
 import { ADD, REMOVE, REPLACE } from '@components/ModalForm/utils/constants';
-import type { V1beta1Plan } from '@forklift-ui/types';
+import type { V1beta1Plan, V1beta1PlanSpecVms } from '@forklift-ui/types';
 import { getPlanVirtualMachines, getVmExcludeDisks } from '@utils/crds/plans/selectors';
 import { isEmpty } from '@utils/helpers';
-import type { EnhancedPlanSpecVms } from '@utils/plans/types';
 
 import type { EditVmWizardFormValues } from '../types';
 
@@ -52,7 +51,7 @@ export const buildEditVmPatchOperations = (
   vmIndex: number,
   values: EditVmWizardFormValues,
 ): EditVmPatchOperation[] => {
-  const vm = getPlanVirtualMachines(plan)[vmIndex] as EnhancedPlanSpecVms | undefined;
+  const vm: V1beta1PlanSpecVms | undefined = getPlanVirtualMachines(plan)[vmIndex];
   const operations: EditVmPatchOperation[] = [];
 
   const currentTargetName = vm?.targetName;
