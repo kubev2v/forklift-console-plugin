@@ -31,9 +31,9 @@ export type EditDiskTransferState = {
   isAppliance: boolean;
   onConfirm: () => Promise<void>;
   onMethodChange: (method: VddkSetupMode) => void;
-  permissionError?: string;
   placementOptions: ReturnType<typeof useCopyAppliancePlacementOptions>;
   requiresDeletion: boolean;
+  setupError?: string;
   setValue: UseFormSetValue<DiskTransferFormValues>;
   templateError?: string;
   values: DiskTransferFormValues;

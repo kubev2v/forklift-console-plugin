@@ -7,19 +7,19 @@ import CreateProviderForm from '../CreateProviderForm';
 import type { CreateProviderPlacement } from '../hooks/createProviderPlacement.types';
 
 export const APPLIANCE_INTRO =
-  'Select placement for the sourcing appliance template. Datacenter, datastore, folder, network, and resource pool are required.';
+  'Select placement for the sourcing appliance template. Datacenter, datastore, folder, and network are required.';
 
 const PLACEMENT_OPTIONS = {
-  datastoreOptions: [{ children: 'datastore-1', itemId: 'datastore-1' }],
+  datastoreOptions: [{ content: 'Datastore', value: 'datastore-1' }],
   datastoreWarning: (): string | undefined => undefined,
-  folderOptions: [{ children: 'folder-1', itemId: 'folder-1' }],
+  folderOptions: [{ content: '/DC1/vm', value: 'group-v1' }],
   inventoryError: null,
   inventoryErrors: {},
   inventoryLoading: false,
-  networkOptions: [{ children: 'network-1', itemId: 'network-1' }],
+  networkOptions: [{ content: 'Network', value: 'network-1' }],
   onRetry: jest.fn(),
-  resourcePoolOptions: [{ children: 'pool-1', itemId: 'pool-1' }],
-} as CreateProviderPlacement['options'];
+  resourcePoolOptions: [],
+} satisfies CreateProviderPlacement['options'];
 
 const readyProvider = (): V1beta1Provider =>
   ({
