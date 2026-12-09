@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 import VirtualMachineConcernsCell from '@components/Concerns/VirtualMachineConcernsCell';
 import { EMPTY_MSG } from '@utils/constants';
-import type { EnhancedPlanSpecVms } from '@utils/plans/types';
 import {
   PlanSpecVirtualMachinesTableResourceId,
   type SpecVirtualMachinePageData,
@@ -49,7 +48,7 @@ export const getSpecVirtualMachinesRowFields = (
     ),
     [PlanSpecVirtualMachinesTableResourceId.MigrateSharedDisks]: (
       <VMMigrateSharedDisksCellRenderer
-        migrateSharedDisks={(specVM as EnhancedPlanSpecVms)?.migrateSharedDisks}
+        migrateSharedDisks={specVM?.migrateSharedDisks}
         plan={plan}
       />
     ),

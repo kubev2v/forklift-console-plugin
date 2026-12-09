@@ -4,7 +4,6 @@ import { ADD, REMOVE, REPLACE } from '@components/ModalForm/utils/constants';
 import { PlanModel, type V1beta1Plan, type V1beta1PlanSpecVms } from '@forklift-ui/types';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { t } from '@utils/i18n';
-import type { EnhancedPlanSpecVms } from '@utils/plans/types';
 
 import type { SetVMTargetName } from './types';
 
@@ -17,7 +16,7 @@ export const onConfirmVirtualMachineNetworkNameTemplate =
     newValue: string | undefined;
     resource: V1beta1Plan;
   }): Promise<V1beta1Plan> => {
-    const current = (resource?.spec?.vms as EnhancedPlanSpecVms[])?.[vmIndex]?.networkNameTemplate;
+    const current = resource?.spec?.vms?.[vmIndex]?.networkNameTemplate;
     const op = current === undefined ? ADD : REPLACE;
 
     const result = await k8sPatch({
@@ -44,7 +43,7 @@ export const onConfirmVirtualMachineVolumeNameTemplate =
     newValue: string | undefined;
     resource: V1beta1Plan;
   }): Promise<V1beta1Plan> => {
-    const current = (resource?.spec?.vms as EnhancedPlanSpecVms[])?.[vmIndex]?.volumeNameTemplate;
+    const current = resource?.spec?.vms?.[vmIndex]?.volumeNameTemplate;
     const op = current === undefined ? ADD : REPLACE;
 
     const result = await k8sPatch({
@@ -71,7 +70,7 @@ export const onConfirmVirtualMachinePVCNameTemplate =
     newValue: string | undefined;
     resource: V1beta1Plan;
   }): Promise<V1beta1Plan> => {
-    const current = (resource?.spec?.vms as EnhancedPlanSpecVms[])?.[vmIndex]?.pvcNameTemplate;
+    const current = resource?.spec?.vms?.[vmIndex]?.pvcNameTemplate;
     const op = current === undefined ? ADD : REPLACE;
 
     const result = await k8sPatch({
@@ -90,7 +89,7 @@ export const onConfirmVirtualMachinePVCNameTemplate =
   };
 
 export const patchVMTargetName: SetVMTargetName = async ({ newValue, resource, vmIndex }) => {
-  const current = (resource?.spec?.vms as EnhancedPlanSpecVms[])?.[vmIndex]?.targetName;
+  const current = resource?.spec?.vms?.[vmIndex]?.targetName;
   const op = current === undefined ? ADD : REPLACE;
 
   const result = await k8sPatch({
