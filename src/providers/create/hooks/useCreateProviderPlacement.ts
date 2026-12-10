@@ -34,11 +34,7 @@ export const useCreateProviderPlacement = (
   );
   const phase = getProviderPhase(watchedProvider);
   const isReady = Boolean(provider) && loaded && !error && phase === ProviderStatus.Ready;
-  const options = useCopyAppliancePlacementOptions(
-    isReady ? watchedProvider : undefined,
-    values.resourcePool,
-    false,
-  );
+  const options = useCopyAppliancePlacementOptions(isReady ? watchedProvider : undefined);
   const canDeploy =
     isReady &&
     !options.inventoryError &&

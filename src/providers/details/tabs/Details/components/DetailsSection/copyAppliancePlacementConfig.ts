@@ -1,3 +1,4 @@
+import type { TypeaheadSelectOption } from '@components/common/TypeaheadSelect/utils/types';
 import type { V1beta1Provider } from '@forklift-ui/types';
 import {
   getCopyApplianceDatastore,
@@ -7,6 +8,8 @@ import {
 } from '@utils/crds/providers/selectors';
 
 export type CopyApplianceSettingField = 'datastore' | 'folder' | 'network' | 'resourcePool';
+
+export type PlacementOption = TypeaheadSelectOption & { alternateLabel?: string };
 
 export type CopyAppliancePlacementValues = {
   datastore: string;
@@ -35,13 +38,6 @@ export const COPY_APPLIANCE_SETTING_PATH = Object.fromEntries(
     `/spec/settings/${key}`,
   ]),
 ) as Record<CopyApplianceSettingField, string>;
-
-export const COPY_APPLIANCE_TEMPLATE_SPEC_KEY: Partial<Record<CopyApplianceSettingField, string>> =
-  {
-    datastore: 'datastore',
-    folder: 'folder',
-    network: 'network',
-  };
 
 export const COPY_APPLIANCE_SETTING_GETTERS: Record<
   CopyApplianceSettingField,

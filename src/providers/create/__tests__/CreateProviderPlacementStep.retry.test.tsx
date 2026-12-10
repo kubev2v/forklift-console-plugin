@@ -25,6 +25,7 @@ jest.mock('@utils/hooks/useK8sWatchResource', (): unknown => ({
   useK8sWatchResource: (): [V1beta1Provider, boolean, null] => [provider, true, null],
 }));
 jest.mock('src/utils/i18n', (): unknown => ({
+  t: (key: string): string => key,
   useForkliftTranslation: (): unknown => ({ t: (key: string): string => key }),
 }));
 
