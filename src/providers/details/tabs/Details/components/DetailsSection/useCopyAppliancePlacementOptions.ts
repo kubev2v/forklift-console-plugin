@@ -1,33 +1,30 @@
 import { useCallback, useMemo } from 'react';
 
 import type { V1beta1Provider } from '@forklift-ui/types';
-import type { SelectOptionProps } from '@patternfly/react-core';
 import { useSourceNetworks } from '@utils/hooks/useNetworks';
 import useProviderInventory from '@utils/hooks/useProviderInventory';
 import { useSourceStorages } from '@utils/hooks/useStorages';
 import { useForkliftTranslation } from '@utils/i18n';
 
 import { COPY_APPLIANCE_INVENTORY_ENDPOINTS } from './copyApplianceInventoryConstants';
-import type { CopyApplianceSettingField } from './copyAppliancePlacementConfig';
-import { toDatastoreSelectOptions, warningForDatastoreName } from './datastoreSelectOptions';
+import type { CopyApplianceSettingField, PlacementOption } from './copyAppliancePlacementConfig';
+import { toDatastoreSelectOptions, warningForDatastoreId } from './datastoreSelectOptions';
 import { toSelectOptions } from './toSelectOptions';
 
-type PathItem = { path?: string };
+type PathItem = { id: string; path?: string };
 
 export const useCopyAppliancePlacementOptions = (
   provider: V1beta1Provider | undefined,
-  resourcePool: string,
-  includeSelectedResourcePool = true,
 ): {
-  datastoreOptions: SelectOptionProps[];
-  datastoreWarning: (name: string) => string | undefined;
-  folderOptions: SelectOptionProps[];
+  datastoreOptions: PlacementOption[];
+  datastoreWarning: (id: string) => string | undefined;
+  folderOptions: PlacementOption[];
   inventoryError: Error | null;
   inventoryErrors: Partial<Record<CopyApplianceSettingField, Error>>;
   inventoryLoading: boolean;
-  networkOptions: SelectOptionProps[];
+  networkOptions: PlacementOption[];
   onRetry: () => void;
-  resourcePoolOptions: SelectOptionProps[];
+  resourcePoolOptions: PlacementOption[];
 } => {
   const { t } = useForkliftTranslation();
   const [storages, storagesLoading, storagesError, refreshStorages] = useSourceStorages(provider);
@@ -73,33 +70,28 @@ export const useCopyAppliancePlacementOptions = (
 
   const datastoreWarning = useMemo(
     () =>
-      (name: string): string | undefined =>
-        warningForDatastoreName(storages, name, t),
+      (id: string): string | undefined =>
+        warningForDatastoreId(storages, id, t),
     [storages, t],
   );
 
   const folderOptions = useMemo(
     () =>
       toSelectOptions(
-        (Array.isArray(folders) ? folders : [])
-          .map((item) => item.path ?? '')
-          .filter((path) => path.split('/').includes('vm')),
+        (Array.isArray(folders) ? folders : []).filter((item) =>
+          item.path?.split('/').includes('vm'),
+        ),
       ),
     [folders],
   );
-  const networkOptions = useMemo(
-    () => toSelectOptions(networks.map((item) => item.name)),
-    [networks],
+  const networkOptions = useMemo(() => toSelectOptions(networks), [networks]);
+  const resourcePoolOptions = useMemo(
+    () => [
+      { content: t('Default'), value: '' },
+      ...toSelectOptions(Array.isArray(resourcePools) ? resourcePools : []),
+    ],
+    [resourcePools, t],
   );
-  const resourcePoolOptions = useMemo(() => {
-    const paths = (Array.isArray(resourcePools) ? resourcePools : []).map(
-      (item) => item.path ?? '',
-    );
-    if (includeSelectedResourcePool && resourcePool) {
-      paths.push(resourcePool);
-    }
-    return toSelectOptions(paths);
-  }, [includeSelectedResourcePool, resourcePools, resourcePool]);
 
   return {
     datastoreOptions,

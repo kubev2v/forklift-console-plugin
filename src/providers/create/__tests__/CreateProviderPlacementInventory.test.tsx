@@ -7,7 +7,7 @@ import { ProviderStatus } from '@utils/types';
 
 import CreateProviderPlacementInventory from '../CreateProviderPlacementInventory';
 
-const option = { children: 'inventory-value', value: 'inventory-value' };
+const option = { content: 'inventory-name', value: 'inventory-id' };
 const mockOptions = {
   datastoreOptions: [option],
   datastoreWarning: (): undefined => undefined,
@@ -72,6 +72,7 @@ describe('CreateProviderPlacementInventory', () => {
     mockOptions.inventoryLoading = true;
     mockOptions.inventoryError = null;
     mockOptions.inventoryErrors = {};
+    mockOptions.folderOptions = [option];
     mockOptions.resourcePoolOptions = [option];
   });
 
@@ -87,20 +88,22 @@ describe('CreateProviderPlacementInventory', () => {
 
   it('shows fields only after all required inventory options load', () => {
     mockOptions.inventoryLoading = false;
+    mockOptions.resourcePoolOptions = [];
     renderInventory();
 
     expect(screen.getByTestId('placement-fields')).toBeInTheDocument();
+    expect(screen.queryByText(/Required vSphere inventory/)).not.toBeInTheDocument();
   });
 
   it('shows a retryable inventory error after loading', () => {
     mockOptions.inventoryLoading = false;
     mockOptions.inventoryError = new Error('Network unavailable');
-    mockOptions.inventoryErrors = { resourcePool: new Error('404 Not Found') };
+    mockOptions.inventoryErrors = { network: mockOptions.inventoryError };
     const onRetry = jest.fn();
     renderInventory(onRetry);
 
     fireEvent.click(screen.getByRole('button', { name: 'Show details' }));
-    expect(screen.getByText(/Resource pool: 404 Not Found/)).toBeInTheDocument();
+    expect(screen.getByText(/Network: Network unavailable/)).toBeInTheDocument();
     expect(screen.queryByTestId('placement-fields')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
@@ -110,9 +113,7 @@ describe('CreateProviderPlacementInventory', () => {
     mockOptions.inventoryLoading = false;
     renderInventory(jest.fn(), <div data-testid="leading-field" />);
 
-    const intro = screen.getByText(
-      /Datacenter, datastore, folder, network, and resource pool are required/,
-    );
+    const intro = screen.getByText(/Datacenter, datastore, folder, and network are required/);
     const leadingField = screen.getByTestId('leading-field');
     const placementFields = screen.getByTestId('placement-fields');
     expect(intro.compareDocumentPosition(leadingField)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
@@ -123,11 +124,11 @@ describe('CreateProviderPlacementInventory', () => {
 
   it('shows fields but prevents deployment when required inventory is empty', () => {
     mockOptions.inventoryLoading = false;
-    mockOptions.resourcePoolOptions = [];
+    mockOptions.folderOptions = [];
     renderInventory();
 
     expect(screen.getByText(/Required vSphere inventory/)).toBeInTheDocument();
-    expect(screen.getByText('Resource pool')).toBeInTheDocument();
+    expect(screen.getByText('Folder')).toBeInTheDocument();
     expect(screen.getByTestId('placement-fields')).toBeInTheDocument();
   });
 });

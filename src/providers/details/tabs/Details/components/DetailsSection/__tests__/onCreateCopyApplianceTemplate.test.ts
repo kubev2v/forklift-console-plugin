@@ -15,10 +15,10 @@ import { CopyApplianceTemplateModel } from '@forklift-ui/types';
 import onCreateCopyApplianceTemplate from '../onCreateCopyApplianceTemplate';
 
 const placement = {
-  datastore: 'datastore',
-  folder: '/folder',
-  network: 'network',
-  resourcePool: '/pool',
+  datastore: 'datastore-41',
+  folder: 'group-v20',
+  network: 'network-77',
+  resourcePool: 'resgroup-75',
 };
 const provider = {
   apiVersion: 'forklift.konveyor.io/v1beta1',
@@ -52,13 +52,14 @@ const template = {
   },
   spec: {
     baseDisk: {},
-    datastore: placement.datastore,
-    folder: placement.folder,
-    network: placement.network,
+    datastore: { id: placement.datastore },
+    folder: { id: placement.folder },
+    network: { id: placement.network },
     provider: { name: 'source', namespace: 'ns' },
+    resourcePool: { id: placement.resourcePool },
     templateName: 'source-copy-appliance-template',
   },
-} as V1beta1CopyApplianceTemplate;
+} satisfies V1beta1CopyApplianceTemplate;
 
 describe('onCreateCopyApplianceTemplate', () => {
   beforeEach(() => {
@@ -72,6 +73,9 @@ describe('onCreateCopyApplianceTemplate', () => {
     mockK8sGet.mockResolvedValueOnce(template);
 
     await expect(onCreateCopyApplianceTemplate(provider, placement)).resolves.toBe(template);
+    expect(mockK8sCreate).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ spec: template.spec }) }),
+    );
     expect(mockK8sGet).toHaveBeenCalledWith({
       model: CopyApplianceTemplateModel,
       name: 'source-copy-appliance-template',
@@ -102,7 +106,7 @@ describe('onCreateCopyApplianceTemplate', () => {
       'response lost',
     );
     await expect(
-      onCreateCopyApplianceTemplate(provider, { ...placement, datastore: 'datastore-B' }),
+      onCreateCopyApplianceTemplate(provider, { ...placement, resourcePool: '' }),
     ).rejects.toEqual({ code: 409 });
     expect(mockK8sCreate).toHaveBeenCalledTimes(2);
   });
@@ -119,5 +123,15 @@ describe('onCreateCopyApplianceTemplate', () => {
     } as V1beta1CopyApplianceTemplate);
 
     await expect(onCreateCopyApplianceTemplate(provider, placement)).rejects.toBe(conflict);
+  });
+
+  it('omits a default pool from the template and removes the provider override', async () => {
+    await onCreateCopyApplianceTemplate(provider, { ...placement, resourcePool: '' });
+    expect(mockK8sPatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: [{ op: 'remove', path: '/spec/settings/copyApplianceResourcePool' }],
+      }),
+    );
+    expect(mockK8sCreate.mock.calls[0][0]).not.toHaveProperty('data.spec.resourcePool');
   });
 });

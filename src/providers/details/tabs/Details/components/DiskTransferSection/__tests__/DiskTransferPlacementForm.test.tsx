@@ -46,7 +46,7 @@ it('combines field-specific inventory and template lookup failures in one alert'
     <DiskTransferPlacementForm
       onChange={jest.fn()}
       options={options}
-      permissionError="You do not have permission to create a copy appliance template."
+      setupError="You do not have permission to create a copy appliance template."
       templateError="Unable to check whether a sourcing appliance template exists."
       values={values}
     />,
