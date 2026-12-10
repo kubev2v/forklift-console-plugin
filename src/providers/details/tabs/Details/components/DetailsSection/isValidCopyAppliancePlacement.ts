@@ -1,4 +1,4 @@
-import type { SelectOptionProps } from '@patternfly/react-core';
+import type { TypeaheadSelectOption } from '@components/common/TypeaheadSelect/utils/types';
 
 import {
   COPY_APPLIANCE_SETTING_FIELDS,
@@ -6,14 +6,16 @@ import {
   type CopyApplianceSettingField,
 } from './copyAppliancePlacementConfig';
 
-type PlacementOptions = Record<CopyApplianceSettingField, SelectOptionProps[]>;
+type PlacementOptions = Record<CopyApplianceSettingField, TypeaheadSelectOption[]>;
 
 export const isValidCopyAppliancePlacement = (
   values: CopyAppliancePlacementValues,
   options: PlacementOptions,
 ): boolean =>
   COPY_APPLIANCE_SETTING_FIELDS.every((field) =>
-    options[field].some(
-      (option) => Boolean(values[field]) && option.itemId === values[field] && !option.isDisabled,
-    ),
+    values[field]
+      ? options[field].some(
+          (option) => option.value === values[field] && !option.optionProps?.isDisabled,
+        )
+      : field === 'resourcePool',
   );

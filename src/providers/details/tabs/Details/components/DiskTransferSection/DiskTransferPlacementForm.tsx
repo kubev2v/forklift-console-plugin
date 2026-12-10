@@ -26,7 +26,7 @@ import { getPlacementErrorTitle } from './diskTransferDisplay';
 type DiskTransferPlacementFormProps = {
   onChange: (field: CopyApplianceSettingField, value: string) => void;
   options: ReturnType<typeof useCopyAppliancePlacementOptions>;
-  permissionError?: string;
+  setupError?: string;
   templateError?: string;
   values: CopyAppliancePlacementValues;
 };
@@ -34,7 +34,7 @@ type DiskTransferPlacementFormProps = {
 const DiskTransferPlacementForm: FC<DiskTransferPlacementFormProps> = ({
   onChange,
   options,
-  permissionError,
+  setupError,
   templateError,
   values,
 }) => {
@@ -54,7 +54,7 @@ const DiskTransferPlacementForm: FC<DiskTransferPlacementFormProps> = ({
 
   return (
     <Stack hasGutter>
-      {(inventoryError ?? templateError ?? permissionError) && (
+      {(inventoryError ?? templateError ?? setupError) && (
         <StackItem>
           <Alert
             actionLinks={
@@ -90,7 +90,7 @@ const DiskTransferPlacementForm: FC<DiskTransferPlacementFormProps> = ({
                 <br />
               </>
             )}
-            {permissionError && <>{permissionError}</>}
+            {setupError}
           </Alert>
         </StackItem>
       )}

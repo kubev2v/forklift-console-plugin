@@ -2,10 +2,7 @@ import { useState } from 'react';
 import DatacenterSelect from 'src/providers/components/vsphere/DatacenterSelect';
 import { isProviderUsingCopyAppliance } from 'src/providers/utils/isProviderUsingCopyAppliance';
 import { buildProviderSettingPatch } from 'src/providers/utils/settings/buildProviderSettingPatch';
-import {
-  getDatacenterNames,
-  isCopyApplianceFolderWithinDatacenter,
-} from 'src/providers/utils/vsphere/datacenter';
+import { getDatacenterNames } from 'src/providers/utils/vsphere/datacenter';
 import { getVSphereDatacenter } from 'src/utils/crds/common/selectors';
 import { useForkliftTranslation } from 'src/utils/i18n';
 
@@ -23,11 +20,11 @@ import {
   ModalVariant,
   Stack,
 } from '@patternfly/react-core';
-import { getCopyApplianceFolder } from '@utils/crds/providers/selectors';
 import { isEmpty } from '@utils/helpers';
 import useProviderInventory from '@utils/hooks/useProviderInventory';
 
 import { COPY_APPLIANCE_SETTING_KEY } from './copyAppliancePlacementConfig';
+import { useCopyApplianceFolderScope } from './useCopyApplianceFolderScope';
 
 export type EditVsphereDatacenterModalProps = {
   resource: V1beta1Provider;
@@ -41,7 +38,7 @@ const EditVsphereDatacenterModal: OverlayComponent<EditVsphereDatacenterModalPro
 }) => {
   const { t } = useForkliftTranslation();
   const [value, setValue] = useState(getVSphereDatacenter(provider) ?? '');
-  const [resetPlacement, setResetPlacement] = useState(true);
+  const [confirmReset, setConfirmReset] = useState<boolean>();
 
   const { error, forceRefresh, inventory } = useProviderInventory<
     { id: string; name: string; path?: string }[]
@@ -54,13 +51,13 @@ const EditVsphereDatacenterModal: OverlayComponent<EditVsphereDatacenterModalPro
   const requiresDatacenter = isProviderUsingCopyAppliance(provider);
 
   const datacenter = value.trim();
-  const copyApplianceFolder = getCopyApplianceFolder(provider);
-  const hasPlacementConflict =
-    !isEmpty(copyApplianceFolder?.trim()) &&
-    !isEmpty(datacenter) &&
-    !isCopyApplianceFolderWithinDatacenter(copyApplianceFolder, datacenter);
+  const folderScope = useCopyApplianceFolderScope(provider, datacenter, inventory);
+  const hasPlacementConflict = folderScope === 'outside' || folderScope === 'unknown';
+  const resetPlacement = confirmReset ?? folderScope === 'outside';
   const isSaveDisabled =
-    (hasPlacementConflict && !resetPlacement) || (requiresDatacenter && isEmpty(datacenter));
+    folderScope === 'checking' ||
+    (hasPlacementConflict && !resetPlacement) ||
+    (requiresDatacenter && isEmpty(datacenter));
 
   const onConfirm = async (): Promise<void> => {
     const patches = buildProviderSettingPatch(provider, DATACENTER_SETTING_KEY, datacenter);
@@ -126,12 +123,17 @@ const EditVsphereDatacenterModal: OverlayComponent<EditVsphereDatacenterModalPro
           <>
             <Alert
               isInline
-              title={t('Copy appliance placement is outside the selected datacenter')}
+              title={
+                folderScope === 'unknown'
+                  ? t('Unable to load vSphere placement inventory')
+                  : t('Copy appliance placement is outside the selected datacenter')
+              }
               variant={AlertVariant.warning}
             >
-              {t(
-                'The copy appliance folder is not under the selected datacenter. Placements using it can leave the provider in a not ready state.',
-              )}
+              {folderScope === 'outside' &&
+                t(
+                  'The copy appliance folder is not under the selected datacenter. Placements using it can leave the provider in a not ready state.',
+                )}
             </Alert>
             <Checkbox
               data-testid="reset-copy-appliance-placement-checkbox"
@@ -139,7 +141,7 @@ const EditVsphereDatacenterModal: OverlayComponent<EditVsphereDatacenterModalPro
               isChecked={resetPlacement}
               label={t('Also reset copy appliance placement settings')}
               onChange={(_event, checked) => {
-                setResetPlacement(checked);
+                setConfirmReset(checked);
               }}
             />
           </>
