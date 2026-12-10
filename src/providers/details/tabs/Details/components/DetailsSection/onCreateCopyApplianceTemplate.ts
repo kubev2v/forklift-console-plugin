@@ -13,7 +13,6 @@ import { t } from '@utils/i18n';
 import { buildCopyAppliancePlacementPatches } from './buildCopyApplianceSettingPatch';
 import {
   COPY_APPLIANCE_SETTING_FIELDS,
-  COPY_APPLIANCE_TEMPLATE_SPEC_KEY,
   type CopyAppliancePlacementValues,
 } from './copyAppliancePlacementConfig';
 
@@ -42,9 +41,9 @@ const findCreatedTemplate = async (
       return undefined;
     }
     if (
-      template.spec?.datastore !== placement.datastore ||
-      template.spec?.folder !== placement.folder ||
-      template.spec?.network !== placement.network ||
+      COPY_APPLIANCE_SETTING_FIELDS.some(
+        (field) => (template.spec?.[field]?.id ?? '') !== placement[field],
+      ) ||
       template.spec?.templateName !== templateName
     ) {
       return undefined;
@@ -71,12 +70,6 @@ const onCreateCopyApplianceTemplate = async (
     throw new Error(t('Provider is missing name'));
   }
 
-  const placementSpec = Object.fromEntries(
-    COPY_APPLIANCE_SETTING_FIELDS.flatMap((field) => {
-      const specKey = COPY_APPLIANCE_TEMPLATE_SPEC_KEY[field];
-      return specKey ? [[specKey, placement[field]]] : [];
-    }),
-  ) as { datastore: string; folder: string; network: string };
   const patches = buildCopyAppliancePlacementPatches(provider, placement);
   if (!isEmpty(patches)) {
     await k8sPatch({
@@ -87,7 +80,7 @@ const onCreateCopyApplianceTemplate = async (
   }
 
   try {
-    return await k8sCreate({
+    return await k8sCreate<V1beta1CopyApplianceTemplate>({
       data: {
         apiVersion: `${CopyApplianceTemplateModel.apiGroup}/${CopyApplianceTemplateModel.apiVersion}`,
         kind: CopyApplianceTemplateModel.kind,
@@ -107,8 +100,11 @@ const onCreateCopyApplianceTemplate = async (
         },
         spec: {
           baseDisk: {},
-          ...placementSpec,
+          datastore: { id: placement.datastore },
+          folder: { id: placement.folder },
+          network: { id: placement.network },
           provider: { name, namespace },
+          ...(placement.resourcePool && { resourcePool: { id: placement.resourcePool } }),
           templateName,
         },
       },

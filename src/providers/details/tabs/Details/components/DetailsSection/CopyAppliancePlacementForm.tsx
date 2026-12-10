@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 
-import { Form, type SelectOptionProps } from '@patternfly/react-core';
+import type { TypeaheadSelectOption } from '@components/common/TypeaheadSelect/utils/types';
+import { Form } from '@patternfly/react-core';
 
 import {
   COPY_APPLIANCE_SETTING_FIELDS,
@@ -11,14 +12,14 @@ import CopyAppliancePlacementField from './CopyAppliancePlacementField';
 import type { CopyAppliancePlacementFieldLabels } from './useCopyAppliancePlacementLabels';
 
 type CopyAppliancePlacementFormProps = {
-  datastoreOptions: SelectOptionProps[];
+  datastoreOptions: TypeaheadSelectOption[];
   datastoreWarning?: string;
-  folderOptions: SelectOptionProps[];
+  folderOptions: TypeaheadSelectOption[];
   inventoryLoading: boolean;
   labels: CopyAppliancePlacementFieldLabels;
-  networkOptions: SelectOptionProps[];
+  networkOptions: TypeaheadSelectOption[];
   onChange: (field: CopyApplianceSettingField, value: string) => void;
-  resourcePoolOptions: SelectOptionProps[];
+  resourcePoolOptions: TypeaheadSelectOption[];
   values: CopyAppliancePlacementValues;
 };
 
@@ -33,7 +34,7 @@ const CopyAppliancePlacementForm: FC<CopyAppliancePlacementFormProps> = ({
   resourcePoolOptions,
   values,
 }) => {
-  const optionsByField: Record<CopyApplianceSettingField, SelectOptionProps[]> = {
+  const optionsByField: Record<CopyApplianceSettingField, TypeaheadSelectOption[]> = {
     datastore: datastoreOptions,
     folder: folderOptions,
     network: networkOptions,
@@ -47,7 +48,7 @@ const CopyAppliancePlacementForm: FC<CopyAppliancePlacementFormProps> = ({
           datastoreWarning={field === 'datastore' ? datastoreWarning : undefined}
           field={field}
           inventoryLoading={inventoryLoading}
-          isRequired
+          isRequired={field !== 'resourcePool'}
           key={field}
           label={labels[field]}
           onChange={(value) => {

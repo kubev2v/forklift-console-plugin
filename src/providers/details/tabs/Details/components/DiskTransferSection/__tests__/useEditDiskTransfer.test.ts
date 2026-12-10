@@ -1,16 +1,21 @@
 import { VddkSetupMode } from 'src/providers/utils/constants';
 
-import type { V1beta1Provider } from '@forklift-ui/types';
 import { act, renderHook } from '@testing-library/react';
 
 import { createDiskTransferSaveError } from '../diskTransferSaveErrors';
 import { useEditDiskTransfer } from '../useEditDiskTransfer';
 
-import { props, provider, template } from './useEditDiskTransfer.fixtures';
+import {
+  placementIds,
+  placementOptions as mockOptions,
+  props,
+  provider,
+  template,
+  vddkProvider,
+} from './useEditDiskTransfer.fixtures';
 
 let mockEnabled = true;
 let mockAllowed = true;
-let mockInventoryError: Error | null = null;
 const mockSave = jest.fn();
 const mockAccess = jest.fn((_options: unknown) => [mockAllowed, false]);
 
@@ -21,17 +26,7 @@ jest.mock('@utils/hooks/useFeatureFlags', () => ({
   useFeatureFlags: (): unknown => ({ isFeatureEnabled: (): boolean => mockEnabled }),
 }));
 jest.mock('../../DetailsSection/useCopyAppliancePlacementOptions', () => ({
-  useCopyAppliancePlacementOptions: (): unknown => ({
-    datastoreOptions: [{ itemId: 'datastore' }],
-    datastoreWarning: (): undefined => undefined,
-    folderOptions: [{ itemId: '/folder' }],
-    inventoryError: mockInventoryError,
-    inventoryErrors: {},
-    inventoryLoading: false,
-    networkOptions: [{ itemId: 'network' }],
-    onRetry: (): void => undefined,
-    resourcePoolOptions: [{ itemId: '/pool' }],
-  }),
+  useCopyAppliancePlacementOptions: (): unknown => mockOptions,
 }));
 jest.mock('../saveDiskTransferSettings', () => ({
   saveDiskTransferSettings: (...args: unknown[]): unknown => mockSave(...args),
@@ -44,28 +39,39 @@ jest.mock('@utils/i18n', () => ({
 beforeEach(() => {
   mockEnabled = true;
   mockAllowed = true;
-  mockInventoryError = null;
+  mockOptions.inventoryError = null;
+  mockOptions.inventoryLoading = false;
   mockSave.mockReset();
   mockAccess.mockClear();
 });
 
-it('requires available inventory, complete placement and enabled copy appliance', () => {
+it('requires available inventory, complete placement and enabled copy appliance', async () => {
+  mockOptions.inventoryLoading = true;
   const { result, rerender } = renderHook(() => useEditDiskTransfer(props));
+  expect(result.current.canSubmit).toBe(false);
+  mockOptions.inventoryLoading = false;
+  rerender();
   expect(result.current.canSubmit).toBe(true);
+  await result.current.onConfirm();
+  expect(mockSave).toHaveBeenCalledWith(
+    provider,
+    undefined,
+    expect.objectContaining({ placement: placementIds }),
+  );
   act(() => {
     result.current.setValue('placement.folder', '');
   });
   expect(result.current.canSubmit).toBe(false);
   act(() => {
-    result.current.setValue('placement.folder', '/folder');
+    result.current.setValue('placement.folder', 'group-v20');
   });
-  mockInventoryError = new Error('unavailable');
+  mockOptions.inventoryError = new Error('unavailable');
   rerender();
   expect(result.current.canSubmit).toBe(false);
-  mockInventoryError = null;
+  mockOptions.inventoryError = null;
   mockEnabled = false;
   rerender();
-  expect(result.current.permissionError).toBeDefined();
+  expect(result.current.setupError).toBeDefined();
   expect(result.current.canSubmit).toBe(false);
 });
 
@@ -107,13 +113,11 @@ it('clears an old VDDK image when starting an upload and validates the uploaded 
   expect(result.current.canSubmit).toBe(true);
 });
 
-it('allows existing VDDK editing during a template outage but blocks appliance transitions', () => {
-  const vddkProvider = {
-    ...provider,
-    spec: { ...provider.spec, settings: { vddkInitImage: 'quay.io/vddk:latest' } },
-  } as V1beta1Provider;
-  const { result } = renderHook(() =>
-    useEditDiskTransfer({ provider: vddkProvider, templateLookupUnavailable: true }),
+it('allows existing VDDK editing but blocks appliance setup without a template lookup or datacenter', () => {
+  const { result, rerender } = renderHook(
+    (templateLookupUnavailable: boolean) =>
+      useEditDiskTransfer({ provider: vddkProvider, templateLookupUnavailable }),
+    { initialProps: true },
   );
   expect(result.current.canSubmit).toBe(true);
   act(() => {
@@ -121,7 +125,11 @@ it('allows existing VDDK editing during a template outage but blocks appliance t
   });
   expect(result.current.canSubmit).toBe(false);
   expect(result.current.templateError).toBeDefined();
-  expect(result.current.permissionError).toBeUndefined();
+  expect(result.current.setupError).toBeUndefined();
+  rerender(false);
+  expect(result.current.setupError).toContain('A datacenter is required');
+  expect(result.current.canSubmit).toBe(false);
+  rerender(true);
   act(() => {
     result.current.onMethodChange(VddkSetupMode.Skip);
   });

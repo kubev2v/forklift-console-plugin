@@ -19,9 +19,9 @@ const EditDiskTransfer: OverlayComponent<EditDiskTransferProps> = ({ closeOverla
     isAppliance,
     onConfirm,
     onMethodChange,
-    permissionError,
     placementOptions,
     requiresDeletion,
+    setupError,
     setValue,
     templateError,
     values,
@@ -58,7 +58,7 @@ const EditDiskTransfer: OverlayComponent<EditDiskTransferProps> = ({ closeOverla
               setValue(`placement.${field}`, value);
             }}
             options={placementOptions}
-            permissionError={permissionError}
+            setupError={setupError}
             templateError={templateError}
             values={values.placement}
           />
@@ -71,9 +71,9 @@ const EditDiskTransfer: OverlayComponent<EditDiskTransferProps> = ({ closeOverla
             }}
           />
         )}
-        {!isAppliance && (permissionError ?? templateError) && (
-          <Alert isInline title={permissionError ?? templateError} variant={AlertVariant.danger}>
-            {permissionError && templateError ? templateError : null}
+        {!isAppliance && (setupError ?? templateError) && (
+          <Alert isInline title={setupError ?? templateError} variant={AlertVariant.danger}>
+            {setupError && templateError ? templateError : null}
           </Alert>
         )}
       </Form>

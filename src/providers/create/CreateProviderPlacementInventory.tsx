@@ -47,8 +47,8 @@ const CreateProviderPlacementInventory: FC<CreateProviderPlacementInventoryProps
     network: networkOptions,
     resourcePool: resourcePoolOptions,
   };
-  const missingFields = COPY_APPLIANCE_SETTING_FIELDS.filter((field) =>
-    isEmpty(optionsByField[field]),
+  const missingFields = COPY_APPLIANCE_SETTING_FIELDS.filter(
+    (field) => field !== 'resourcePool' && isEmpty(optionsByField[field]),
   );
   if (inventoryLoading) {
     return <CreateProviderPlacementLoading label={t('Loading vSphere placement inventory')} />;
@@ -74,7 +74,7 @@ const CreateProviderPlacementInventory: FC<CreateProviderPlacementInventoryProps
     <Stack className="create-provider-form" hasGutter>
       <StackItem>
         {t(
-          'Select placement for the sourcing appliance template. Datacenter, datastore, folder, network, and resource pool are required.',
+          'Select placement for the sourcing appliance template. Datacenter, datastore, folder, and network are required.',
         )}
       </StackItem>
       {leadingField && <StackItem>{leadingField}</StackItem>}

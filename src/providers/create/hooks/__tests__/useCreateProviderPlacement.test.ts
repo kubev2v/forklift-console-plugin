@@ -14,12 +14,12 @@ const values = {
   resourcePool: '/pool',
 };
 const mockOptions = {
-  datastoreOptions: [{ itemId: values.datastore }],
-  folderOptions: [{ itemId: values.folder }],
+  datastoreOptions: [{ value: values.datastore }],
+  folderOptions: [{ value: values.folder }],
   inventoryError: null as Error | null,
   inventoryLoading: false,
-  networkOptions: [{ itemId: values.network }],
-  resourcePoolOptions: [{ itemId: values.resourcePool }],
+  networkOptions: [{ value: values.network }],
+  resourcePoolOptions: [{ value: values.resourcePool }],
 };
 let mockWatchResult: [V1beta1Provider, boolean, Error | null];
 
@@ -38,7 +38,7 @@ describe('useCreateProviderPlacement', () => {
     mockWatchResult = [provider, true, null];
     mockOptions.inventoryError = null;
     mockOptions.inventoryLoading = false;
-    mockOptions.resourcePoolOptions = [{ itemId: values.resourcePool }];
+    mockOptions.resourcePoolOptions = [{ value: values.resourcePool }];
   });
 
   it('derives deployment validity from the current provider and inventory without a synchronization effect', () => {
