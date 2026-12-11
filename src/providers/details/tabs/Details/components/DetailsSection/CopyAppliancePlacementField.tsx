@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { FormGroupWithHelpText } from 'src/components/common/FormGroupWithHelpText/FormGroupWithHelpText';
 
-import { FilterableSelect } from '@components/FilterableSelect/FilterableSelect';
-import type { SelectOptionProps } from '@patternfly/react-core';
+import TypeaheadSelect from '@components/common/TypeaheadSelect/TypeaheadSelect';
+import type { TypeaheadSelectOption } from '@components/common/TypeaheadSelect/utils/types';
 
 import {
   COPY_APPLIANCE_FIELD_IDS,
@@ -17,7 +17,7 @@ type CopyAppliancePlacementFieldProps = {
   isRequired?: boolean;
   label: CopyAppliancePlacementFieldLabels[CopyApplianceSettingField];
   onChange: (value: string) => void;
-  selectOptions: SelectOptionProps[];
+  selectOptions: TypeaheadSelectOption[];
   value: string;
 };
 
@@ -38,14 +38,15 @@ const CopyAppliancePlacementField: FC<CopyAppliancePlacementFieldProps> = ({
     label={label.label}
     validated={datastoreWarning ? 'warning' : 'default'}
   >
-    <FilterableSelect
+    <TypeaheadSelect
+      allowClear
       isDisabled={inventoryLoading}
       isScrollable
-      onSelect={(selected) => {
-        onChange(selected.toString());
+      onChange={(selected) => {
+        onChange(selected?.toString() ?? '');
       }}
+      options={selectOptions}
       placeholder={label.placeholder}
-      selectOptions={selectOptions}
       value={value}
     />
   </FormGroupWithHelpText>

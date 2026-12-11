@@ -1,18 +1,10 @@
-import type { V1beta1Provider, V1beta1ProviderStatus } from '@forklift-ui/types';
+import type { V1beta1Provider } from '@forklift-ui/types';
 
+import type { ProviderStatus } from '../../types';
 import { getName } from '../common/selectors';
-
-type ProviderStatusWithCopyApplianceSSH = V1beta1ProviderStatus & {
-  copyApplianceSSHPrivateSecret?: string;
-  copyApplianceSSHPublicSecret?: string;
-};
 
 const getSettings = (provider: V1beta1Provider): Record<string, string> | undefined =>
   provider?.spec?.settings;
-
-const getProviderStatus = (
-  provider: V1beta1Provider,
-): ProviderStatusWithCopyApplianceSSH | undefined => provider?.status;
 
 export const getCopyApplianceDatastore = (provider: V1beta1Provider): string | undefined =>
   getSettings(provider)?.copyApplianceDatastore;
@@ -27,7 +19,7 @@ export const getCopyApplianceResourcePool = (provider: V1beta1Provider): string 
   getSettings(provider)?.copyApplianceResourcePool;
 
 export const getCopyApplianceSSHPrivateSecret = (provider: V1beta1Provider): string | undefined => {
-  const fromStatus = getProviderStatus(provider)?.copyApplianceSSHPrivateSecret;
+  const fromStatus = provider?.status?.copyApplianceSSHPrivateSecret;
   if (fromStatus) {
     return fromStatus;
   }
@@ -36,7 +28,7 @@ export const getCopyApplianceSSHPrivateSecret = (provider: V1beta1Provider): str
 };
 
 export const getCopyApplianceSSHPublicSecret = (provider: V1beta1Provider): string | undefined => {
-  const fromStatus = getProviderStatus(provider)?.copyApplianceSSHPublicSecret;
+  const fromStatus = provider?.status?.copyApplianceSSHPublicSecret;
   if (fromStatus) {
     return fromStatus;
   }
@@ -50,3 +42,7 @@ export const getCopyApplianceTemplateName = (
   const name = getName(provider);
   return name ? `${name}-copy-appliance-template` : undefined;
 };
+
+export const getProviderPhase = (
+  provider: V1beta1Provider | undefined,
+): ProviderStatus | undefined => provider?.status?.phase as ProviderStatus | undefined;

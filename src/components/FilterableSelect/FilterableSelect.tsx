@@ -1,9 +1,11 @@
+/* eslint-disable max-lines -- typeahead select with filter + create option */
 import {
   type FunctionComponent,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
   type Ref,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -19,6 +21,7 @@ import {
   SelectOption,
   type SelectOptionProps,
 } from '@patternfly/react-core';
+// eslint-disable-next-line max-lines -- typeahead select with filter + create option
 import { isEmpty } from '@utils/helpers';
 
 /**
@@ -35,8 +38,12 @@ type FilterableSelectProps = {
   isPlain?: boolean;
   /** Indicates if the menu should be scrollable */
   isScrollable?: boolean;
+  /** Max height for the dropdown menu (prevents covering modal footer) */
+  maxMenuHeight?: string;
   /** Label to display when no results are found */
   noResultFoundLabel?: ReactNode;
+  /** Commit typed text on blur (manual-entry / recovery path) */
+  onBlurCommit?: (value: string) => void;
   /** Callback function when an option is selected */
   onSelect: (value: string | number) => void;
   /** Placeholder text for the input field */
@@ -60,7 +67,9 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
   isDisabled = false,
   isPlain = false,
   isScrollable = false,
+  maxMenuHeight,
   noResultFoundLabel = 'No results found',
+  onBlurCommit,
   onSelect,
   placeholder = 'Select item',
   selectOptions: initialSelectOptions,
@@ -79,6 +88,14 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
    */
   const [filterValue, setFilterValue] = useState<string>('');
   const [focusedItemIndex, setFocusedItemIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    // Sync external value into typeahead display after failed-save reset
+    // eslint-disable-next-line @eslint-react/hooks-extra/no-direct-set-state-in-use-effect -- controlled value sync
+    setSelectedItem(value);
+    // eslint-disable-next-line @eslint-react/hooks-extra/no-direct-set-state-in-use-effect -- controlled value sync
+    setInputValue(value);
+  }, [value]);
 
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -130,12 +147,25 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
     setFocusedItemIndex(null);
   };
 
+  const getCommitValue = (): string => {
+    if (canCreate) return (inputValue ?? '').trim();
+    const match = initialSelectOptions.find((option) => String(option.itemId) === inputValue);
+    return match ? String(match.itemId) : value;
+  };
+
   const toggle = (toggleRef: Ref<MenuToggleElement>): ReactElement => (
     <FilterableSelectMenuToggle
       filterValue={filterValue}
       focusedItemIndex={focusedItemIndex}
       inputValue={inputValue}
       isOpen={isOpen}
+      onBlurCommit={
+        onBlurCommit
+          ? (): void => {
+              onBlurCommit(getCommitValue());
+            }
+          : undefined
+      }
       placeholder={placeholder}
       selectOptions={selectOptions}
       setFilterValue={setFilterValue}
@@ -155,6 +185,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
       isOpen={isOpen}
       isPlain={isPlain}
       isScrollable={isScrollable}
+      maxMenuHeight={maxMenuHeight}
       onOpenChange={() => {
         setIsOpen(false);
         setFilterValue('');
@@ -171,9 +202,6 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
             className={option.className}
             isFocused={focusedItemIndex === index}
             key={String(option.itemId ?? index)}
-            onClick={() => {
-              setSelected(String(option.itemId ?? ''));
-            }}
             {...option}
             ref={null}
           />
@@ -181,14 +209,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
         {canCreate && !selectOptions.some((option) => option.itemId === filterValue) && (
           <>
             <Divider />
-            <SelectOption
-              itemId={filterValue}
-              key={filterValue}
-              onClick={() => {
-                setSelected(filterValue);
-              }}
-              ref={null}
-            >
+            <SelectOption itemId={filterValue} key={filterValue} ref={null}>
               <>
                 <Content component="p">{createNewOptionLabel}</Content>
                 <Content component="p">{`"${filterValue}"`}</Content>

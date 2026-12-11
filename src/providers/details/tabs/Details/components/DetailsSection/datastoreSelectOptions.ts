@@ -1,24 +1,21 @@
-import type { SelectOptionProps } from '@patternfly/react-core';
+import type { VSphereDataStore } from '@forklift-ui/types';
+import type { InventoryStorage } from '@utils/hooks/useStorages';
 
+import type { PlacementOption } from './copyAppliancePlacementConfig';
 import { formatDatastoreWarnings, getDatastoreWarnings } from './getDatastoreWarnings';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
-type VSphereDatastoreInventory = {
-  accessible?: boolean;
-  capacity: number;
-  free: number;
-  maintenance?: string;
-  name: string;
-};
-
-const isVSphereDatastore = (storage: { name?: string }): storage is VSphereDatastoreInventory =>
-  typeof storage.name === 'string' && 'capacity' in storage && 'free' in storage;
+const isVSphereDatastore = (storage: InventoryStorage): storage is VSphereDataStore =>
+  storage.providerType === 'vsphere' &&
+  Boolean(storage.id) &&
+  'capacity' in storage &&
+  'free' in storage;
 
 export const toDatastoreSelectOptions = (
-  storages: { name?: string }[],
+  storages: InventoryStorage[],
   t: Translate,
-): SelectOptionProps[] =>
+): PlacementOption[] =>
   storages
     .filter(isVSphereDatastore)
     .map((ds) => {
@@ -26,24 +23,20 @@ export const toDatastoreSelectOptions = (
       const description = formatDatastoreWarnings(warnings, t);
       const isInaccessible = warnings.some((warning) => warning.kind === 'inaccessible');
       return {
-        children: ds.name,
-        description: description || undefined,
-        isDisabled: isInaccessible,
-        itemId: ds.name,
-      } satisfies SelectOptionProps;
+        alternateLabel: ds.path,
+        content: ds.name,
+        optionProps: { description: description || undefined, isDisabled: isInaccessible },
+        value: ds.id,
+      };
     })
-    .sort((a, b) => {
-      const left = typeof a.itemId === 'string' ? a.itemId : '';
-      const right = typeof b.itemId === 'string' ? b.itemId : '';
-      return left.localeCompare(right);
-    });
+    .sort((a, b) => a.content.localeCompare(b.content));
 
-export const warningForDatastoreName = (
-  storages: { name?: string }[],
-  name: string,
+export const warningForDatastoreId = (
+  storages: InventoryStorage[],
+  id: string,
   t: Translate,
 ): string | undefined => {
-  const ds = storages.filter(isVSphereDatastore).find((item) => item.name === name);
+  const ds = storages.filter(isVSphereDatastore).find((item) => item.id === id);
   if (!ds) {
     return undefined;
   }
