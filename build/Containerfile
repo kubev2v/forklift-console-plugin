@@ -20,8 +20,8 @@ USER 0
 RUN npm ci && npm run build
 
 # Web server container
-# registry.access.redhat.com/ubi9/nginx-126:9.9-1793849146
-FROM registry.access.redhat.com/ubi9/nginx-126@sha256:f3d687eb2c9cf74ba1bb5b20f2a5f79138cfc97f78a4447fdf317e42bd8aace6
+# registry.access.redhat.com/ubi9/nginx-126:9.9-1796906318
+FROM registry.access.redhat.com/ubi9/nginx-126@sha256:b1ab059fd57d90038b62a22bd604da23b2a9617859f76e5cff85a30a289aabe8
 
 # Use none-root user
 USER 1001
