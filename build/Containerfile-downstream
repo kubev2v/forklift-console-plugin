@@ -27,7 +27,7 @@ WORKDIR /opt/app-root/src/app/
 RUN yarn install --frozen-lockfile --ignore-engines --offline && yarn build
 
 # Web server container
-FROM registry.redhat.io/rhel9/nginx-126:9.8-1788411305
+FROM registry.redhat.io/rhel9/nginx-126:9.9-1796906318
 
 # Use none-root user
 USER 1001
