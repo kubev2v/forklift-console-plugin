@@ -56,7 +56,7 @@
     "immer": "^10.1.1",
     "immutable": "^5.1.8",
     "js-base64": "^3.7.7",
-    "jsonpath-plus": "^10.3.0",
+    "jsonpath-plus": "^11.0.1",
     "jsrsasign": "11.1.2",
     "luxon": "^3.5.0",
     "react": "17.0.2",
@@ -128,9 +128,11 @@
     "webpack-dev-server": "^5.2.0"
   },
   "resolutions": {
+    "@openshift-console/dynamic-plugin-sdk/immutable": "3.8.4",
     "@types/react": "^18.3.8",
     "@types/react-dom": "^18.3.0",
-    "dompurify": ">=3.4.13",
+    "dompurify": ">=3.5.0",
+    "jsonpath-plus": "^11.0.1",
     "linkify-it": "5.0.2",
     "lodash": "4.18.1",
     "monaco-editor": "^0.52.2",
