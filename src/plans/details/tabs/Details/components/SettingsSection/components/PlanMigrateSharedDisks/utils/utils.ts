@@ -1,8 +1,7 @@
 import { ADD, REMOVE, REPLACE } from '@components/ModalForm/utils/constants';
-import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
+import { PlanModel, type V1beta1Plan, type V1beta1PlanSpecVms } from '@forklift-ui/types';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { getPlanVirtualMachines } from '@utils/crds/plans/selectors';
-import type { EnhancedPlanSpecVms } from '@utils/plans/types';
 
 const getMigrateSharedDisks = (resource: V1beta1Plan): boolean | undefined =>
   resource?.spec?.migrateSharedDisks;
@@ -12,7 +11,7 @@ export const getMigrateSharedDisksValue = (resource: V1beta1Plan): boolean => {
   return migrateSharedDisks ?? true;
 };
 
-export const getVmMigrateSharedDisks = (vm?: EnhancedPlanSpecVms): boolean | undefined =>
+export const getVmMigrateSharedDisks = (vm?: V1beta1PlanSpecVms): boolean | undefined =>
   vm?.migrateSharedDisks;
 
 export const onConfirmMigrateSharedDisks = async ({
@@ -49,7 +48,7 @@ export const onConfirmVmMigrateSharedDisks =
     newValue: boolean | undefined;
     resource: V1beta1Plan;
   }): Promise<V1beta1Plan> => {
-    const vm = getPlanVirtualMachines(resource)[vmIndex] as EnhancedPlanSpecVms | undefined;
+    const vm = getPlanVirtualMachines(resource)[vmIndex];
     const current = vm?.migrateSharedDisks;
     const path = `/spec/vms/${vmIndex}/migrateSharedDisks`;
 
