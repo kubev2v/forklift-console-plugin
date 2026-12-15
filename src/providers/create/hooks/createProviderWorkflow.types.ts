@@ -19,6 +19,7 @@ export type CreateProviderWorkflow = {
   canCreateCopyApplianceTemplate: boolean;
   createdProvider: V1beta1Provider | undefined;
   isDeploying: boolean;
+  isPreparingSubmission: boolean;
   isProviderPersisted: boolean;
   isSecretCreated: boolean;
   onCancel: () => Promise<void>;
