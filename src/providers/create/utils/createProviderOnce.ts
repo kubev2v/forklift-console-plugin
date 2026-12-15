@@ -2,7 +2,7 @@ import { type IoK8sApiCoreV1Secret, SecretModel, type V1beta1Provider } from '@f
 import { k8sDelete } from '@openshift-console/dynamic-plugin-sdk';
 import { t } from '@utils/i18n';
 
-import type { CreateProviderFormData } from '../types';
+import type { CreateProviderFormData, Ec2ResolvedTarget } from '../types';
 
 import { buildProviderResources } from './buildProviderResources';
 import { createProvider } from './createProvider';
@@ -30,8 +30,9 @@ const createOrRecoverProvider = async (
 const createProviderResources = async (
   formData: CreateProviderFormData,
   progress: ProviderCreationProgress,
+  ec2Target?: Ec2ResolvedTarget,
 ): Promise<V1beta1Provider> => {
-  const resources = buildProviderResources(formData);
+  const resources = buildProviderResources(formData, ec2Target);
   const previousResources = progress.resources;
   validateProviderRetry(resources, progress);
   progress.resources = resources;
@@ -75,13 +76,14 @@ const createProviderResources = async (
 export const createProviderOnce = async (
   formData: CreateProviderFormData,
   progress: ProviderCreationProgress,
+  ec2Target?: Ec2ResolvedTarget,
 ): Promise<V1beta1Provider> => {
   if (progress.inFlight) {
     return progress.inFlight;
   }
 
   try {
-    progress.inFlight = createProviderResources(formData, progress);
+    progress.inFlight = createProviderResources(formData, progress, ec2Target);
     return await progress.inFlight;
   } finally {
     // eslint-disable-next-line require-atomic-updates -- Calls share progress.inFlight until this operation completes.

@@ -25,6 +25,7 @@ const WizardHarness: FC = () => {
           createdProviderUrl={providerCreated ? '/provider/details' : undefined}
           isApplianceSelected
           isDatacenterPending={false}
+          isPreparingSubmission={false}
           isSubmitting={false}
           onCancel={(): Promise<void> => Promise.resolve()}
           onCreate={async (onContinue) => {

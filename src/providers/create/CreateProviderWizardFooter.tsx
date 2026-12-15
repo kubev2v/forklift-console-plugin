@@ -22,6 +22,7 @@ type CreateProviderWizardFooterProps = {
   createdProviderUrl?: string;
   isApplianceSelected: boolean;
   isDatacenterPending: boolean;
+  isPreparingSubmission: boolean;
   isSubmitting: boolean;
   onCancel: () => Promise<void>;
   onCreate: (onContinue: () => void) => Promise<void>;
@@ -36,6 +37,7 @@ const CreateProviderWizardFooter: FC<CreateProviderWizardFooterProps> = ({
   createdProviderUrl,
   isApplianceSelected,
   isDatacenterPending,
+  isPreparingSubmission,
   isSubmitting,
   onCancel,
   onCreate,
@@ -100,7 +102,7 @@ const CreateProviderWizardFooter: FC<CreateProviderWizardFooterProps> = ({
           <ActionListItem>
             <Button
               data-testid="provider-cancel-button"
-              isDisabled={isSubmitting}
+              isDisabled={isSubmitting && !isPreparingSubmission}
               onClick={async () => {
                 await onCancel();
                 navigate(-1)?.catch(() => undefined);
