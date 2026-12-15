@@ -15,6 +15,7 @@ import { PROVIDER_TYPES } from '@utils/providers/constants';
 
 import { ProviderFormFieldId } from '../fields/constants';
 import { createProviderOnce } from '../utils/createProviderOnce';
+import { prepareProviderSubmission } from '../utils/prepareProviderSubmission';
 import type { ProviderCreationProgress } from '../utils/providerCreation.types';
 
 import type {
@@ -22,6 +23,7 @@ import type {
   DeployProviderPlacement,
   UseCreateProviderWorkflowParams,
 } from './createProviderWorkflow.types';
+import { useSubmissionCancellation } from './useSubmissionCancellation';
 
 export const useCreateProviderWorkflow = ({
   handleSubmit,
@@ -31,11 +33,14 @@ export const useCreateProviderWorkflow = ({
   const [apiError, setApiError] = useState<Error | null>(null);
   const [createdProvider, setCreatedProvider] = useState<V1beta1Provider>();
   const [isDeploying, setIsDeploying] = useState(false);
+  const [isPreparingSubmission, setIsPreparingSubmission] = useState(false);
   const [isProviderPersisted, setIsProviderPersisted] = useState(false);
   const [isSecretCreated, setIsSecretCreated] = useState(false);
   const creationProgress = useRef<ProviderCreationProgress>({});
   const deploymentInFlight = useRef(false);
   const templateCreated = useRef(false);
+  const { cancelCurrentSubmission, isSubmissionCancelled, startSubmission } =
+    useSubmissionCancellation();
   const [canCreateCopyApplianceTemplate] = useAccessReview({
     group: CopyApplianceTemplateModel.apiGroup,
     namespace: getNamespace(createdProvider),
@@ -47,12 +52,23 @@ export const useCreateProviderWorkflow = ({
     async (onContinue: () => void): Promise<void> => {
       await handleSubmit(async (formData) => {
         setApiError(null);
+        const submissionId = startSubmission();
         const namespace = formData[ProviderFormFieldId.ProviderProject];
         const providerType = formData[ProviderFormFieldId.ProviderType];
         trackEvent(TELEMETRY_EVENTS.PROVIDER_CREATE_STARTED, { namespace, providerType });
 
         try {
-          const provider = await createProviderOnce(formData, creationProgress.current);
+          setIsPreparingSubmission(true);
+          const submission = await prepareProviderSubmission(formData);
+          if (isSubmissionCancelled(submissionId)) {
+            return;
+          }
+
+          const provider = await createProviderOnce(
+            submission.formData,
+            creationProgress.current,
+            submission.ec2Target,
+          );
           setCreatedProvider(provider);
           trackEvent(TELEMETRY_EVENTS.PROVIDER_CREATE_COMPLETED, {
             namespace,
@@ -69,6 +85,10 @@ export const useCreateProviderWorkflow = ({
           }
           navigate(getProviderDetailsPageUrl(provider))?.catch(() => undefined);
         } catch (error) {
+          if (isSubmissionCancelled(submissionId)) {
+            return;
+          }
+
           trackEvent(TELEMETRY_EVENTS.PROVIDER_CREATE_FAILED, {
             error: error instanceof Error ? error.message : 'Unknown error',
             namespace,
@@ -76,12 +96,13 @@ export const useCreateProviderWorkflow = ({
           });
           setApiError(error as Error);
         } finally {
+          setIsPreparingSubmission(false);
           setIsSecretCreated(Boolean(creationProgress.current.secret));
           setIsProviderPersisted(Boolean(creationProgress.current.provider));
         }
       })();
     },
-    [handleSubmit, navigate, trackEvent],
+    [handleSubmit, isSubmissionCancelled, navigate, startSubmission, trackEvent],
   );
 
   const onDeploy = useCallback(
@@ -119,6 +140,7 @@ export const useCreateProviderWorkflow = ({
   );
 
   const onCancel = useCallback(async (): Promise<void> => {
+    cancelCurrentSubmission();
     const { provider, secret } = creationProgress.current;
     if (secret && !provider) {
       await k8sDelete({ model: SecretModel, resource: secret }).catch(() => undefined);
@@ -127,13 +149,14 @@ export const useCreateProviderWorkflow = ({
     creationProgress.current = {};
     deploymentInFlight.current = false;
     templateCreated.current = false;
-  }, []);
+  }, [cancelCurrentSubmission]);
 
   return {
     apiError,
     canCreateCopyApplianceTemplate,
     createdProvider,
     isDeploying,
+    isPreparingSubmission,
     isProviderPersisted,
     isSecretCreated,
     onCancel,
