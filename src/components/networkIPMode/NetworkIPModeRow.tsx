@@ -28,11 +28,12 @@ const NetworkIPModeRow: FC<NetworkIPModeRowProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const fieldId = `networkMap.${index}.networkIPMode`;
+  const currentMode = watch(fieldId) as string | null | undefined;
   useEffect(() => {
-    if (!show) {
+    if (!show && currentMode) {
       setValue(fieldId, null, { shouldDirty: true, shouldValidate: true });
     }
-  }, [fieldId, setValue, show]);
+  }, [currentMode, fieldId, setValue, show]);
 
   if (!show) {
     return null;
