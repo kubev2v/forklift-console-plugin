@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 import { ExpandableSection, Form } from '@patternfly/react-core';
@@ -22,16 +22,21 @@ const NetworkIPModeRow: FC<NetworkIPModeRowProps> = ({
   targetNetworkFieldId,
 }) => {
   const { t } = useForkliftTranslation();
-  const { watch } = useFormContext();
+  const { setValue, watch } = useFormContext();
   const target = watch(targetNetworkFieldId) as { id?: string; name?: string } | undefined;
   const show = isNetworkIPModeEditableForTargetName(target, isDefaultNetworkTarget);
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const fieldId = `networkMap.${index}.networkIPMode`;
+  useEffect(() => {
+    if (!show) {
+      setValue(fieldId, null, { shouldDirty: true, shouldValidate: true });
+    }
+  }, [fieldId, setValue, show]);
+
   if (!show) {
     return null;
   }
-
-  const fieldId = `networkMap.${index}.networkIPMode`;
 
   return (
     <div className="network-ip-mode" data-testid={`network-ip-mode-row-${index}`}>

@@ -1,4 +1,3 @@
-import { IGNORED } from '@utils/constants';
 import { IgnoreNetwork } from '@utils/mappings/constants';
 
 export const NetworkIPMode = {
@@ -15,31 +14,31 @@ type NetworkIPModeOption = {
 };
 
 export const getNetworkIPModeOptions = (
-  translate: (value: string) => string,
+  t: (value: string) => string,
 ): NetworkIPModeOption[] => [
-  { label: translate('Inherit Plan setting'), value: NetworkIPMode.Inherit },
-  { label: translate('Preserve static IPs'), value: NetworkIPMode.Preserve },
-  { label: translate('DHCP'), value: NetworkIPMode.DHCP },
-  { label: translate('Do not configure IP'), value: NetworkIPMode.None },
+  { label: t('Inherit Plan setting'), value: NetworkIPMode.Inherit },
+  { label: t('Preserve static IPs'), value: NetworkIPMode.Preserve },
+  { label: t('DHCP'), value: NetworkIPMode.DHCP },
+  { label: t('Do not configure IP'), value: NetworkIPMode.None },
 ];
 
 export const getNetworkIPModeLabel = (
   mode: string | undefined | null,
-  translate: (value: string) => string,
+  t: (value: string) => string,
 ): string => {
   switch (mode) {
     case NetworkIPMode.DHCP:
-      return translate('DHCP');
+      return t('DHCP');
     case NetworkIPMode.None:
-      return translate('Do not configure IP');
+      return t('Do not configure IP');
     case NetworkIPMode.Preserve:
-      return translate('Preserve static IPs');
+      return t('Preserve static IPs');
     case NetworkIPMode.Inherit:
     case undefined:
     case null:
-      return translate('Inherit Plan setting');
+      return t('Inherit Plan setting');
     default:
-      return translate('Unknown');
+      return t('Unknown');
   }
 };
 
@@ -48,10 +47,10 @@ export const isNetworkIPModeEditableForTargetName = (
   target: { id?: string; name?: string } | undefined,
   isDefaultTarget: (target: { id?: string; name?: string }) => boolean,
 ): boolean => {
-  if (!target) {
+  if (!target || !target.name) {
     return false;
   }
-  if (target.id === IGNORED || target.name === IgnoreNetwork.Label) {
+  if (target.name === IgnoreNetwork.Label) {
     return false;
   }
 
