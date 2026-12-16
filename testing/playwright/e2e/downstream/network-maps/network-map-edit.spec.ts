@@ -145,7 +145,7 @@ sharedProviderTest.describe('Network Map Network IP mode - Editing', { tag: '@do
   );
 
   sharedProviderTest(
-    'should review IP mode in details table and clear to Inherit',
+    'should review IP mode in details table and reset to Inherit',
     async ({ page, resourceManager, testNetworkMap }) => {
       if (!testNetworkMap) {
         throw new Error('testNetworkMap is required');
@@ -171,11 +171,11 @@ sharedProviderTest.describe('Network Map Network IP mode - Editing', { tag: '@do
         await expect(reviewTable).toContainText('DHCP');
       });
 
-      await test.step('Clear IP mode and verify Inherit in review table', async () => {
+      await test.step('Reset IP mode to Inherit and verify in review table', async () => {
         const clearModal = await networkMapDetailsPage.openEditModal();
         const lastRow = (await clearModal.getMappingCount()) - 1;
         await clearModal.expandNetworkIPModeAtIndex(lastRow);
-        await clearModal.clearNetworkIPModeAtIndex(lastRow);
+        await clearModal.selectNetworkIPModeAtIndex(lastRow, 'Inherit Plan setting');
         await clearModal.save();
         await expect(reviewTable.getByRole('cell', { name: 'Inherit Plan setting' })).toBeVisible();
       });
