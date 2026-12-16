@@ -27,11 +27,6 @@ export class NetworkMapEditModal extends BaseMappingEditModal {
     return this.page.getByTestId(getNetworkIPModeTestId(index));
   }
 
-  async clearNetworkIPModeAtIndex(index: number): Promise<void> {
-    await this.page.getByTestId(`networkMap.${index}.networkIPMode-clear`).click();
-    await expect(this.networkIPModeAtIndex(index)).toContainText('Inherit');
-  }
-
   async expandNetworkIPModeAtIndex(index: number): Promise<void> {
     const toggle = this.modal
       .getByTestId(`network-ip-mode-row-${index}`)
@@ -54,10 +49,6 @@ export class NetworkMapEditModal extends BaseMappingEditModal {
 
   networkIPModeAtIndex(index: number): Locator {
     return this.locateNetworkIPMode(index);
-  }
-
-  networkIPModeClearButtonAtIndex(index: number): Locator {
-    return this.page.getByTestId(`networkMap.${index}.networkIPMode-clear`);
   }
 
   async selectNetworkIPModeAtIndex(index: number, modeLabel: string): Promise<void> {
