@@ -1,6 +1,6 @@
 import { type FC, useEffect, useMemo } from 'react';
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
-import { getNetworkIPModeRow } from 'src/components/networkIPMode/networkMapTableHelpers';
+import NetworkIPModeRow from 'src/components/networkIPMode/NetworkIPModeRow';
 import { networkMapFieldLabels } from 'src/networkMaps/utils/constants';
 import { getNetworkMapFieldId } from 'src/networkMaps/utils/getNetworkMapFieldId';
 import { validateNetworkMap } from 'src/plans/create/steps/network-map/utils';
@@ -100,7 +100,9 @@ const PlanNetworkMapFieldsTable: FC<PlanNetworkMapFieldsTableProps> = ({
         }}
         fieldRows={networkMappingFields.map((field, index) => ({
           ...field,
-          additionalOptions: getNetworkIPModeRow(index),
+          additionalOptions: (
+          <NetworkIPModeRow index={index} targetNetworkFieldId={getNetworkMapFieldId(NetworkMapFieldId.TargetNetwork, index)} />
+        ),
           inputs: [
             <SourceNetworkField
               fieldId={getNetworkMapFieldId(NetworkMapFieldId.SourceNetwork, index)}
