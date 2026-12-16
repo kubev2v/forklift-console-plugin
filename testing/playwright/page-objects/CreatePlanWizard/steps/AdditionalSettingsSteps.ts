@@ -60,6 +60,12 @@ export class AdditionalSettingsStep {
     return this.page.locator('[data-testid^="instance-type-select-"]').first();
   }
 
+  // Offload populator priority class — only visible when showOffloadPriorityClass
+  // (vSphere + copyOffload). Uses the same PF Select as the edit modal.
+  offloadPriorityClassSelect(): Locator {
+    return this.page.getByTestId('offload-populator-priority-class-select');
+  }
+
   powerStateOption(state: 'on' | 'off' | 'auto'): Locator {
     return this.page.getByTestId(`power-state-option-${state}`);
   }
@@ -114,6 +120,39 @@ export class AdditionalSettingsStep {
     throw new Error(`No non-None instance type at index ${index} for VM "${vmName}"`);
   }
 
+  async selectOffloadPriorityClass(value: string): Promise<void> {
+    const toggle = this.offloadPriorityClassSelect();
+    await expect(toggle).toBeEnabled();
+    await toggle.click();
+    const listbox = this.page.getByRole('listbox');
+    await expect(listbox).toBeVisible();
+    await this.page.getByRole('option', { exact: true, name: value }).click();
+    await expect(listbox).not.toBeVisible();
+  }
+
+  /**
+   * Opens the priority class menu, picks high-priority if present else the
+   * first real class, and returns the chosen name.
+   */
+  async selectOffloadPriorityClassPreferHigh(): Promise<string> {
+    const toggle = this.offloadPriorityClassSelect();
+    await toggle.click();
+    await expect(this.page.getByRole('listbox')).toBeVisible();
+    const hasHighPriority = await this.page
+      .getByRole('option', { exact: true, name: 'high-priority' })
+      .count();
+    if (hasHighPriority > 0) {
+      await this.page.getByRole('option', { exact: true, name: 'high-priority' }).click();
+      await expect(this.page.getByRole('listbox')).not.toBeVisible();
+      return 'high-priority';
+    }
+    const opt = this.page.getByRole('option').nth(1);
+    const name = (await opt.innerText()).split('\n')[0]?.trim() ?? '';
+    await opt.click();
+    await expect(this.page.getByRole('listbox')).not.toBeVisible();
+    return name;
+  }
+
   async verifyInstanceTypeDropdownCount(expected: number): Promise<void> {
     await expect(this.page.locator('[data-testid^="instance-type-select-"]')).toHaveCount(expected);
   }
@@ -125,6 +164,25 @@ export class AdditionalSettingsStep {
     await this.useNbdeClevisCheckbox.uncheck();
     await expect(this.existingSecretRadio).toBeVisible();
     await expect(this.newPassphrasesRadio).toBeVisible();
+  }
+
+  async verifyOffloadPriorityClassOptionCountAtLeast(minCount: number): Promise<void> {
+    const toggle = this.offloadPriorityClassSelect();
+    await toggle.click();
+    await expect(this.page.getByRole('listbox')).toBeVisible();
+    const count = await this.page.getByRole('option').count();
+    expect(count).toBeGreaterThanOrEqual(minCount);
+    // Verify Cluster default option is present, then close.
+    await expect(
+      this.page.getByRole('option', { exact: true, name: 'Cluster default' }),
+    ).toBeVisible();
+    await this.page.keyboard.press('Escape');
+    await expect(this.page.getByRole('listbox')).not.toBeVisible();
+  }
+
+  async verifyOffloadPriorityClassVisible(): Promise<void> {
+    await expect(this.offloadPriorityClassSelect()).toBeVisible();
+    await expect(this.offloadPriorityClassSelect()).toContainText('Cluster default');
   }
 
   async verifyStepVisible(): Promise<void> {

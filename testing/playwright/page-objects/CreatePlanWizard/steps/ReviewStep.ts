@@ -200,6 +200,13 @@ export class ReviewStep {
     }
   }
 
+  async verifyOffloadPriorityClassInReview(expectedName: string): Promise<void> {
+    await expect(this.page.getByTestId('review-other-settings-section')).toBeVisible();
+    await expect(this.page.getByTestId('review-offload-populator-priority-class')).toHaveText(
+      expectedName,
+    );
+  }
+
   async verifyOtherSettingsSection(
     additionalPlanSettings: PlanTestData['additionalPlanSettings'],
   ): Promise<void> {
