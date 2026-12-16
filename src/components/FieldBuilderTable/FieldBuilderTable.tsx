@@ -131,7 +131,7 @@ const FieldBuilderTable: FC<FieldBuilderTableProps<FormData>> = ({
             if (fieldRow.additionalOptions) {
               acc.push(
                 <Tr
-                  data-testid={`field-row-${rowIndex}-additional`}
+                  data-testid={`mapping-options-${rowIndex}`}
                   key={`${fieldRow.id}-additional`}
                 >
                   <Td colSpan={totalColSpan}>{fieldRow.additionalOptions}</Td>

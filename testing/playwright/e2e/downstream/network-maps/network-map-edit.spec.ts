@@ -167,7 +167,7 @@ sharedProviderTest.describe('Network Map Network IP mode - Editing', { tag: '@do
         await expect(
           reviewTable.getByRole('columnheader', { name: 'Network IP mode' }),
         ).toBeVisible();
-        await expect(reviewTable.getByRole('cell', { name: 'DHCP' })).toBeVisible();
+        await expect(reviewTable.getByRole('gridcell', { name: 'DHCP' })).toBeVisible();
         await expect(reviewTable).toContainText('DHCP');
       });
 
@@ -177,7 +177,7 @@ sharedProviderTest.describe('Network Map Network IP mode - Editing', { tag: '@do
         await clearModal.expandNetworkIPModeAtIndex(lastRow);
         await clearModal.selectNetworkIPModeAtIndex(lastRow, 'Inherit Plan setting');
         await clearModal.save();
-        await expect(reviewTable.getByRole('cell', { name: 'Inherit Plan setting' })).toBeVisible();
+        await expect(reviewTable.getByRole('gridcell', { name: 'Inherit Plan setting' })).toBeVisible();
       });
     },
   );
