@@ -43,7 +43,6 @@ const NetworkIPModeRow: FC<NetworkIPModeRowProps> = ({
     <div className="network-ip-mode" data-testid={`network-ip-mode-row-${index}`}>
       <ExpandableSection
         isExpanded={isExpanded}
-        isIndented
         onToggle={(_e, expanded) => {
           setIsExpanded(expanded);
         }}
