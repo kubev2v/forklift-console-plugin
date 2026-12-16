@@ -1,7 +1,14 @@
 import { IGNORED } from '@utils/constants';
 import { IgnoreNetwork } from '@utils/mappings/constants';
 
-export const NETWORK_IP_MODE_INHERIT = 'inherit';
+export const NetworkIPMode = {
+  DHCP: 'dhcp',
+  Inherit: 'inherit',
+  None: 'none',
+  Preserve: 'preserve',
+} as const;
+export type NetworkIPModeValue = (typeof NetworkIPMode)[keyof typeof NetworkIPMode];
+export const NETWORK_IP_MODE_INHERIT = NetworkIPMode.Inherit;
 type NetworkIPModeOption = {
   label: string;
   value: string;
@@ -10,10 +17,10 @@ type NetworkIPModeOption = {
 export const getNetworkIPModeOptions = (
   translate: (value: string) => string,
 ): NetworkIPModeOption[] => [
-  { label: translate('Inherit Plan setting'), value: NETWORK_IP_MODE_INHERIT },
-  { label: translate('Preserve static IPs'), value: 'preserve' },
-  { label: translate('DHCP'), value: 'dhcp' },
-  { label: translate('Do not configure IP'), value: 'none' },
+  { label: translate('Inherit Plan setting'), value: NetworkIPMode.Inherit },
+  { label: translate('Preserve static IPs'), value: NetworkIPMode.Preserve },
+  { label: translate('DHCP'), value: NetworkIPMode.DHCP },
+  { label: translate('Do not configure IP'), value: NetworkIPMode.None },
 ];
 
 export const getNetworkIPModeLabel = (
@@ -21,13 +28,13 @@ export const getNetworkIPModeLabel = (
   translate: (value: string) => string,
 ): string => {
   switch (mode) {
-    case 'dhcp':
+    case NetworkIPMode.DHCP:
       return translate('DHCP');
-    case 'none':
+    case NetworkIPMode.None:
       return translate('Do not configure IP');
-    case 'preserve':
+    case NetworkIPMode.Preserve:
       return translate('Preserve static IPs');
-    case NETWORK_IP_MODE_INHERIT:
+    case NetworkIPMode.Inherit:
     case undefined:
     case null:
       return translate('Inherit Plan setting');
@@ -35,6 +42,7 @@ export const getNetworkIPModeLabel = (
       return translate('Unknown');
   }
 };
+
 
 export const isNetworkIPModeEditableForTargetName = (
   target: { id?: string; name?: string } | undefined,
