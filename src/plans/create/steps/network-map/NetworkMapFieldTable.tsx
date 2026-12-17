@@ -95,8 +95,11 @@ const NetworkMapFieldTable: FC<NetworkMapFieldTableProps> = ({
         fieldRows={netMappingFields.map((field, index) => ({
           ...field,
           additionalOptions: (
-          <NetworkIPModeRow index={index} targetNetworkFieldId={getNetworkMapFieldId(NetworkMapFieldId.TargetNetwork, index)} />
-        ),
+            <NetworkIPModeRow
+              index={index}
+              targetNetworkFieldId={getNetworkMapFieldId(NetworkMapFieldId.TargetNetwork, index)}
+            />
+          ),
           inputs: [
             <SourceNetworkField
               fieldId={getNetworkMapFieldId(NetworkMapFieldId.SourceNetwork, index)}
