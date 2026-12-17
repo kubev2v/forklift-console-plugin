@@ -2,13 +2,6 @@ import { expect, type Page } from '@playwright/test';
 
 import { K8S_RECONCILE_TIMEOUT } from '../../../utils/resource-manager/constants';
 
-/**
- * Page object for the per-VM Cutover modal (VmCutoverMigrationModal → CutoverMigrationModal).
- *
- * Selector oracle: src/plans/components/CutoverModal/CutoverMigrationModal.tsx
- * + src/plans/details/tabs/VirtualMachines/components/VmCutover/VmCutoverMigrationModal.tsx
- * + live qemtv-09 retake: docs/test-report-mtv-6897-per-vm-cutover.md (Fig 3a–3d, Report #2).
- */
 export class VmCutoverModal {
   private readonly page: Page;
 
@@ -24,15 +17,20 @@ export class VmCutoverModal {
     return this.page.getByRole('button', { name: 'Cancel' });
   }
 
+  get cutoverDateInput() {
+    return this.page.getByPlaceholder('YYYY-MM-DD');
+  }
+
+  get cutoverTimeInput() {
+    return this.page.getByLabel('Cutover time');
+  }
+
   get inheritRadio() {
     return this.page.getByTestId('cutover-mode-inherit');
   }
 
   async isScheduledFieldsVisible(): Promise<boolean> {
-    return this.page
-      .getByPlaceholder('YYYY-MM-DD')
-      .isVisible()
-      .catch(() => false);
+    return this.cutoverDateInput.isVisible().catch(() => false);
   }
 
   get removeCutoverButton() {
