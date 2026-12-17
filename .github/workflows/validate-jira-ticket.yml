@@ -147,7 +147,6 @@ jobs:
           FIX_VERSIONS: ${{ steps.validate.outputs.fix_versions }}
           MISSING_FIELDS: ${{ steps.validate.outputs.missing }}
           PR_NUMBER: ${{ steps.pr_context.outputs.pr_number }}
-          SPRINT_NAMES: ${{ steps.validate.outputs.sprint_names }}
           STATUS: ${{ steps.validate.outputs.status }}
           STORY_POINTS: ${{ steps.validate.outputs.story_points }}
           TICKET_KEY: ${{ steps.validate.outputs.ticket_key }}
@@ -157,7 +156,6 @@ jobs:
             const ticketKey = process.env.TICKET_KEY;
             const passed = process.env.STATUS === 'passed';
             const fixVersions = process.env.FIX_VERSIONS ?? '';
-            const sprintNames = process.env.SPRINT_NAMES ?? '';
             const storyPoints = process.env.STORY_POINTS ?? '';
             const missingFields = process.env.MISSING_FIELDS ?? '';
             const ticketUrl = `https://redhat.atlassian.net/browse/${ticketKey}`;
@@ -169,7 +167,6 @@ jobs:
 
             const fields = [
               { label: 'Fix version', value: fixVersions },
-              { label: 'Sprint', value: sprintNames },
               { label: 'Story points', value: storyPoints },
             ];
 
