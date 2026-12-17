@@ -6,7 +6,6 @@ const NetworkIPMode = {
   None: 'none',
   Preserve: 'preserve',
 } as const;
-type NetworkIPModeValue = (typeof NetworkIPMode)[keyof typeof NetworkIPMode];
 export const NETWORK_IP_MODE_INHERIT = NetworkIPMode.Inherit;
 type NetworkIPModeOption = {
   label: string;
