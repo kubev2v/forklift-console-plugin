@@ -80,7 +80,7 @@ reset_globals
 TICKET_KEY="MTV-100"
 OUTPUT_FILE="${TEST_TMPDIR}/out_pass.txt"
 : > "$OUTPUT_FILE"
-local_data='{"fields":{"fixVersions":[{"name":"2.8"}],"customfield_10020":[{"name":"Sprint 42"}],"customfield_10028":5}}'
+local_data='{"fields":{"fixVersions":[{"name":"2.8"}],"customfield_10028":5}}'
 validate_ticket_data "$local_data" && rc=0 || rc=$?
 assert_eq "exit 0" "0" "$rc"
 assert_eq "status=passed" "status=passed" "$(grep '^status=' "$OUTPUT_FILE")"
@@ -90,21 +90,21 @@ reset_globals
 TICKET_KEY="MTV-200"
 OUTPUT_FILE="${TEST_TMPDIR}/out_fail.txt"
 : > "$OUTPUT_FILE"
-local_data='{"fields":{"fixVersions":[],"customfield_10020":[],"customfield_10028":null}}'
+local_data='{"fields":{"fixVersions":[],"customfield_10028":null}}'
 validate_ticket_data "$local_data" && rc=0 || rc=$?
 assert_eq "exit 1" "1" "$rc"
 assert_eq "status=failed" "status=failed" "$(grep '^status=' "$OUTPUT_FILE")"
-assert_eq "all missing" "missing=fix version,sprint,story points" "$(grep '^missing=' "$OUTPUT_FILE")"
+assert_eq "all missing" "missing=fix version,story points" "$(grep '^missing=' "$OUTPUT_FILE")"
 
 echo "  partial fields -> failed with correct missing list"
 reset_globals
 TICKET_KEY="MTV-300"
 OUTPUT_FILE="${TEST_TMPDIR}/out_partial.txt"
 : > "$OUTPUT_FILE"
-local_data='{"fields":{"fixVersions":[{"name":"2.9"}],"customfield_10020":[],"customfield_10028":null}}'
+local_data='{"fields":{"fixVersions":[{"name":"2.9"}],"customfield_10028":null}}'
 validate_ticket_data "$local_data" && rc=0 || rc=$?
 assert_eq "exit 1" "1" "$rc"
-assert_eq "missing sprint+sp" "missing=sprint,story points" "$(grep '^missing=' "$OUTPUT_FILE")"
+assert_eq "missing story points" "missing=story points" "$(grep '^missing=' "$OUTPUT_FILE")"
 
 echo ""
 echo "=== parse_args ==="
