@@ -1,12 +1,12 @@
 import { IgnoreNetwork } from '@utils/mappings/constants';
 
-export const NetworkIPMode = {
+const NetworkIPMode = {
   DHCP: 'dhcp',
   Inherit: 'inherit',
   None: 'none',
   Preserve: 'preserve',
 } as const;
-export type NetworkIPModeValue = (typeof NetworkIPMode)[keyof typeof NetworkIPMode];
+type NetworkIPModeValue = (typeof NetworkIPMode)[keyof typeof NetworkIPMode];
 export const NETWORK_IP_MODE_INHERIT = NetworkIPMode.Inherit;
 type NetworkIPModeOption = {
   label: string;
