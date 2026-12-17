@@ -1,5 +1,4 @@
 import { type FC, useCallback, useState } from 'react';
-import type { NameTemplateType } from 'src/plans/details/utils/nameTemplateOverrides';
 
 import {
   Alert,
@@ -14,15 +13,10 @@ import {
   StackItem,
   Tooltip,
 } from '@patternfly/react-core';
+import { useHoverPopoverFocus } from '@utils/hooks/useHoverPopoverFocus';
 import { useForkliftTranslation } from '@utils/i18n';
 
-type NameTemplateOverridePopoverProps = {
-  canApply: boolean;
-  onApply: () => Promise<unknown>;
-  templateType: NameTemplateType;
-  triggerLabel: string;
-  vmNames: string[];
-};
+import type { NameTemplateOverridePopoverProps } from './types';
 
 const NameTemplateOverridePopover: FC<NameTemplateOverridePopoverProps> = ({
   canApply,
@@ -34,6 +28,8 @@ const NameTemplateOverridePopover: FC<NameTemplateOverridePopoverProps> = ({
   const { t } = useForkliftTranslation();
   const [error, setError] = useState<string | null>(null);
   const [isApplying, setIsApplying] = useState(false);
+
+  const { actionProps, popoverProps, triggerProps } = useHoverPopoverFocus();
 
   const handleApply = useCallback(async (): Promise<void> => {
     if (!canApply || isApplying) {
@@ -54,6 +50,7 @@ const NameTemplateOverridePopover: FC<NameTemplateOverridePopoverProps> = ({
 
   const applyButton = (
     <Button
+      {...actionProps}
       data-testid={`name-template-override-apply-${templateType}`}
       isDisabled={!canApply || isApplying}
       isInline
@@ -69,6 +66,7 @@ const NameTemplateOverridePopover: FC<NameTemplateOverridePopoverProps> = ({
 
   return (
     <Popover
+      {...popoverProps}
       aria-label={t('Virtual machines with a custom name template')}
       bodyContent={
         <Stack hasGutter>
@@ -104,9 +102,9 @@ const NameTemplateOverridePopover: FC<NameTemplateOverridePopoverProps> = ({
         )
       }
       headerContent={t('Custom name templates')}
-      triggerAction="hover"
     >
       <Button
+        {...triggerProps}
         aria-label={t('Virtual machines with a custom name template')}
         className="pf-v6-u-p-0"
         data-testid={`name-template-override-trigger-${templateType}`}

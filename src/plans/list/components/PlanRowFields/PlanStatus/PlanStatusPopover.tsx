@@ -18,6 +18,7 @@ import { useOverlay } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant, Popover, Stack, StackItem } from '@patternfly/react-core';
 import { getName, getNamespace } from '@utils/crds/common/selectors';
 import { getResourceUrl } from '@utils/getResourceUrl';
+import { useHoverPopoverFocus } from '@utils/hooks/useHoverPopoverFocus';
 import { useForkliftTranslation } from '@utils/i18n';
 import { getPlanMigrationPerformance } from '@utils/migrations/migrationPerformance';
 
@@ -33,6 +34,8 @@ const PlanStatusPopover: FC<PlanStatusPopoverProps> = ({ children, migrationVMs,
   const launchOverlay = useOverlay();
   const navigate = useNavigate();
   const { t } = useForkliftTranslation();
+
+  const { actionProps, popoverProps, triggerProps } = useHoverPopoverFocus();
 
   const performance = getPlanMigrationPerformance(plan);
   const isRunning = isPlanExecuting(plan) && !isPlanArchived(plan);
@@ -56,6 +59,7 @@ const PlanStatusPopover: FC<PlanStatusPopoverProps> = ({ children, migrationVMs,
 
   return (
     <Popover
+      {...popoverProps}
       bodyContent={
         <Stack hasGutter>
           {isRunning && (
@@ -63,6 +67,7 @@ const PlanStatusPopover: FC<PlanStatusPopoverProps> = ({ children, migrationVMs,
               {body && <StackItem>{body}</StackItem>}
               <StackItem>
                 <Button
+                  {...actionProps}
                   isInline
                   onClick={() => {
                     if (pausedCount) {
@@ -105,10 +110,10 @@ const PlanStatusPopover: FC<PlanStatusPopoverProps> = ({ children, migrationVMs,
       headerContent={isRunning ? t('Migration progress') : t('Last migration')}
       position="right"
       showClose={false}
-      triggerAction="hover"
     >
       <span
-        aria-label={t('Show migration performance details')}
+        {...triggerProps}
+        aria-label={t('Show migration status details')}
         className="plan-status-cell-label-section__trigger"
         data-testid="plan-status-popover-trigger"
         tabIndex={0}
