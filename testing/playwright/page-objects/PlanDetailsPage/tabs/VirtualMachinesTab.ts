@@ -138,6 +138,7 @@ export class VirtualMachinesTab extends VirtualMachinesTable {
     const vmName = await nameCell.textContent();
     return vmName?.trim() ?? '';
   }
+
   async getRowCount(): Promise<number> {
     const paginationNav = this.rootLocator.getByRole('navigation', { name: 'Pagination' }).first();
 
@@ -166,7 +167,6 @@ export class VirtualMachinesTab extends VirtualMachinesTable {
     const cell = await this.table.getCell('Name', vmName, 'Inspection status');
     return (await cell.textContent())?.trim() ?? '';
   }
-
   async getVMInstanceType(vmName: string): Promise<string> {
     const cell = await this.table.getCell('Name', vmName, 'Instance type');
     return (await cell.textContent())?.trim() ?? '';
@@ -228,6 +228,18 @@ export class VirtualMachinesTab extends VirtualMachinesTable {
     await this.openEditVmWizard(vmName);
   }
 
+  async openPerVmCutoverKebab(): Promise<void> {
+    const kebab = this.perVmCutoverKebab.first();
+    await expect(kebab).toBeVisible();
+    await kebab.click();
+  }
+
+  async openPerVmCutoverModal(): Promise<void> {
+    await this.openPerVmCutoverKebab();
+    await expect(this.perVmCutoverEditItem).toBeVisible();
+    await this.perVmCutoverEditItem.click();
+  }
+
   async openPowerStateDialog(vmName: string): Promise<void> {
     await this.openEditVmWizard(vmName);
   }
@@ -240,6 +252,14 @@ export class VirtualMachinesTab extends VirtualMachinesTable {
 
   async openSharedDisksDialog(vmName: string): Promise<void> {
     await this.openDisksWizardStep(vmName);
+  }
+
+  get perVmCutoverEditItem() {
+    return this.page.getByTestId('edit-vm-cutover-item');
+  }
+
+  get perVmCutoverKebab() {
+    return this.page.getByTestId('vm-cutover-modal-toggle');
   }
 
   get powerStateModalSaveButton() {
