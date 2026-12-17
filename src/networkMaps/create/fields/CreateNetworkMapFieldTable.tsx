@@ -60,7 +60,11 @@ const CreateNetworkMapFieldTable: FC = () => {
       fieldRows={networkMappingFields.map((field, index) => ({
         ...field,
         additionalOptions: (
-          <NetworkIPModeRow index={index} isDisabled={isSubmitting} targetNetworkFieldId={getNetworkMapFieldId(NetworkMapFieldId.TargetNetwork, index)} />
+          <NetworkIPModeRow
+            index={index}
+            isDisabled={isSubmitting}
+            targetNetworkFieldId={getNetworkMapFieldId(NetworkMapFieldId.TargetNetwork, index)}
+          />
         ),
         inputs: [
           <InventorySourceNetworkField

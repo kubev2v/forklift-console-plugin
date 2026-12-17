@@ -13,9 +13,7 @@ type NetworkIPModeOption = {
   value: string;
 };
 
-export const getNetworkIPModeOptions = (
-  t: (value: string) => string,
-): NetworkIPModeOption[] => [
+export const getNetworkIPModeOptions = (t: (value: string) => string): NetworkIPModeOption[] => [
   { label: t('Inherit Plan setting'), value: NetworkIPMode.Inherit },
   { label: t('Preserve static IPs'), value: NetworkIPMode.Preserve },
   { label: t('DHCP'), value: NetworkIPMode.DHCP },
@@ -41,7 +39,6 @@ export const getNetworkIPModeLabel = (
       return t('Unknown');
   }
 };
-
 
 export const isNetworkIPModeEditableForTargetName = (
   target: { id?: string; name?: string } | undefined,
