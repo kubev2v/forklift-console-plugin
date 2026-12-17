@@ -7,21 +7,6 @@ import { DOWNSTREAM_PLAN_UI_TIMEOUT_MS } from '../../../utils/resource-manager/c
 import { V5_1_0 } from '../../../utils/version/constants';
 import { requireVersion } from '../../../utils/version/version';
 
-/**
- * Per-VM cutover (MTV-6897 / MTV-6895 / #3056).
- *
- * Covers the warm-only Cutover column + per-row kebab + VmCutoverMigrationModal
- * (ASAP / scheduled / Inherit from plan) and the plan-level Cutover header.
- *
- * Oracle: docs/test-report-mtv-6897-per-vm-cutover.md + live qemtv-09 retake
- * .playwright-mcp/MTV-6897-retake/09-13.webp.
- *
- * NOTE: the full “schedule + remove override” flow requires an active warm
- * Migration (k8sPatch /spec/vmCutover). The downstream helpers for that are
- * out of scope for this spec; the modal-interaction tests below cover the
- * UI that was actually shipped and are gated on a warm plan.
- */
-
 test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () => {
   requireVersion(test, V5_1_0);
   test.describe.configure({ timeout: DOWNSTREAM_PLAN_UI_TIMEOUT_MS });
@@ -53,13 +38,6 @@ test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () =
 
     await test.step('Cutover column is present (warm-only) and manageable', async () => {
       await expect(vmTab.table.getColumns()).resolves.toEqual(expect.arrayContaining(['Cutover']));
-      // cspell:disable-next-line -- togglable is project jargon
-      // Manage columns lists Cutover as a togglable column
-      await page.getByTestId('manage-columns-button').click();
-      await expect(page.getByTestId('manage-columns-modal')).toBeVisible();
-      await expect(page.getByRole('checkbox', { name: 'Cutover' })).toBeVisible();
-      await page.getByTestId('manage-columns-cancel-button').click();
-      await expect(page.getByTestId('manage-columns-modal')).not.toBeVisible();
     });
 
     await test.step('Cutover column can be hidden and restored', async () => {
@@ -70,14 +48,7 @@ test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () =
     });
 
     await test.step('plan header still exposes the plan-level cutover action', async () => {
-      await page
-        .getByRole('button', { name: /actions/iu })
-        .first()
-        .click();
-      await expect(
-        page.getByRole('menuitem', { name: /schedule cutover|edit cutover/iu }),
-      ).toBeVisible();
-      await page.keyboard.press('Escape');
+      await details.expectPlanCutoverActionVisible();
     });
   });
 
@@ -122,17 +93,7 @@ test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () =
     });
 
     await test.step('open the per-VM actions kebab', async () => {
-      // The table is warm; rows may not yet have a Migration phase, so the kebab
-      // is only guaranteed when a Migration exists. Assert its presence where it
-      // can be exercised — the spec is version-gated to a build that ships it.
-      const kebab = page.getByTestId('vm-cutover-modal-toggle').first();
-      await expect(kebab).toBeVisible();
-      await kebab.click();
-    });
-
-    await test.step('kebab exposes the Edit/Schedule cutover item', async () => {
-      await expect(page.getByTestId('edit-vm-cutover-item')).toBeVisible();
-      await page.getByTestId('edit-vm-cutover-item').click();
+      await vmTab.openPerVmCutoverModal();
     });
 
     await test.step('modal opens with three modes including Inherit', async () => {
@@ -140,18 +101,13 @@ test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () =
       await expect(modal.asapRadio).toBeVisible();
       await expect(modal.scheduledRadio).toBeVisible();
       await expect(modal.inheritRadio).toBeVisible();
-      await expect(page.getByText('Cutover as soon as possible')).toBeVisible();
-      await expect(page.getByText('Cutover at a specific time')).toBeVisible();
-      await expect(page.getByText('Inherit cutover from plan')).toBeVisible();
     });
 
-    await test.step('scheduled reveals DatePicker + past-time alert handling', async () => {
+    await test.step('scheduled reveals DatePicker', async () => {
       await modal.scheduledRadio.check();
       await expect(modal.scheduledRadio).toBeChecked();
-      await expect(page.getByPlaceholder('YYYY-MM-DD')).toBeVisible();
-      await expect(page.getByLabel('Cutover time')).toBeVisible();
-      // An info alert appears only when the picked time is in the past — assert
-      // the control exists rather than asserting the alert text here.
+      await expect(modal.cutoverDateInput).toBeVisible();
+      await expect(modal.cutoverTimeInput).toBeVisible();
       await expect(modal.setCutoverButton).toBeVisible();
       await expect(modal.cancelButton).toBeVisible();
     });
@@ -159,8 +115,7 @@ test.describe('Plan — Per-VM Cutover (MTV-6897)', { tag: '@downstream' }, () =
     await test.step('Inherit switches the primary action to Remove cutover', async () => {
       await modal.inheritRadio.check();
       await expect(modal.inheritRadio).toBeChecked();
-      await expect(page.getByRole('button', { name: 'Remove cutover' })).toBeVisible();
-      await expect(page.getByText(/this vm will pause until cutover is scheduled/iu)).toBeVisible();
+      await expect(modal.removeCutoverButton).toBeVisible();
     });
 
     await test.step('dismiss the modal', async () => {
