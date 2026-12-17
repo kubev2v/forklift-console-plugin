@@ -1561,6 +1561,7 @@
   "Show details": "Afficher les détails",
   "Show less": "Montrer moins",
   "Show migration performance details": "Show migration performance details",
+  "Show migration status details": "Show migration status details",
   "Show more": "Voir plus",
   "Show variables": "Afficher les variables",
   "Since the VM is offline, there are no live changes to track, making the data copy a one-time, full-disk transfer.": "Étant donné que la machine virtuelle est hors ligne, il n'y a pas de modifications en direct à suivre, ce qui fait de la copie des données un transfert unique et complet du disque.",
