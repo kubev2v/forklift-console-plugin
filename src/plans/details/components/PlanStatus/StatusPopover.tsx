@@ -20,6 +20,8 @@ import { TimesIcon } from '@patternfly/react-icons';
 import { PF_LABEL_STATUS } from '@utils/constants';
 import { getName, getNamespace } from '@utils/crds/common/selectors';
 import { getResourceUrl } from '@utils/getResourceUrl';
+import { useHoverPopoverFocus } from '@utils/hooks/useHoverPopoverFocus';
+import { useForkliftTranslation } from '@utils/i18n';
 
 import { STATUS_POPOVER_VMS_COUNT_THRESHOLD } from './utils/constants';
 import { migrationStatusIconMap } from './utils/statusIconMapper';
@@ -39,6 +41,9 @@ type StatusPopoverProps = {
 const StatusPopover: FC<StatusPopoverProps> = ({ count, plan, status, vms }) => {
   const launchOverlay = useOverlay();
   const navigate = useNavigate();
+  const { t } = useForkliftTranslation();
+
+  const { actionProps, popoverProps, triggerProps } = useHoverPopoverFocus();
 
   const { actionLabel, body, header } = getPopoverMessageByStatus(status, count);
 
@@ -52,6 +57,7 @@ const StatusPopover: FC<StatusPopoverProps> = ({ count, plan, status, vms }) => 
   };
   return (
     <Popover
+      {...popoverProps}
       bodyContent={
         <Stack hasGutter>
           {body && <StackItem>{body}</StackItem>}
@@ -80,9 +86,9 @@ const StatusPopover: FC<StatusPopoverProps> = ({ count, plan, status, vms }) => 
               })}
             </List>
           </StackItem>
-
           <StackItem>
             <Button
+              {...actionProps}
               isInline
               onClick={() => {
                 if (status === MigrationVirtualMachineStatus.Paused) {
@@ -100,14 +106,15 @@ const StatusPopover: FC<StatusPopoverProps> = ({ count, plan, status, vms }) => 
         </Stack>
       }
       headerContent={header}
-      triggerAction="hover"
     >
-      <Flex flexWrap={{ default: 'nowrap' }} gap={{ default: 'gapXs' }}>
-        {migrationStatusIconMap[status]}
-        <Button isInline onClick={navigateToVMsTab} variant={ButtonVariant.link}>
-          {count}
-        </Button>
-      </Flex>
+      <span {...triggerProps} aria-label={t('Show migration performance details')} tabIndex={0}>
+        <Flex flexWrap={{ default: 'nowrap' }} gap={{ default: 'gapXs' }}>
+          {migrationStatusIconMap[status]}
+          <Button isInline onClick={navigateToVMsTab} variant={ButtonVariant.link}>
+            {count}
+          </Button>
+        </Flex>
+      </span>
     </Popover>
   );
 };

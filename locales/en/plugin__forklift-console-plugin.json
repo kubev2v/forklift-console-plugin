@@ -1538,6 +1538,7 @@
   "Show details": "Show details",
   "Show less": "Show less",
   "Show migration performance details": "Show migration performance details",
+  "Show migration status details": "Show migration status details",
   "Show more": "Show more",
   "Show variables": "Show variables",
   "Since the VM is offline, there are no live changes to track, making the data copy a one-time, full-disk transfer.": "Since the VM is offline, there are no live changes to track, making the data copy a one-time, full-disk transfer.",
