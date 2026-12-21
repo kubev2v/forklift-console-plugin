@@ -6,7 +6,7 @@ set -euo pipefail
 
 readonly JIRA_BASE="${JIRA_BASE:-https://redhat.atlassian.net}"
 readonly MTV_PATTERN='MTV-[0-9]+'
-readonly JIRA_FIELDS='fixVersions,customfield_10020,customfield_10028'
+readonly JIRA_FIELDS='fixVersions,customfield_10028'
 
 TICKET_KEY=""
 PR_TITLE=""
@@ -154,19 +154,13 @@ validate_ticket_data() {
   local ticket_data="$1"
   local missing=()
   local fix_versions
-  local sprint_names
   local story_points
 
   fix_versions="$(echo "$ticket_data" | jq -r '[.fields.fixVersions[]?.name] | join(", ")')"
-  sprint_names="$(echo "$ticket_data" | jq -r '[.fields.customfield_10020[]?.name] | join(", ")')"
   story_points="$(echo "$ticket_data" | jq -r '.fields.customfield_10028 // empty')"
 
   if [[ -z "$fix_versions" ]]; then
     missing+=("fix version")
-  fi
-
-  if [[ -z "$sprint_names" ]]; then
-    missing+=("sprint")
   fi
 
   if [[ -z "$story_points" ]]; then
@@ -175,7 +169,6 @@ validate_ticket_data() {
 
   write_output "ticket_key=${TICKET_KEY}"
   write_output "fix_versions=${fix_versions}"
-  write_output "sprint_names=${sprint_names}"
   write_output "story_points=${story_points}"
 
   if [[ ${#missing[@]} -eq 0 ]]; then
