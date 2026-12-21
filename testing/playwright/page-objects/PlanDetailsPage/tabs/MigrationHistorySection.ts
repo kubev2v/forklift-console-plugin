@@ -35,9 +35,7 @@ export class MigrationHistorySection {
     return this.page.getByTestId('migration-history-vm-breakdown');
   }
 
-  vmRow(vmName: string): Locator {
-    return this.vmBreakdown
-      .getByRole('row')
-      .filter({ has: this.page.getByRole('cell', { exact: true, name: vmName }) });
+  vmRow(vmId: string): Locator {
+    return this.page.getByTestId(`migration-history-vm-${vmId}`);
   }
 }

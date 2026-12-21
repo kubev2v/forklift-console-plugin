@@ -130,15 +130,14 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historySection.cell(MIGRATION_SUCCEEDED_UID, 7)).toHaveText('19 MiB/s');
 
     await historySection.expand(MIGRATION_SUCCEEDED_UID);
-
-    await expect(historySection.vmRow('perf-vm-a')).toContainText('60.0 GiB');
-    await expect(historySection.vmRow('perf-vm-a')).toContainText('1h 30m');
-    await expect(historySection.vmRow('perf-vm-a')).toContainText('11 MiB/s');
-    await expect(historySection.vmRow('perf-vm-a')).toContainText('Succeeded');
-    await expect(historySection.vmRow('perf-vm-b')).toContainText('40.0 GiB');
-    await expect(historySection.vmRow('perf-vm-b')).toContainText('1h 20m');
-    await expect(historySection.vmRow('perf-vm-b')).toContainText('8.5 MiB/s');
-    await expect(historySection.vmRow('perf-vm-b')).toContainText('Succeeded');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(2)).toHaveText('60.0 GiB');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(3)).toHaveText('1h 30m');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(4)).toHaveText('11 MiB/s');
+    await expect(historySection.vmRow('vm-a').locator('td').nth(1)).toHaveText('Succeeded');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(2)).toHaveText('40.0 GiB');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(3)).toHaveText('1h 20m');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(4)).toHaveText('8.5 MiB/s');
+    await expect(historySection.vmRow('vm-b').locator('td').nth(1)).toHaveText('Succeeded');
   });
 
   test('An empty history renders the summary as 0 runs with no migration rows', async ({
@@ -150,11 +149,13 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     const historyTab = new HistoryTab(page);
     await historyTab.navigate();
 
-    await expect(historyTab.runsCardValue()).toHaveText(/^0\b/u);
-    await expect(historyTab.dataCard).toContainText('—');
-    await expect(historyTab.averageRateCard).toContainText('—');
-    await expect(historyTab.medianCard).toContainText('—');
+    await expect(historyTab.runsCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('0');
+    await expect(historyTab.runsCard.locator('.pf-v6-u-color-200').last()).toHaveText('0 running');
+    await expect(historyTab.dataCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
+    await expect(historyTab.averageRateCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
+    await expect(historyTab.medianCard.locator('.pf-v6-u-font-weight-bold')).toHaveText('—');
     await expect(historyTab.table.locator('tbody').getByRole('row')).toHaveCount(1);
+    await expect(historyTab.table.getByText('No results found')).toBeVisible();
   });
 
   test('A never-run plan shows the empty migration history message in Details', async ({

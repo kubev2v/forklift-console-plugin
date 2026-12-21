@@ -90,7 +90,14 @@ export class SettingsTab extends DetailsTab {
         params.set(key, value);
       }
     }
-    const url = `${this.nav.buildK8sUrl({ name: planName, namespace, resource: 'Plan', tab: 'settings' })}${params.toString() ? `?${params.toString()}` : ''}`;
+    const baseUrl = this.nav.buildK8sUrl({
+      name: planName,
+      namespace,
+      resource: 'Plan',
+      tab: 'settings',
+    });
+    const queryString = params.toString();
+    const url = queryString ? `${baseUrl}?${queryString}` : baseUrl;
     await this.page.goto(url);
     await this.page.waitForLoadState('domcontentloaded');
     await prepareConsolePage(this.page);
