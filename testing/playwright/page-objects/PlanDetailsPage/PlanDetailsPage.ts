@@ -118,6 +118,12 @@ export class PlanDetailsPage {
     await this.navigate(newPlanName, namespace);
   }
 
+  async expectPlanCutoverActionVisible(): Promise<void> {
+    await this.openActionsMenu();
+    await expect(this.planCutoverMenuItem).toBeVisible();
+    await this.page.keyboard.press('Escape');
+  }
+
   async getMigrationProgress(): Promise<string> {
     const statusContainer = this.page.getByTestId('plan-status-container');
     const statusElement = statusContainer.locator('[data-testid^="plan-status-"]').first();
@@ -212,6 +218,10 @@ export class PlanDetailsPage {
     await this.verifyPlanTitle(planName);
   }
 
+  async openActionsMenu(): Promise<void> {
+    await this.planActionsDropdownButton.click();
+  }
+
   /**
    * Opens the critical concerns drawer panel by clicking "View all critical concerns".
    */
@@ -227,6 +237,14 @@ export class PlanDetailsPage {
     await inspectModal.waitForModalOpen();
     await inspectModal.waitForVmTableLoaded();
     return inspectModal;
+  }
+
+  get planActionsDropdownButton() {
+    return this.page.getByTestId('plan-actions-dropdown-button');
+  }
+
+  get planCutoverMenuItem() {
+    return this.page.getByRole('menuitem', { name: /schedule cutover|edit cutover/iu });
   }
 
   async renameVMs(planData: PlanTestData): Promise<void> {
