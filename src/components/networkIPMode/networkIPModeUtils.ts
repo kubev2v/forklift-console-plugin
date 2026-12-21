@@ -42,17 +42,4 @@ export const getNetworkIPModeLabel = (
 export const isNetworkIPModeEditableForTargetName = (
   target: { id?: string; name?: string } | undefined,
   isDefaultTarget: (target: { id?: string; name?: string }) => boolean,
-): boolean => {
-  if (!target?.name) {
-    return false;
-  }
-  if (target.name === IgnoreNetwork.Label) {
-    return false;
-  }
-
-  if (isDefaultTarget(target)) {
-    return false;
-  }
-
-  return true;
-};
+): boolean => !(!target?.name || target.name === IgnoreNetwork.Label || isDefaultTarget(target));

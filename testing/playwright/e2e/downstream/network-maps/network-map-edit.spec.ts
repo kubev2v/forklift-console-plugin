@@ -121,6 +121,10 @@ sharedProviderTest.describe('Network Map Network IP mode - Editing', { tag: '@do
           NetworkTargets.DEFAULT,
         );
         await podModal.verifyNetworkIPModeNotVisibleAtIndex(podRowIndex);
+        await expect(podModal.modal.getByTestId(`network-ip-mode-row-${podRowIndex}`)).toBeHidden();
+        await podModal.selectTargetNetworkAtIndex(podRowIndex, NetworkTargets.IGNORE);
+        await podModal.verifyNetworkIPModeNotVisibleAtIndex(podRowIndex);
+        await expect(podModal.modal.getByTestId(`network-ip-mode-row-${podRowIndex}`)).toBeHidden();
         await podModal.save();
       });
 

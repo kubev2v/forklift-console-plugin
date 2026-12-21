@@ -158,7 +158,14 @@ export const getMappingValues = (
     };
 
     const targetNetwork: MappingValue = {
-      id: destNet.type === POD ? POD : (destNet.namespace ?? ''),
+      id:
+        destNet.type === POD
+          ? POD
+          : (destinationNetworks.find(
+              (net) => net.name === destNet.name && net.namespace === destNet.namespace,
+            )?.uid ??
+            destNet.namespace ??
+            ''),
       name: getDestinationNetName(destinationNetworks, destNet),
     };
 
