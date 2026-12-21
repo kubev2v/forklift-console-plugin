@@ -47,6 +47,11 @@ export class HistoryTab {
     return this.page.getByTestId('migration-summary-runs');
   }
 
+  /** Bold value span inside the summary card — used for anchored assertions like /^0\\b/. */
+  runsCardValue(): Locator {
+    return this.page.getByTestId('migration-summary-runs-value');
+  }
+
   get table(): Locator {
     return this.page.getByTestId('migrations-list');
   }

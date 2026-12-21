@@ -150,7 +150,7 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     const historyTab = new HistoryTab(page);
     await historyTab.navigate();
 
-    await expect(historyTab.runsCard).toHaveText(/^0\b/u);
+    await expect(historyTab.runsCardValue()).toHaveText(/^0\b/u);
     await expect(historyTab.dataCard).toContainText('—');
     await expect(historyTab.averageRateCard).toContainText('—');
     await expect(historyTab.medianCard).toContainText('—');
