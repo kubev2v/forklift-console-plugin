@@ -52,6 +52,10 @@
     position: relative;
     padding-inline-end: 2.5rem;
 
+    button:not([data-resize-handle='true']):has(.forklift-data-view-table__header-title) {
+      max-inline-size: calc(100% + var(--pf-v6-c-table__button--PaddingInlineStart));
+    }
+
     button:not([data-resize-handle='true']) {
       max-inline-size: 100%;
       min-inline-size: 0;
