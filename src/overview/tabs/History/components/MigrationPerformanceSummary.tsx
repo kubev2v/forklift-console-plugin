@@ -101,7 +101,12 @@ const MigrationPerformanceSummary: FC<MigrationPerformanceSummaryProps> = ({
         <Card data-testid={item.testId} isCompact key={item.label}>
           <CardBody>
             <div className="pf-v6-u-font-size-sm pf-v6-u-color-200">{item.label}</div>
-            <div className="pf-v6-u-font-size-2xl pf-v6-u-font-weight-bold">{item.value}</div>
+            <div
+              className="pf-v6-u-font-size-2xl pf-v6-u-font-weight-bold"
+              data-testid={`${item.testId}-value`}
+            >
+              {item.value}
+            </div>
             <div className="pf-v6-u-font-size-sm pf-v6-u-color-200">{item.hint}</div>
           </CardBody>
         </Card>

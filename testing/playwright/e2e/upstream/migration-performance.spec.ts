@@ -130,6 +130,13 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historySection.cell(MIGRATION_SUCCEEDED_UID, 7)).toHaveText('19 MiB/s');
 
     await historySection.expand(MIGRATION_SUCCEEDED_UID);
+    await expect(historySection.vmBreakdown.locator('thead').getByRole('columnheader')).toHaveText([
+      'VM',
+      'Status',
+      'Data transferred',
+      'Copy time',
+      'Average rate',
+    ]);
     await expect(historySection.vmRow('vm-a').locator('td').nth(2)).toHaveText('60.0 GiB');
     await expect(historySection.vmRow('vm-a').locator('td').nth(3)).toHaveText('1h 30m');
     await expect(historySection.vmRow('vm-a').locator('td').nth(4)).toHaveText('11 MiB/s');
@@ -157,6 +164,7 @@ test.describe('Migration performance', { tag: '@upstream' }, () => {
     await expect(historyTab.table.locator('tbody').getByRole('row')).toHaveCount(1);
     await expect(historyTab.table.getByText('No results found')).toBeVisible();
   });
+
   test('A never-run plan shows the empty migration history message in Details', async ({
     page,
   }) => {
