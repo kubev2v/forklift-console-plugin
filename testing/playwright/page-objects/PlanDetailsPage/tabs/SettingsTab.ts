@@ -2,6 +2,10 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 import { NavigationHelper } from '../../../utils/NavigationHelper';
 import { prepareConsolePage } from '../../../utils/utils';
+import {
+  selectPriorityClassByName,
+  selectPriorityClassPreferHigh,
+} from '../../../utils/selectPriorityClass';
 import { V5_1_0 } from '../../../utils/version/constants';
 import { isVersionAtLeast } from '../../../utils/version/version';
 
@@ -142,6 +146,28 @@ export class SettingsTab extends DetailsTab {
     return this.page.getByTestId(`plan-settings-section-${sectionId}-title`);
   }
 
+  offloadPriorityClassDetailItem(): Locator {
+    return this.page.getByTestId('offload-populator-priority-class-detail-item');
+  }
+
+  async openOffloadPriorityClassEditModal(): Promise<void> {
+    await this.offloadPriorityClassDetailItem().locator('button').click();
+    await expect(this.page.getByRole('dialog', { name: 'Edit priority class' })).toBeVisible();
+  }
+
+  async saveOffloadPriorityClassModal(): Promise<void> {
+    await this.page.getByTestId('modal-confirm-button').click();
+    await expect(this.page.getByRole('dialog', { name: 'Edit priority class' })).not.toBeVisible();
+  }
+
+  async selectOffloadPriorityClassInModal(value: string): Promise<void> {
+    await selectPriorityClassByName(this.page, value);
+  }
+
+  async selectOffloadPriorityClassPreferHighInModal(): Promise<string> {
+    return selectPriorityClassPreferHigh(this.page);
+  }
+
   async selectSettingsSection(sectionId: string): Promise<void> {
     if (!isVersionAtLeast(V5_1_0)) {
       return;
@@ -171,6 +197,8 @@ export class SettingsTab extends DetailsTab {
     const details = PLAN_SETTINGS_SECTION_DETAILS[sectionId];
     await expect(this.sectionTitle(sectionId)).toContainText(details.title);
     await expect(this.sectionDescription(sectionId)).toContainText(details.description);
+  async verifyOffloadPriorityClassSetting(expected: string): Promise<void> {
+    await expect(this.offloadPriorityClassDetailItem()).toContainText(expected);
   }
 
   async verifyTargetPowerStateSetting(targetPowerState: 'auto' | 'off' | 'on'): Promise<void> {

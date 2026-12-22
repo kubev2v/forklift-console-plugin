@@ -1,6 +1,10 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 import type { PlanTestData } from '../../../types/test-data';
+import {
+  selectPriorityClassByName,
+  selectPriorityClassPreferHigh,
+} from '../../../utils/selectPriorityClass';
 import { isEmpty } from '../../../utils/utils';
 
 export class AdditionalSettingsStep {
@@ -60,6 +64,12 @@ export class AdditionalSettingsStep {
     return this.page.locator('[data-testid^="instance-type-select-"]').first();
   }
 
+  // Offload populator priority class — only visible when showOffloadPriorityClass
+  // (vSphere + copyOffload). Uses the same PF Select as the edit modal.
+  offloadPriorityClassSelect(): Locator {
+    return this.page.getByTestId('offload-populator-priority-class-select');
+  }
+
   powerStateOption(state: 'on' | 'off' | 'auto'): Locator {
     return this.page.getByTestId(`power-state-option-${state}`);
   }
@@ -114,6 +124,14 @@ export class AdditionalSettingsStep {
     throw new Error(`No non-None instance type at index ${index} for VM "${vmName}"`);
   }
 
+  async selectOffloadPriorityClass(value: string): Promise<void> {
+    await selectPriorityClassByName(this.page, value);
+  }
+
+  async selectOffloadPriorityClassPreferHigh(): Promise<string> {
+    return selectPriorityClassPreferHigh(this.page);
+  }
+
   async verifyInstanceTypeDropdownCount(expected: number): Promise<void> {
     await expect(this.page.locator('[data-testid^="instance-type-select-"]')).toHaveCount(expected);
   }
@@ -125,6 +143,25 @@ export class AdditionalSettingsStep {
     await this.useNbdeClevisCheckbox.uncheck();
     await expect(this.existingSecretRadio).toBeVisible();
     await expect(this.newPassphrasesRadio).toBeVisible();
+  }
+
+  async verifyOffloadPriorityClassOptionCountAtLeast(minCount: number): Promise<void> {
+    const toggle = this.offloadPriorityClassSelect();
+    await toggle.click();
+    await expect(this.page.getByRole('listbox')).toBeVisible();
+    const count = await this.page.getByRole('option').count();
+    expect(count).toBeGreaterThanOrEqual(minCount);
+    // Verify Cluster default option is present, then close.
+    await expect(
+      this.page.getByRole('option', { exact: true, name: 'Cluster default' }),
+    ).toBeVisible();
+    await this.page.keyboard.press('Escape');
+    await expect(this.page.getByRole('listbox')).not.toBeVisible();
+  }
+
+  async verifyOffloadPriorityClassVisible(): Promise<void> {
+    await expect(this.offloadPriorityClassSelect()).toBeVisible();
+    await expect(this.offloadPriorityClassSelect()).toContainText('Cluster default');
   }
 
   async verifyStepVisible(): Promise<void> {
