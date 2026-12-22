@@ -130,7 +130,7 @@ const MigrationProgressDescriptionCell: FC<MigrationProgressDescriptionCellProps
               }}
               variant={ButtonVariant.link}
             >
-              {t('Schedule cutover')}
+              {t('Plan cutover')}
             </Button>
           </StackItem>
         </Stack>

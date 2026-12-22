@@ -56,7 +56,7 @@ export class VmCutoverModal {
   async waitForOpen(): Promise<void> {
     await expect(this.root).toBeVisible({ timeout: K8S_RECONCILE_TIMEOUT });
     await expect(
-      this.page.getByRole('heading', { name: /schedule cutover|edit cutover/iu }),
+      this.page.getByRole('heading', { name: /plan cutover|edit cutover/iu }),
     ).toBeVisible();
   }
 }
