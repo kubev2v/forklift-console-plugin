@@ -86,7 +86,7 @@ const CutoverMigrationModal: FC<CutoverMigrationModalProps> = ({
         isRemovePrimary ? !hasExistingCutover : isScheduledInvalid(isTimeValid, isDateValid)
       }
       onConfirm={isRemovePrimary ? onRemoveCutover : onConfirm}
-      title={hasExistingCutover ? t('Edit cutover') : t('Schedule cutover')}
+      title={hasExistingCutover ? t('Edit cutover') : t('Plan cutover')}
     >
       {description}
       <Flex
@@ -110,7 +110,7 @@ const CutoverMigrationModal: FC<CutoverMigrationModalProps> = ({
         <FlexItem>
           <Radio
             data-testid="cutover-mode-scheduled"
-            description={t('Schedule cutover for a future date and time.')}
+            description={t('Plan cutover for a future date and time.')}
             id="cutover-mode-scheduled"
             isChecked={cutoverMode === CUTOVER_MODE_SCHEDULED}
             label={t('Cutover at a specific time')}
