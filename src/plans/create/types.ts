@@ -87,6 +87,7 @@ export type CreatePlanFormData = FieldValues & {
   [OtherSettingsFormFieldId.DiskDecryptionPassPhrases]: DiskPassPhrase[];
   [OtherSettingsFormFieldId.InstanceTypes]: Record<string, string>;
   [OtherSettingsFormFieldId.NBDEClevis]: boolean;
+  [OtherSettingsFormFieldId.OffloadPopulatorPriorityClassName]?: string;
   [OtherSettingsFormFieldId.PreserveStaticIps]: boolean;
   [OtherSettingsFormFieldId.MigrateSharedDisks]: boolean;
   [CustomScriptsFieldId.ScriptsType]: CustomScriptsType;
@@ -127,6 +128,7 @@ export type CreatePlanParams = {
   storageMap: V1beta1StorageMap;
   vms: ProviderVirtualMachine[];
   migrationType: MigrationTypeValue;
+  offloadPopulatorPriorityClassName?: string;
   planDescription?: string;
   preserveStaticIps?: boolean;
   rootDevice?: string;
