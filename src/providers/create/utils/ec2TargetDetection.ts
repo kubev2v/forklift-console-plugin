@@ -3,13 +3,14 @@ import { decode, isValid } from 'js-base64';
 import { getLabels, getName } from '@utils/crds/common/selectors';
 import { isEmpty, isRecord } from '@utils/helpers';
 
+import type { Ec2WorkerNode } from '../types';
+
 import {
   AWS_ACCESS_KEY_ID_SECRET_KEY,
   AWS_SECRET_ACCESS_KEY_SECRET_KEY,
   NODE_ZONE_LABEL,
   WORKER_NODE_ROLE_LABEL,
-} from '../fields/ec2/constants';
-import type { Ec2WorkerNode } from '../types';
+} from './ec2Constants';
 
 type ParsedAwsCredentials = {
   accessKeyId: string;

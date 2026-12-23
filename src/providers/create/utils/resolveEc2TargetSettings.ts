@@ -2,13 +2,6 @@ import { type IoK8sApiCoreV1Secret, SecretModel } from '@forklift-ui/types';
 import { k8sGet, k8sList } from '@openshift-console/dynamic-plugin-sdk';
 
 import { ProviderFormFieldId } from '../fields/constants';
-import {
-  AWS_CREDS_NAMESPACE,
-  AWS_CREDS_SECRET_NAME,
-  HTTP_FORBIDDEN,
-  HTTP_NOT_FOUND,
-  NODE_MODEL,
-} from '../fields/ec2/constants';
 import type {
   Ec2FormData,
   Ec2ResolvedTarget,
@@ -17,8 +10,15 @@ import type {
   Ec2WorkerNodeList,
 } from '../types';
 
+import {
+  AWS_CREDS_NAMESPACE,
+  AWS_CREDS_SECRET_NAME,
+  HTTP_FORBIDDEN,
+  HTTP_NOT_FOUND,
+  NODE_MODEL,
+} from './ec2Constants';
 import { getRegionFromAz, getTargetAzFromNodes, parseAwsCredsSecret } from './ec2TargetDetection';
-import { getEc2TargetErrorCode, getEc2TargetErrorMessage } from './ec2TargetErrorDetails';
+import { getEc2TargetErrorCode } from './ec2TargetErrorDetails';
 import {
   createEc2TargetResolutionError,
   isEc2TargetResolutionError,
@@ -76,7 +76,7 @@ const loadAwsCredentials = async (
       throw error;
     }
 
-    throw createEc2TargetResolutionError(mapSecretError(error), getEc2TargetErrorMessage(error));
+    throw createEc2TargetResolutionError(mapSecretError(error));
   }
 };
 
@@ -90,7 +90,7 @@ const detectTargetAz = async (
   try {
     response = await listWorkerNodes();
   } catch (error) {
-    throw createEc2TargetResolutionError(mapNodesError(error), getEc2TargetErrorMessage(error));
+    throw createEc2TargetResolutionError(mapNodesError(error));
   }
 
   const az = getTargetAzFromNodes(toWorkerNodes(response));

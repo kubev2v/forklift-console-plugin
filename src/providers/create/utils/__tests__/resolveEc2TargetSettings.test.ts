@@ -4,11 +4,8 @@ import { describe, expect, it, jest } from '@jest/globals';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { ProviderFormFieldId } from '../../fields/constants';
-import {
-  AWS_ACCESS_KEY_ID_SECRET_KEY,
-  AWS_SECRET_ACCESS_KEY_SECRET_KEY,
-} from '../../fields/ec2/constants';
 import type { Ec2FormData, Ec2ResolvedTarget, Ec2TargetResolutionFailure } from '../../types';
+import { AWS_ACCESS_KEY_ID_SECRET_KEY, AWS_SECRET_ACCESS_KEY_SECRET_KEY } from '../ec2Constants';
 import { createEc2TargetResolutionError } from '../ec2TargetResolutionError';
 import { resolveEc2TargetSettings } from '../resolveEc2TargetSettings';
 

@@ -1,6 +1,6 @@
 import { isRecord } from '@utils/helpers';
 
-import { HTTP_FORBIDDEN, HTTP_NOT_FOUND } from '../fields/ec2/constants';
+import { HTTP_FORBIDDEN, HTTP_NOT_FOUND } from './ec2Constants';
 
 const FORBIDDEN_TEXT = 'forbidden';
 const NOT_FOUND_TEXTS = ['notfound', 'not found'];
@@ -56,23 +56,4 @@ export const getEc2TargetErrorCode = (error: unknown): number | undefined => {
   }
 
   return getStatusFromValues(error) ?? getStatusFromText(error);
-};
-
-export const getEc2TargetErrorMessage = (error: unknown): string | undefined => {
-  if (typeof error === 'string') {
-    return error.trim() === '' ? undefined : error.trim();
-  }
-
-  if (!isRecord(error)) {
-    return undefined;
-  }
-
-  const candidates = [error.message, error.reason];
-  for (const candidate of candidates) {
-    if (typeof candidate === 'string' && candidate.trim() !== '') {
-      return candidate.trim();
-    }
-  }
-
-  return undefined;
 };

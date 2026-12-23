@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { k8sList, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { ProviderFormFieldId } from '../../fields/constants';
+import type { Ec2FormData, Ec2WorkerNodeList } from '../../types';
 import {
   AWS_ACCESS_KEY_ID_SECRET_KEY,
   AWS_SECRET_ACCESS_KEY_SECRET_KEY,
   NODE_MODEL,
-} from '../../fields/ec2/constants';
-import type { Ec2FormData, Ec2WorkerNodeList } from '../../types';
+} from '../ec2Constants';
 import { resolveEc2TargetSettings } from '../resolveEc2TargetSettings';
 
 jest.mock('@openshift-console/dynamic-plugin-sdk', (): unknown => ({
