@@ -63,6 +63,9 @@ const CreatePlanWizard: FC = () => {
 
   const onSubmit = async () => {
     const formData = getValues();
+    if (!isFeatureEnabled(FEATURE_NAMES.COPY_OFFLOAD)) {
+      delete formData.offloadPopulatorPriorityClassName;
+    }
 
     trackEvent(TELEMETRY_EVENTS.PLAN_CREATE_STARTED, {
       creationMethod: CreationMethod.PlanWizard,

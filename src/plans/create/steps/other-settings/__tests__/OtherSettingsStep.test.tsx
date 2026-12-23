@@ -9,11 +9,19 @@ import { GeneralFormFieldId } from '../../general-information/constants';
 import { OtherSettingsFormFieldId } from '../constants';
 import OtherSettingsStep from '../OtherSettingsStep';
 
+const mockIsFeatureEnabled = jest.fn();
+jest.mock('@utils/hooks/useFeatureFlags', () => ({
+  useFeatureFlags: () => ({ isFeatureEnabled: mockIsFeatureEnabled }),
+}));
+
 const mockUseCreatePlanFormContext = jest.fn();
 jest.mock('../../../hooks/useCreatePlanFormContext', () => ({
   useCreatePlanFormContext: () => mockUseCreatePlanFormContext(),
 }));
 
+jest.mock('../OffloadPopulatorPriorityClassField', () => () => (
+  <div data-testid="priority-field" />
+));
 jest.mock('../InstanceTypeField', () => () => <div data-testid="instance-type-field" />);
 jest.mock('../NBDEClevisField', () => () => <div data-testid="nbde-field" />);
 jest.mock('../DiskPassPhraseFieldTable', () => () => <div data-testid="passphrase-field" />);
@@ -49,6 +57,7 @@ const TestWrapper = ({
 describe('OtherSettingsStep', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockIsFeatureEnabled.mockReturnValue(false);
   });
 
   it('shows passphrase field when NBDE is disabled', () => {
@@ -111,5 +120,15 @@ describe('OtherSettingsStep', () => {
     await user.click(screen.getByTestId('toggle-nbde'));
 
     expect(screen.queryByTestId('passphrase-field')).not.toBeInTheDocument();
+  });
+
+  it.each<[string, boolean, boolean]>([
+    [PROVIDER_TYPES.vsphere, true, true],
+    [PROVIDER_TYPES.vsphere, false, false],
+    [PROVIDER_TYPES.ovirt, true, false],
+  ])('gates the priority field for %s with copy offload %s', (type, enabled, visible) => {
+    mockIsFeatureEnabled.mockReturnValue(enabled);
+    render(<TestWrapper sourceProvider={{ spec: { type } }} />);
+    expect(Boolean(screen.queryByTestId('priority-field'))).toBe(visible);
   });
 });

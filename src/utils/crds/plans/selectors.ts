@@ -3,6 +3,9 @@ import type { EnhancedPlanSpecVms } from 'src/plans/details/tabs/Details/compone
 
 import type { V1beta1Plan, V1beta1PlanSpecVms } from '@forklift-ui/types';
 
+export const getPlanOffloadPopulatorPriorityClassName = (plan: V1beta1Plan): string | undefined =>
+  plan.spec?.offloadPopulatorPriorityClassName;
+
 export const getPlanDestinationProvider = (plan: V1beta1Plan) =>
   plan?.spec?.provider?.destination ?? {};
 
