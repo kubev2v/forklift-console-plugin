@@ -36,6 +36,14 @@ Lessons and rule paths must **not** appear in `review.json` unless a finding sta
 | `strict` | Edge cases, parallel flows, consumer blast radius, weak assertions |
 | `most strict` | Above + consistency nits, docs, under-tested paths |
 
+## Evidence standard
+
+Strictness controls breadth, not proof. Read [rubric.md](rubric.md) before merging perspectives:
+
+1. Every posted finding must be level 2: concrete impact, exact evidence, and a testable fix.
+2. A concern that cannot be verified from the diff and context is a question, not a finding.
+3. `findings: []` is valid. Never invent findings to satisfy strictness.
+
 ## Multiple PRs
 
 1. Extract all PR numbers from input.
@@ -54,6 +62,7 @@ You are the **orchestrator**. Do not substitute a single-agent review for the si
 5. Launch six perspective subagents in parallel, using the corresponding Codex custom agent. Each subagent must:
    - Follow the matching prompt in `.agents/skills/reviewer/prompts/` (`developer.md`, `qe.md`, `ux.md`, `architect.md`, `security.md`, `forklift-expert.md`).
    - Pass `<PR>`, strictness, and paths from `rules-manifest.json` for that perspective.
+   - Read the shared evidence rubric at `.agents/skills/reviewer/rubric.md`.
    - Write output to `/tmp/pr-review-<PR>/perspectives/<slug>.json` (`developer`, `qe`, `ux`, `architect`, `security`, `forklift-expert`).
 6. After all Tasks complete, run `.agents/skills/reviewer/scripts/merge-perspective-reviews.sh <PR>`  
    Or merge manually into `review.json` if subagents need correction (same schema as below).
@@ -113,24 +122,30 @@ Apply at the chosen strictness. Detail lives in `.agents/rules/` (canonical `.md
 
 ### Developer
 - `type` not `interface`; no `any`; explicit return types; `isEmpty()`; `??` not `||`; no barrel files; feature → shared → external
+- Resource lifecycle, async cleanup, stale-response handling, and architecture consistency
 - Shared literals (`data-*` keys, field ids, fixed widths) in `constants.ts` / `*Constants.ts`, not in `*Utils.ts` (AGENTS.md **Constants vs utils**)
 - Selectors for CRD property access ([selectors.md](.agents/rules/selectors.md))
 
 ### QE
 - Tests for new exports; edge cases; async/races; form ↔ CR round-trip; API failure paths
+- Double-click, retry, polling refresh, and stale-response behavior where applicable
 - Playwright when E2E paths change ([playwright-testing.md](.agents/rules/workflows/playwright-testing.md))
 
 ### UX
 - i18n utilities; loading/empty/error; PatternFly enums; custom `Select`; keyboard a11y
+- Visible controls and labels match actual runtime behavior
 
 ### Architect
 - Consumer grep; parallel flows (wizard vs standalone); backwards-compatible types
+- Resource ownership, duplicate async work, and existing shared-pattern reuse
 
 ### Security
 - Input validation, RBAC, secrets exposure (see `.agents/rules/agents/security-reviewer.md`)
+- Authorization scope for the specific provider, plan, migration, namespace, or resource
 
 ### Forklift expert
 - GVK/selectors, provider phases, migration pipeline, inventory/API casing pitfalls
+- CRD fields, feature flags, provider capabilities, and UI claims verified against installed runtime types/behavior
 
 ## review.json (GitHub)
 
@@ -176,6 +191,8 @@ LGTM — no change requests from this review.
 ## Rules
 
 - Inline: **500 chars max**; no markdown headers in inline bodies.
+- Findings must follow the level-2 evidence standard in [rubric.md](rubric.md).
+- `findings: []` is valid; do not invent findings.
 - Comment lines must be in **Commentable Lines** ranges.
 - Labels: `[Developer]`, `[QE]`, `[UX]`, `[Architect]`, `[Security]`, `[Forklift expert]`.
 - Validator requires **≥3 perspectives** when there is any finding and `event=COMMENT`.
@@ -198,5 +215,6 @@ After you post or correct a review, turn recurring **coding-standard** feedback 
 3. Append new bullets under `## Lessons` in the matching theme file in `.agents/skills/dev-helper/lessons/` (see `docs/LESSONS.md` schema). Mirror important entries in `examples/lessons.example/` for teammates.
 4. If the rule belongs in team docs (not grep lessons), update **AGENTS.md** or the relevant `.agents/rules/*.md` (e.g. `styles.md` for SCSS, `typescript.md` for TS patterns).
 5. Optional: queue a batch in `lessons/pending/review-<PR>-<date>.md` for `approve lessons batch`.
+6. For recurring escaped defects, add one concrete review question and pass condition to [rubric.md](rubric.md) or the matching canonical rule.
 
 Subagents and `select-lessons-for-pr.sh` will surface these on the next PR that touches similar paths (e.g. `TableView`, `data-*` attributes, SCSS).

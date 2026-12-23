@@ -34,6 +34,7 @@ rm -f "$shared_f" "$dev_f" "$qe_f" "$ux_f" "$arch_f" "$sec_f" "$fork_f"
 
 append_rule "$shared_f" "AGENTS.md"
 append_rule "$shared_f" ".agents/rules/project-context.md"
+append_rule "$shared_f" ".agents/skills/reviewer/rubric.md"
 
 append_rule "$dev_f" "AGENTS.md"
 append_rule "$dev_f" ".agents/rules/agents/developer.md"
