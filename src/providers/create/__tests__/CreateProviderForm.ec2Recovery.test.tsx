@@ -66,9 +66,9 @@ describe('CreateProviderForm - EC2 recovery', () => {
     await submit();
 
     const user = userEvent.setup();
-    await user.click(await screen.findByRole('button', { name: 'Enter target settings manually' }));
+    await user.click(await screen.findByTestId('ec2-enter-target-manually'));
     await user.type(await screen.findByTestId('ec2-target-az-input'), 'us-east-1a');
-    await user.click(await screen.findByRole('button', { name: 'Enter target settings manually' }));
+    await user.click(await screen.findByTestId('ec2-enter-target-manually'));
 
     expect(screen.getByTestId('ec2-target-az-input')).toHaveValue('us-east-1a');
   });

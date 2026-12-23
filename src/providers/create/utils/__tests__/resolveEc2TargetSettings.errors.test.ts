@@ -6,11 +6,8 @@ import { mockI18n } from '@test-utils/mockI18n';
 mockI18n();
 
 import { ProviderFormFieldId } from '../../fields/constants';
-import {
-  AWS_ACCESS_KEY_ID_SECRET_KEY,
-  AWS_SECRET_ACCESS_KEY_SECRET_KEY,
-} from '../../fields/ec2/constants';
 import type { Ec2FormData, Ec2TargetResolutionFailure, Ec2WorkerNodeList } from '../../types';
+import { AWS_ACCESS_KEY_ID_SECRET_KEY, AWS_SECRET_ACCESS_KEY_SECRET_KEY } from '../ec2Constants';
 import {
   type Ec2TargetResolutionIssue,
   isEc2TargetResolutionError,
@@ -102,17 +99,13 @@ describe('resolveEc2TargetSettings error classification', () => {
     await expectReason(resolve(rejectWith(httpError({ reason: 'NotFound' }))), 'secretNotFound');
   });
 
-  it('includes the underlying message for unknown errors', async () => {
+  it('uses generic copy for unknown errors', async () => {
     const error = await expectReason(resolve(rejectWith(new Error('socket hang up'))), 'unknown');
 
-    expect(error.message).toContain('socket hang up');
+    expect(error.message).not.toContain('socket hang up');
+    expect(error.message).toContain(
+      'The target settings could not be detected because of an unexpected error.',
+    );
     expect(error.message).toContain('Enter the target settings manually');
-  });
-
-  it('truncates long unknown error details', async () => {
-    const error = await expectReason(resolve(rejectWith(new Error('x'.repeat(500)))), 'unknown');
-
-    expect(error.message).toContain('x'.repeat(200));
-    expect(error.message).not.toContain('x'.repeat(201));
   });
 });

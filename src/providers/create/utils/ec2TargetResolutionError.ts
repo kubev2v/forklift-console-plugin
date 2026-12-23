@@ -3,22 +3,12 @@ import { t } from '@utils/i18n';
 import type { Ec2TargetResolutionFailure } from '../types';
 
 const EC2_TARGET_RESOLUTION_ERROR_NAME = 'Ec2TargetResolutionError';
-const MAX_ERROR_DETAIL_LENGTH = 200;
-
 export type Ec2TargetResolutionIssue = Error & { reason: Ec2TargetResolutionFailure };
-
-const truncateErrorDetail = (detail: string): string =>
-  detail.length > MAX_ERROR_DETAIL_LENGTH
-    ? `${detail.slice(0, MAX_ERROR_DETAIL_LENGTH)}...`
-    : detail;
 
 /**
  * Builds the user-facing copy at call time so language changes are picked up.
  */
-const getEc2TargetResolutionMessage = (
-  reason: Ec2TargetResolutionFailure,
-  detail?: string,
-): string => {
+const getEc2TargetResolutionMessage = (reason: Ec2TargetResolutionFailure): string => {
   switch (reason) {
     case 'secretForbidden':
       return t(
@@ -42,14 +32,9 @@ const getEc2TargetResolutionMessage = (
       );
     case 'unknown':
     default:
-      return detail
-        ? t(
-            'The target settings could not be detected: {{message}}. Enter the target settings manually.',
-            { message: truncateErrorDetail(detail) },
-          )
-        : t(
-            'The target settings could not be detected because of an unexpected error. Enter the target settings manually.',
-          );
+      return t(
+        'The target settings could not be detected because of an unexpected error. Enter the target settings manually.',
+      );
   }
 };
 
@@ -57,9 +42,8 @@ const getEc2TargetResolutionMessage = (
 // server-side target resolution, this client-side resolver becomes a compatibility adapter only.
 export const createEc2TargetResolutionError = (
   reason: Ec2TargetResolutionFailure,
-  detail?: string,
 ): Ec2TargetResolutionIssue =>
-  Object.assign(new Error(getEc2TargetResolutionMessage(reason, detail)), {
+  Object.assign(new Error(getEc2TargetResolutionMessage(reason)), {
     name: EC2_TARGET_RESOLUTION_ERROR_NAME,
     reason,
   });

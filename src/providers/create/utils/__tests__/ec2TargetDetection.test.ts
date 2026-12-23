@@ -3,10 +3,7 @@ import { encode } from 'js-base64';
 import { describe, expect, it } from '@jest/globals';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import {
-  AWS_ACCESS_KEY_ID_SECRET_KEY,
-  AWS_SECRET_ACCESS_KEY_SECRET_KEY,
-} from '../../fields/ec2/constants';
+import { AWS_ACCESS_KEY_ID_SECRET_KEY, AWS_SECRET_ACCESS_KEY_SECRET_KEY } from '../ec2Constants';
 import { getRegionFromAz, getTargetAzFromNodes, parseAwsCredsSecret } from '../ec2TargetDetection';
 
 const buildNode = (name: string, labels: Record<string, string>): K8sResourceCommon => ({

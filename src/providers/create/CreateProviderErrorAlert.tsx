@@ -35,7 +35,12 @@ const CreateProviderErrorAlert: FC<CreateProviderErrorAlertProps> = ({ apiError 
     <Alert
       actionLinks={
         isTargetResolutionError ? (
-          <Button isInline onClick={handleEnterTargetSettingsManually} variant={ButtonVariant.link}>
+          <Button
+            data-testid="ec2-enter-target-manually"
+            isInline
+            onClick={handleEnterTargetSettingsManually}
+            variant={ButtonVariant.link}
+          >
             {t('Enter target settings manually')}
           </Button>
         ) : undefined
