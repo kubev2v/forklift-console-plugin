@@ -1,12 +1,6 @@
 import type { FC, ReactNode } from 'react';
 
-import {
-  Button,
-  ButtonVariant,
-  DescriptionListDescription,
-  Flex,
-  FlexItem,
-} from '@patternfly/react-core';
+import { Button, ButtonVariant, Flex, FlexItem } from '@patternfly/react-core';
 import { PencilAltIcon as Pencil } from '@patternfly/react-icons';
 
 type ContentFieldProps = {
@@ -17,22 +11,20 @@ type ContentFieldProps = {
 
 const ContentField: FC<ContentFieldProps> = ({ canEdit = true, content, onEdit }) =>
   canEdit && onEdit ? (
-    <DescriptionListDescription>
-      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }}>
-        <FlexItem>{content}</FlexItem>
-        <FlexItem>
-          <Button
-            icon={<Pencil />}
-            iconPosition="right"
-            isInline
-            onClick={onEdit}
-            variant={ButtonVariant.link}
-          />
-        </FlexItem>
-      </Flex>
-    </DescriptionListDescription>
+    <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }}>
+      <FlexItem>{content}</FlexItem>
+      <FlexItem>
+        <Button
+          icon={<Pencil />}
+          iconPosition="right"
+          isInline
+          onClick={onEdit}
+          variant={ButtonVariant.link}
+        />
+      </FlexItem>
+    </Flex>
   ) : (
-    <DescriptionListDescription>{content}</DescriptionListDescription>
+    <div>{content}</div>
   );
 
 export default ContentField;
