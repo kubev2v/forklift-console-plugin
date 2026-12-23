@@ -244,7 +244,7 @@ export class PlanDetailsPage {
   }
 
   get planCutoverMenuItem() {
-    return this.page.getByRole('menuitem', { name: /schedule cutover|edit cutover/iu });
+    return this.page.getByRole('menuitem', { name: /plan cutover|edit cutover/iu });
   }
 
   async renameVMs(planData: PlanTestData): Promise<void> {

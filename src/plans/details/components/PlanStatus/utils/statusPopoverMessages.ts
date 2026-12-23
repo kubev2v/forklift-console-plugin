@@ -42,7 +42,7 @@ export const getPopoverMessageByStatus = (
       header: t('{{vmCount}} VM{{isPlural}} migration in progress', { isPlural, vmCount }),
     },
     [MigrationVirtualMachineStatus.Paused]: {
-      actionLabel: t('Schedule cutover'),
+      actionLabel: t('Plan cutover'),
       body: t(
         'To resume, the cutover must be scheduled. When the cutover starts the {{vmCount}} VM{{isPlural}} included in this plan will shut down.',
         { isPlural, vmCount },

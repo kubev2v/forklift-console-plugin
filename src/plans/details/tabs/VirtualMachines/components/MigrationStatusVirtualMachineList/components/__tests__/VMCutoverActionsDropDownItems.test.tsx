@@ -44,7 +44,7 @@ describe('VMCutoverActionsDropDownItems', () => {
 
   it('labels the item by whether the VM already has an override', () => {
     renderItems(inheriting);
-    expect(screen.getByTestId(ITEM_TESTID)).toHaveTextContent('Schedule cutover');
+    expect(screen.getByTestId(ITEM_TESTID)).toHaveTextContent('Plan cutover');
 
     renderItems(overridden);
     expect(screen.getAllByTestId(ITEM_TESTID).at(-1)).toHaveTextContent('Edit cutover');

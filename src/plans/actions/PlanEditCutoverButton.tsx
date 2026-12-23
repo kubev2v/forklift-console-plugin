@@ -55,7 +55,7 @@ const PlanEditCutoverButton: FC<PlanEditCutoverButtonProps> = ({ plan, variant }
         ref={cutoverButtonRef}
         variant={variant}
       >
-        {cutoverDateTime ? t('Edit cutover') : t('Schedule cutover')}
+        {cutoverDateTime ? t('Edit cutover') : t('Plan cutover')}
       </Button>
       {cutoverDateTime ? <Tooltip content={cutoverDateTime} triggerRef={cutoverButtonRef} /> : null}
     </>

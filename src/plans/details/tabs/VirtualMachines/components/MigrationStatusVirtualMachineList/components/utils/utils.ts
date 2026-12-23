@@ -118,5 +118,5 @@ export const getEditCutoverDescription = (): string => {
 
 export const getChangeCutoverText = (hasCutover: boolean): string => {
   if (hasCutover) return t('Edit cutover');
-  return t('Schedule cutover');
+  return t('Plan cutover');
 };
