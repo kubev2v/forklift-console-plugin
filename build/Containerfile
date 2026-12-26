@@ -1,6 +1,6 @@
 # Builder container
 # registry.access.redhat.com/ubi9/nodejs-22:9.9-1793849239
-FROM registry.access.redhat.com/ubi9/nodejs-22@sha256:88f3404fb31987036052725243f2bce5f37c475f13596b74eec6447e701e3203 AS build
+FROM registry.access.redhat.com/ubi9/nodejs-22@sha256:94d781604e6cfb261746b88d495f03b2641ce9b55af95a2f90814f0575ccc3fe AS build
 
 # VERSION default value should match the forklift-console-plugin package version
 # The VERSION value can be customize during build by using --build-arg:
@@ -21,7 +21,7 @@ RUN npm ci && npm run build
 
 # Web server container
 # registry.access.redhat.com/ubi9/nginx-126:9.9-1796906318
-FROM registry.access.redhat.com/ubi9/nginx-126@sha256:b1ab059fd57d90038b62a22bd604da23b2a9617859f76e5cff85a30a289aabe8
+FROM registry.access.redhat.com/ubi9/nginx-126@sha256:709f1eca574912cd937d2e688553c8fbe392c8a8a18fa3e5dbec403e2fc77962
 
 # Use none-root user
 USER 1001
