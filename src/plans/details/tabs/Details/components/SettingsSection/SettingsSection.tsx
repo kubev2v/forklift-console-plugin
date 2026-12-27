@@ -8,6 +8,7 @@ import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
 import { DescriptionList } from '@patternfly/react-core';
 import { FEATURE_NAMES } from '@utils/constants';
 import { getNamespace } from '@utils/crds/common/selectors';
+import { getPlanOffloadPopulatorPriorityClassName } from '@utils/crds/plans/selectors';
 import { isEmpty } from '@utils/helpers';
 import { useFeatureFlags } from '@utils/hooks/useFeatureFlags';
 
@@ -18,6 +19,7 @@ import ConvertorLabelsDetailsItem from './components/ConvertorLabels/ConvertorLa
 import ConvertorNodeSelectorDetailsItem from './components/ConvertorNodeSelector/ConvertorNodeSelectorDetailsItem';
 import GuestConversionDetailsItem from './components/GuestConversion/GuestConversionDetailsItem';
 import NetworkNameTemplateDetailsItem from './components/NetworkNameTemplate/NetworkNameTemplateDetailsItem';
+import OffloadPopulatorPriorityClassDetailsItem from './components/OffloadPopulatorPriorityClass/OffloadPopulatorPriorityClassDetailsItem';
 import SharedDisksDetailsItem from './components/PlanMigrateSharedDisks/MigrateSharedDisksDetailsItem';
 import TransferNetworkDetailsItem from './components/PlanTransferNetwork/TransferNetworkDetailsItem';
 import PreserveClusterCpuModelDetailsItem from './components/PreserveClusterCpuModel/PreserveClusterCpuModelDetailsItem';
@@ -78,6 +80,15 @@ const SettingsSection: FC<SettingsSectionProps> = ({ plan }) => {
         plan={plan}
         canPatch={canPatch}
         shouldRender={isTransferNetworkVisible}
+      />
+      <OffloadPopulatorPriorityClassDetailsItem
+        plan={plan}
+        canPatch={canPatch}
+        shouldRender={
+          isVsphere &&
+          (isFeatureEnabled(FEATURE_NAMES.COPY_OFFLOAD) ||
+            !isEmpty(getPlanOffloadPopulatorPriorityClassName(plan)))
+        }
       />
       <VolumeNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
       <PreserveStaticIPsDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />

@@ -21,6 +21,8 @@ import { MigrationTypeFieldId, MigrationTypeValue } from '../migration-type/cons
 import { otherFormFieldLabels, OtherSettingsFormFieldId } from '../other-settings/constants';
 import { VmFormFieldId } from '../virtual-machines/constants';
 
+import OffloadPopulatorPriorityClassReviewItem from './OffloadPopulatorPriorityClassReviewItem';
+
 const OtherSettingsReviewSection: FC<{ isLiveMigrationFeatureEnabled: boolean }> = ({
   isLiveMigrationFeatureEnabled,
 }) => {
@@ -155,6 +157,8 @@ const OtherSettingsReviewSection: FC<{ isLiveMigrationFeatureEnabled: boolean }>
                 {sharedDisks ? t('Enabled') : t('Disabled')}
               </DescriptionListDescription>
             </DescriptionListGroup>
+
+            <OffloadPopulatorPriorityClassReviewItem />
           </>
         )}
 

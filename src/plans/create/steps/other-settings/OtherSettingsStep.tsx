@@ -4,6 +4,8 @@ import { PROVIDER_TYPES } from 'src/providers/utils/constants';
 
 import WizardStepContainer from '@components/common/WizardStepContainer';
 import { Form } from '@patternfly/react-core';
+import { FEATURE_NAMES } from '@utils/constants';
+import { useFeatureFlags } from '@utils/hooks/useFeatureFlags';
 
 import { planStepNames, PlanWizardStepId } from '../../constants';
 import { useCreatePlanFormContext } from '../../hooks/useCreatePlanFormContext';
@@ -15,6 +17,7 @@ import { OtherSettingsFormFieldId } from './constants';
 import DiskPassPhraseFieldTable from './DiskPassPhraseFieldTable';
 import InstanceTypeField from './InstanceTypeField';
 import NBDEClevisField from './NBDEClevisField';
+import OffloadPopulatorPriorityClassField from './OffloadPopulatorPriorityClassField';
 import PreserveStaticIpsField from './PreserveStaticIpsField';
 import RootDeviceField from './RootDeviceField';
 import SharedDisksField from './SharedDisksField';
@@ -24,6 +27,7 @@ import TransferNetworkField from './TransferNetworkField';
 const OtherSettingsStep: FC<{ isLiveMigrationFeatureEnabled: boolean }> = ({
   isLiveMigrationFeatureEnabled,
 }) => {
+  const { isFeatureEnabled } = useFeatureFlags();
   const { control } = useCreatePlanFormContext();
   const [sourceProvider, nbdeClevis, migrationType] = useWatch({
     control,
@@ -57,6 +61,7 @@ const OtherSettingsStep: FC<{ isLiveMigrationFeatureEnabled: boolean }> = ({
             <PreserveStaticIpsField />
             <RootDeviceField />
             <SharedDisksField />
+            {isFeatureEnabled(FEATURE_NAMES.COPY_OFFLOAD) && <OffloadPopulatorPriorityClassField />}
           </>
         )}
 

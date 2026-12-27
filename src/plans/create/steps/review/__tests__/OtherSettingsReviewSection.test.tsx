@@ -8,6 +8,11 @@ import { GeneralFormFieldId } from '../../general-information/constants';
 import { OtherSettingsFormFieldId } from '../../other-settings/constants';
 import OtherSettingsReviewSection from '../OtherSettingsReviewSection';
 
+const mockIsFeatureEnabled = jest.fn();
+jest.mock('@utils/hooks/useFeatureFlags', () => ({
+  useFeatureFlags: () => ({ isFeatureEnabled: mockIsFeatureEnabled }),
+}));
+
 const mockUseCreatePlanFormContext = jest.fn();
 jest.mock('../../../hooks/useCreatePlanFormContext', () => ({
   useCreatePlanFormContext: () => mockUseCreatePlanFormContext(),
@@ -22,10 +27,12 @@ jest.mock('@patternfly/react-core', () => ({
 const TestWrapper = ({
   sourceProvider,
   nbdeClevis = false,
+  priorityClass,
   diskPassPhrases = [],
 }: {
   sourceProvider: any;
   nbdeClevis?: boolean;
+  priorityClass?: string;
   diskPassPhrases?: any[];
 }) => {
   const methods = useForm({
@@ -33,6 +40,7 @@ const TestWrapper = ({
       [GeneralFormFieldId.SourceProvider]: sourceProvider,
       [OtherSettingsFormFieldId.NBDEClevis]: nbdeClevis,
       [OtherSettingsFormFieldId.DiskDecryptionPassPhrases]: diskPassPhrases,
+      [OtherSettingsFormFieldId.OffloadPopulatorPriorityClassName]: priorityClass,
       [OtherSettingsFormFieldId.TransferNetwork]: null,
       [OtherSettingsFormFieldId.PreserveStaticIps]: true,
       [OtherSettingsFormFieldId.RootDevice]: '',
@@ -53,6 +61,7 @@ const TestWrapper = ({
 describe('OtherSettingsReviewSection', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockIsFeatureEnabled.mockReturnValue(false);
   });
 
   const vsphereProvider = { spec: { type: PROVIDER_TYPES.vsphere } };
@@ -105,5 +114,21 @@ describe('OtherSettingsReviewSection', () => {
     render(<TestWrapper sourceProvider={nonVsphereProvider} />);
 
     expect(screen.queryByText('Use NBDE/Clevis')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['high', 'high'],
+    ['', 'Cluster default'],
+  ])('reviews priority class %s', (value, expected) => {
+    mockIsFeatureEnabled.mockReturnValue(true);
+    render(<TestWrapper sourceProvider={vsphereProvider} priorityClass={value} />);
+    expect(screen.getByTestId('review-offload-populator-priority-class')).toHaveTextContent(
+      expected,
+    );
+  });
+
+  it('omits a stale priority class when copy offload is disabled', () => {
+    render(<TestWrapper sourceProvider={vsphereProvider} priorityClass="high" />);
+    expect(screen.queryByTestId('review-offload-populator-priority-class')).not.toBeInTheDocument();
   });
 });

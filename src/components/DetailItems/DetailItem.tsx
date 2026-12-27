@@ -232,16 +232,14 @@ export const DetailsItem: FC<DetailsItemProps> = ({
         moreInfoLink={moreInfoLink}
         crumbs={crumbs}
       />
-      <DescriptionListDescription>
-        {contents?.map((value, index) => (
-          <ContentField
-            key={`content-field-${index}`}
-            content={value as ReactNode}
-            onEdit={onEdits?.[index] as () => void}
-            canEdit={canEdit}
-          />
-        ))}
-      </DescriptionListDescription>
+      {contents?.map((value, index) => (
+        <ContentField
+          key={`content-field-${index}`}
+          content={value as ReactNode}
+          onEdit={onEdits?.[index] as () => void}
+          canEdit={canEdit}
+        />
+      ))}
     </DescriptionListGroup>
   );
 };
