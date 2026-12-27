@@ -93,3 +93,6 @@ export const getPlanTargetPowerState = (plan: V1beta1Plan): TargetPowerStateValu
 
 export const getPlanDescription = (plan: V1beta1Plan): string | undefined =>
   plan?.spec?.description;
+
+export const getOffloadPopulatorPriorityClassName = (plan: V1beta1Plan): string | undefined =>
+  plan?.spec?.offloadPopulatorPriorityClassName;

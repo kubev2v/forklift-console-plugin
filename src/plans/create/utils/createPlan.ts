@@ -1,6 +1,8 @@
 import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
 import { k8sCreate } from '@openshift-console/dynamic-plugin-sdk';
+import { getType } from '@utils/crds/common/selectors';
 import { getObjectRef, type ObjectRef } from '@utils/helpers/getObjectRef';
+import { PROVIDER_TYPES } from '@utils/providers/constants';
 
 import { MigrationTypeValue } from '../steps/migration-type/constants';
 import type { CreatePlanParams } from '../types';
@@ -19,6 +21,7 @@ export const createPlan = async ({
   migrationType,
   nbdeClevis,
   networkMap,
+  offloadPopulatorPriorityClassName,
   planDescription,
   planName,
   planProject,
@@ -54,6 +57,8 @@ export const createPlan = async ({
         storage: getObjectRef(storageMap),
       },
       migrateSharedDisks,
+      ...(getType(sourceProvider) === PROVIDER_TYPES.vsphere &&
+        offloadPopulatorPriorityClassName && { offloadPopulatorPriorityClassName }),
       preserveStaticIPs: preserveStaticIps,
       provider: {
         destination: getObjectRef(targetProvider),
