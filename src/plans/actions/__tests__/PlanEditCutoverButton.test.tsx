@@ -90,7 +90,7 @@ describe('PlanEditCutoverButton', () => {
   it('renders "Schedule cutover" when there is a running migration without an existing cutover', () => {
     render(<PlanEditCutoverButton plan={buildPlan()} variant={ButtonVariant.primary} />);
 
-    expect(screen.getByRole('button', { name: 'Schedule cutover' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Plan cutover' })).toBeInTheDocument();
   });
 
   it('renders "Edit cutover" when the running migration already has a cutover set', () => {
@@ -105,7 +105,7 @@ describe('PlanEditCutoverButton', () => {
     const plan = buildPlan();
     render(<PlanEditCutoverButton plan={plan} variant={ButtonVariant.primary} />);
 
-    await user.click(screen.getByRole('button', { name: 'Schedule cutover' }));
+    await user.click(screen.getByRole('button', { name: 'Plan cutover' }));
 
     expect(mockLauncher).toHaveBeenCalledWith(PlanCutoverMigrationModal, { plan });
   });

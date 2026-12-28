@@ -84,7 +84,7 @@ const PlanActionsDropdownItems: FC<PlanActionsDropdownItemsProps> = ({ isDetails
         onClick={onClickPlanCutover}
         value={3}
       >
-        {hasCutover ? t('Edit cutover') : t('Schedule cutover')}
+        {hasCutover ? t('Edit cutover') : t('Plan cutover')}
       </DropdownItem>
       <DropdownItem
         description={getDuplicateDescription(planStatus)}
