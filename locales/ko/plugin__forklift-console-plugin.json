@@ -1326,6 +1326,7 @@
   "Providers": "공급자",
   "Providers refer to environments where the virtual machines originate from or are moved to during the migration process.": "공급자란 마이그레이션 프로세스 중에 가상 머신이 생성되거나 대상이 되는 환경을 의미합니다.",
   "Provides a storage framework to allow administrators to provision persistent storage for a cluster.": "관리자가 클러스터에 영구 스토리지를 프로비저닝할 수 있도록 스토리지 프레임워크를 제공합니다.",
+  "Provisioning failed": "Provisioning failed",
   "Pure Storage FlashArray": "Pure Storage FlashArray",
   "PVC name template": "PVC 이름 템플릿",
   "PVC name template is a template for generating persistent volume claims (PVC) names for VM disks.": "PVC 이름 템플릿은 가상 머신 디스크에 대한 영구 볼륨 클레임(PVC) 이름을 생성하기 위한 템플릿입니다.",

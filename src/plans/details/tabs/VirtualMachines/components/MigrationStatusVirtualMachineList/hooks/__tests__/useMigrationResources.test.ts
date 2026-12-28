@@ -72,9 +72,11 @@ describe('useMigrationResources', () => {
 
     const watchCalls = mockUseK8sWatchResource.mock.calls.map((call) => call[0]);
     const nonNullWatches = watchCalls.filter(Boolean);
-
-    expect(nonNullWatches).toHaveLength(5);
-    for (const watch of nonNullWatches) {
+    const nonEventWatches = nonNullWatches.filter(
+      (watch) => watch?.groupVersionKind?.kind !== 'Event',
+    );
+    expect(nonEventWatches).toHaveLength(5);
+    for (const watch of nonEventWatches) {
       expect(watch.selector.matchLabels).toEqual({
         migration: MIGRATION_UID,
         plan: PLAN_UID,

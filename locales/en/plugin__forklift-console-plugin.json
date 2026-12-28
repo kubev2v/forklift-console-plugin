@@ -1337,6 +1337,7 @@
   "Providers": "Providers",
   "Providers refer to environments where the virtual machines originate from or are moved to during the migration process.": "Providers refer to environments where the virtual machines originate from or are moved to during the migration process.",
   "Provides a storage framework to allow administrators to provision persistent storage for a cluster.": "Provides a storage framework to allow administrators to provision persistent storage for a cluster.",
+  "Provisioning failed": "Provisioning failed",
   "Pure Storage FlashArray": "Pure Storage FlashArray",
   "PVC name template": "PVC name template",
   "PVC name template is a template for generating persistent volume claims (PVC) names for VM disks.": "PVC name template is a template for generating persistent volume claims (PVC) names for VM disks.",

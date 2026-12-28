@@ -1,5 +1,6 @@
 import type {
   IoK8sApiBatchV1Job,
+  IoK8sApiCoreV1Event,
   IoK8sApiCoreV1PersistentVolumeClaim,
   IoK8sApiCoreV1Pod,
   V1beta1CopyAppliance,
@@ -20,6 +21,7 @@ export type MigrationStatusVirtualMachinePageData = {
   plan: V1beta1Plan;
   pods: IoK8sApiCoreV1Pod[];
   pvcs: IoK8sApiCoreV1PersistentVolumeClaim[];
+  pvcsEvents: Record<string, IoK8sApiCoreV1Event[]>;
   specVM: V1beta1PlanSpecVms;
   statusVM?: V1beta1PlanStatusMigrationVms;
   targetNamespace: string;

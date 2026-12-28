@@ -1326,6 +1326,7 @@
   "Providers": "供应商",
   "Providers refer to environments where the virtual machines originate from or are moved to during the migration process.": "供应商是指在迁移过程中虚拟机源自或移至的环境。",
   "Provides a storage framework to allow administrators to provision persistent storage for a cluster.": "提供一个存储框架，供管理员为集群调配持久存储。",
+  "Provisioning failed": "Provisioning failed",
   "Pure Storage FlashArray": "纯存储 FlashArray",
   "PVC name template": "PVC 名称模板",
   "PVC name template is a template for generating persistent volume claims (PVC) names for VM disks.": "PVC 名称模板是为虚拟机磁盘生成持久性卷声明 (PVC) 名称的模板。",

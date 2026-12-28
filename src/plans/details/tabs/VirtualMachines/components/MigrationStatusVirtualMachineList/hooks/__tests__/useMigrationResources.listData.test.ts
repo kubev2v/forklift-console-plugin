@@ -3,6 +3,8 @@ import { renderHook } from '@testing-library/react';
 
 import { useMigrationResources } from '../useMigrationResources';
 
+import { labeled } from './useMigrationResources.list.fixtures';
+
 const mockUseK8sWatchResource = jest.fn();
 const mockUseLatestPlanMigration = jest.fn();
 const mockUsePlanMigration = jest.fn();
@@ -17,6 +19,10 @@ jest.mock('src/plans/hooks/useLatestPlanMigration', (): unknown => ({
 
 jest.mock('src/plans/hooks/usePlanMigration', (): unknown => ({
   usePlanMigration: (...args: unknown[]) => mockUsePlanMigration(...args),
+}));
+
+jest.mock('../usePvcEvents', (): unknown => ({
+  usePvcEvents: () => ({ pvcsEventsDict: {} }),
 }));
 
 const PLAN_UID = 'plan-uid';
@@ -38,15 +44,6 @@ const plan = {
     },
   },
 } as unknown as V1beta1Plan;
-
-const labeled = (
-  kind: string,
-  vmID: string,
-  name: string,
-): { kind: string; metadata: { labels: { vmID: string }; name: string } } => ({
-  metadata: { labels: { vmID }, name },
-  kind,
-});
 
 describe('useMigrationResources - listData', () => {
   beforeEach(() => {

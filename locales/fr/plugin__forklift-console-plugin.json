@@ -1359,6 +1359,7 @@
   "Providers": "Fournisseurs",
   "Providers refer to environments where the virtual machines originate from or are moved to during the migration process.": "Les fournisseurs désignent les environnements d'origine ou de destination des machines virtuelles au cours du processus de migration.",
   "Provides a storage framework to allow administrators to provision persistent storage for a cluster.": "Fournit un cadre de stockage permettant aux administrateurs de provisionner un stockage persistant pour un cluster.",
+  "Provisioning failed": "Provisioning failed",
   "Pure Storage FlashArray": "Pure Storage FlashArray",
   "PVC name template": "Modèle de nom en PVC",
   "PVC name template is a template for generating persistent volume claims (PVC) names for VM disks.": "Le modèle de nom PVC est un modèle permettant de générer des noms de revendications de volume persistant (PVC) pour les disques de machines virtuelles.",
