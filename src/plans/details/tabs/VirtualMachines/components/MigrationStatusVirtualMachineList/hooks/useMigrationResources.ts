@@ -32,27 +32,19 @@ import { getPlanVirtualMachinesDict } from '../../utils/utils';
 import type { MigrationResources, MigrationStatusVirtualMachinePageData } from '../utils/types';
 import { groupByVmId } from '../utils/utils';
 
+import { createWatchOptions } from './utils/createWatchOptions';
+import { usePvcEvents } from './usePvcEvents';
+
 export const useMigrationResources = (plan: V1beta1Plan): MigrationResources => {
   const [latestMigration, migrationLoaded, migrationError] = useLatestPlanMigration(plan);
   const [activeMigration] = usePlanMigration(plan);
   const migrationUid = latestMigration ? getUID(latestMigration) : undefined;
   const planUid = getUID(plan);
 
-  const watchOptions = useMemo((): WatchK8sResource | null => {
-    if (!migrationUid || !planUid) return null;
-
-    return {
-      isList: true,
-      namespace: getPlanTargetNamespace(plan),
-      namespaced: true,
-      selector: {
-        matchLabels: {
-          migration: migrationUid,
-          plan: planUid,
-        },
-      },
-    };
-  }, [migrationUid, plan, planUid]);
+  const watchOptions = useMemo(
+    (): WatchK8sResource | null => createWatchOptions(plan, planUid, migrationUid),
+    [migrationUid, plan, planUid],
+  );
 
   const [pods, podsLoaded, podsError] = useK8sWatchResource<IoK8sApiCoreV1Pod[]>(
     watchOptions ? { ...watchOptions, groupVersionKind: PodModelGroupVersionKind } : null,
@@ -92,6 +84,7 @@ export const useMigrationResources = (plan: V1beta1Plan): MigrationResources => 
 
   const virtualMachines = getPlanVirtualMachines(plan);
   const hasWatchScope = Boolean(migrationUid && planUid);
+
   const resourcesLoaded =
     !hasWatchScope || (podsLoaded && jobsLoaded && pvcsLoaded && dvsLoaded && copyAppliancesLoaded);
 
@@ -111,6 +104,9 @@ export const useMigrationResources = (plan: V1beta1Plan): MigrationResources => 
     () => (hasWatchScope && pvcsLoaded && !pvcsError ? groupByVmId(pvcs) : {}),
     [hasWatchScope, pvcs, pvcsLoaded, pvcsError],
   );
+
+  const { pvcsEventsDict } = usePvcEvents(plan, hasWatchScope);
+
   const copyAppliancesDict = useMemo(
     () =>
       hasWatchScope && copyAppliancesLoaded && !copyAppliancesError
@@ -134,6 +130,7 @@ export const useMigrationResources = (plan: V1beta1Plan): MigrationResources => 
         plan,
         pods: podsDict[id],
         pvcs: pvcsDict[id],
+        pvcsEvents: pvcsEventsDict,
         specVM,
         statusVM: vmDict[id],
         targetNamespace: getPlanTargetNamespace(plan),
@@ -150,6 +147,7 @@ export const useMigrationResources = (plan: V1beta1Plan): MigrationResources => 
     jobsDict,
     podsDict,
     pvcsDict,
+    pvcsEventsDict,
     vmDict,
     plan,
   ]);

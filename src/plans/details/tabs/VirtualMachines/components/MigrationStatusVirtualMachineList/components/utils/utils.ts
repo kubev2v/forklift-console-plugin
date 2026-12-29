@@ -1,5 +1,6 @@
 import type {
   IoK8sApiBatchV1Job,
+  IoK8sApiCoreV1Event,
   V1beta1PlanStatusMigrationVmsPipeline,
   V1beta1PlanStatusMigrationVmsPipelineTasks,
   V1beta1PlanStatusMigrationVmsPipelineTasksProgress,
@@ -119,4 +120,8 @@ export const getEditCutoverDescription = (): string => {
 export const getChangeCutoverText = (hasCutover: boolean): string => {
   if (hasCutover) return t('Edit cutover');
   return t('Plan cutover');
+};
+
+export const hasPvcProvisioningFailed = (pvcEvents: IoK8sApiCoreV1Event[]): boolean => {
+  return pvcEvents ? pvcEvents.some((event) => event.reason === 'ProvisioningFailed') : false;
 };

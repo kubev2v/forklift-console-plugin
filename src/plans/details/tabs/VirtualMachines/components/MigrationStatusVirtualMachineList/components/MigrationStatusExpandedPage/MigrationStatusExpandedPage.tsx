@@ -25,7 +25,8 @@ const MigrationStatusExpandedPage: FC<RowProps<MigrationStatusVirtualMachinePage
 }) => {
   const { t } = useForkliftTranslation();
 
-  const { copyAppliances, dvs, jobs, plan, pods, pvcs, statusVM, targetNamespace } = resourceData;
+  const { copyAppliances, dvs, jobs, plan, pods, pvcs, pvcsEvents, statusVM, targetNamespace } =
+    resourceData;
   const vmCreated = isVirtualMachineCreationCompleted(statusVM);
 
   return (
@@ -61,7 +62,7 @@ const MigrationStatusExpandedPage: FC<RowProps<MigrationStatusVirtualMachinePage
                 vmCreated={vmCreated}
               />
               <MigrationPodsTable pods={pods} />
-              <MigrationPVCsTable pvcs={pvcs} />
+              <MigrationPVCsTable pvcs={pvcs} pvcsEvents={pvcsEvents} />
               <MigrationJobsTable jobs={jobs} />
               <MigrationDataVolumesTable dvs={dvs} />
               <MigrationCopyAppliancesTable copyAppliances={copyAppliances} />

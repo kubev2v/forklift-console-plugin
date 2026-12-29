@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { ConsoleTimestamp } from '@components/ConsoleTimestamp/ConsoleTimestamp';
 import SectionHeading from '@components/headers/SectionHeading';
-import type { IoK8sApiCoreV1PersistentVolumeClaim } from '@forklift-ui/types';
+import type { IoK8sApiCoreV1Event, IoK8sApiCoreV1PersistentVolumeClaim } from '@forklift-ui/types';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { EMPTY_MSG } from '@utils/constants';
@@ -11,13 +11,15 @@ import { getName, getNamespace, getUID } from '@utils/crds/common/selectors';
 import { isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
 
+import { hasPvcProvisioningFailed } from '../../utils/utils';
+
 type MigrationPVCsTableProps = {
   pvcs: IoK8sApiCoreV1PersistentVolumeClaim[];
+  pvcsEvents: Record<string, IoK8sApiCoreV1Event[]>;
 };
 
-const MigrationPVCsTable: FC<MigrationPVCsTableProps> = ({ pvcs }) => {
+const MigrationPVCsTable: FC<MigrationPVCsTableProps> = ({ pvcs, pvcsEvents }) => {
   const { t } = useForkliftTranslation();
-
   if (isEmpty(pvcs)) {
     return null;
   }
@@ -46,7 +48,14 @@ const MigrationPVCsTable: FC<MigrationPVCsTableProps> = ({ pvcs }) => {
                   namespace={getNamespace(pvc)}
                 />
               </Td>
-              <Td width={20}>{pvc?.status?.phase ?? EMPTY_MSG}</Td>
+              <Td width={20}>
+                {pvc?.status?.phase === 'Pending' &&
+                pvc?.metadata?.uid &&
+                hasPvcProvisioningFailed(pvcsEvents[pvc?.metadata?.uid])
+                  ? t('Provisioning failed')
+                  : (pvc?.status?.phase ?? EMPTY_MSG)}
+              </Td>
+
               <Td>
                 <ConsoleTimestamp
                   showGlobalIcon={false}
