@@ -56,7 +56,9 @@ export const getVMMigrationStatus = (obj: unknown): string => {
   );
   const isWaiting = vmMigrationStatusData.statusVM?.phase === 'CopyingPaused';
   const isPostMigrationSetup = isVmInPostMigrationSetup(vmMigrationStatusData.statusVM);
-  const isRunning = vmMigrationStatusData.statusVM?.completed === undefined;
+  const isRunning =
+    vmMigrationStatusData.statusVM?.completed === undefined &&
+    vmMigrationStatusData.statusVM?.started;
   const notStarted = vmMigrationStatusData.statusVM?.pipeline[0].phase === 'Pending';
 
   if (isError) {

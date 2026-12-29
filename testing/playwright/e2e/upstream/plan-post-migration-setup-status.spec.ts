@@ -1,4 +1,4 @@
-import { type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import { TEST_DATA } from '../../fixtures/test-data';
 import { setupMigrationVmResourceIntercepts } from '../../intercepts/migrationVmResources';
@@ -173,6 +173,22 @@ test.describe('Plan Virtual Machines — Post-Migration Setup status', { tag: '@
     await test.step('VM row is visible but its name is not a navigable link', async () => {
       await virtualMachinesTab.verifyRowIsVisible({ Name: WINDOWS_VM_NAME });
       await virtualMachinesTab.postMigrationSetup.verifyVMNameIsNotLink(WINDOWS_VM_NAME);
+    });
+
+    await test.step('"Pipeline status" cell shows "Post-migration setup" for the rebooting VM only', async () => {
+      const windowsStatusCell = await virtualMachinesTab.getTableCell(
+        'Name',
+        WINDOWS_VM_NAME,
+        'Pipeline status',
+      );
+      await expect(windowsStatusCell).toHaveText('Post-migration setup');
+
+      const linuxStatusCell = await virtualMachinesTab.getTableCell(
+        'Name',
+        LINUX_VM_NAME,
+        'Pipeline status',
+      );
+      await expect(linuxStatusCell).toHaveText('Running');
     });
 
     await test.step('"Pipeline status" filter offers "Post-migration setup" and filtering excludes non-matching VMs', async () => {
