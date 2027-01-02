@@ -26,8 +26,8 @@ export const usePageToolbarFilterFields = <T>({
   sortedData,
 }: UsePageToolbarFilterFieldsArgs<T>): UsePageToolbarFilterFieldsResult => {
   const primaryFilters = useMemo(
-    () => fields.filter((field) => field.filter?.primary).map(toFieldFilter(sortedData)),
-    [fields, sortedData],
+    () => fieldsMetadata.filter((field) => field.filter?.primary).map(toFieldFilter(sortedData)),
+    [fieldsMetadata, sortedData],
   );
 
   const secondaryFilters = useMemo(
